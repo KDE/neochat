@@ -2,25 +2,25 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtWebView
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.forms as Forms
 
-import org.kde.neochat
+import org.kde.neochat.login
 
 LoginStep {
     id: root
-
-    FormCard.AbstractFormDelegate {
-        background: null
-        contentItem: WebView {
+    Forms.FormEntry {
+        WebView {
             id: webview
+            Layout.fillWidth: true
             url: "http://localhost:20847"
             implicitHeight: 500
             onLoadingChanged: {
-                webview.runJavaScript("document.body.style.background = '" + Kirigami.Theme.backgroundColor + "'");
+                webview.runJavaScript("document.body.style.background = '" + Platform.Theme.backgroundColor + "'");
             }
 
             Timer {
@@ -42,7 +42,8 @@ LoginStep {
             }
         }
     }
-    previousAction: Kirigami.Action {
+
+    previousAction: QQC2.Action {
         onTriggered: root.processed("Username")
     }
 }

@@ -6,12 +6,13 @@ import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KirigamiControls
+import org.kde.kirigami.dialogs as KDialog
 
 import org.kde.neochat
 
-Kirigami.Dialog {
+KDialog.Dialog {
     id: root
 
     /**
@@ -28,11 +29,11 @@ Kirigami.Dialog {
     showCloseButton: false
     standardButtons: QQC2.Dialog.Cancel
 
-    width: Math.min(root.Window.window.width, Kirigami.Units.gridUnit * 24)
-    leftPadding: 0
-    rightPadding: 0
-    topPadding: 0
-    bottomPadding: 0
+    width: Math.min(QQC2.ApplicationWindow.window.width, Platform.Units.gridUnit * 24)
+    leftPadding: Platform.Units.largeSpacing
+    rightPadding: Platform.Units.largeSpacing
+    topPadding: Platform.Units.largeSpacing
+    bottomPadding: Platform.Units.largeSpacing
 
     onAccepted: {
         // We don't necessarily have all the info so fill out the best we can.
@@ -56,8 +57,12 @@ Kirigami.Dialog {
     }
 
     contentItem: ColumnLayout {
-        spacing: 0
-        FormCard.FormTextFieldDelegate {
+        QQC2.Label {
+            id: roomIDTextFieldLabel
+            Layout.fillWidth: true
+            text: i18n("Room ID or Alias:")
+        }
+        QQC2.TextField {
             id: roomIdAliasText
             property bool isValidText: text.match(/(#|!)(.+):(.+)/g)
             property bool correctStart: text.startsWith("#") || text.startsWith("!")
@@ -72,31 +77,34 @@ Kirigami.Dialog {
                 }
             }
 
-            label: i18n("Room ID or Alias:")
-            statusMessage: {
-                if (text.length > 0 && !correctStart) {
+            function isAlias() {
+                return roomIdAliasText.text.startsWith("#");
+            }
+
+            Layout.fillWidth: true
+            Accessible.name: roomIDTextFieldLabel.text
+            onTextChanged: timer.restart()
+        }
+        KirigamiControls.InlineMessage {
+            Layout.fillWidth: true
+            visible: !timer.running && (!roomIdAliasText.isValidText || !roomIdAliasText.correctStart)
+            text: {
+                if (roomIdAliasText.text.length > 0 && !roomIdAliasText.correctStart) {
                     return i18n("Must start with # for an alias or ! for an ID");
                 }
                 if (timer.running) {
                     return "";
                 }
-                if (text.length > 0 && !isValidText) {
+                if (roomIdAliasText.text.length > 0 && !roomIdAliasText.isValidText) {
                     return i18n("The input is not a valid room ID or alias");
                 }
-                return correctStart ? "" : i18n("Must start with # for an alias or ! for an ID");
+                return roomIdAliasText.correctStart ? "" : i18n("Must start with # for an alias or ! for an ID");
             }
-            status: text.length > 0 ? Kirigami.MessageType.Error : Kirigami.MessageType.Information
-
-            onTextEdited: timer.restart()
-
-            function isAlias() {
-                return roomIdAliasText.text.startsWith("#");
-            }
-
-            Timer {
-                id: timer
-                interval: 1000
-            }
+            type: userIdText.text.length > 0 ? KirigamiControls.MessageType.Error : KirigamiControls.MessageType.Information
+        }
+        Timer {
+            id: timer
+            interval: 1000
         }
     }
 

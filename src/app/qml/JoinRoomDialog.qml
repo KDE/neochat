@@ -5,13 +5,16 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KirigamiControls
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.dialogs as KDialogs
+import org.kde.kirigami.forms as Forms
 import org.kde.kirigamiaddons.components as KirigamiComponents
-import org.kde.kirigamiaddons.formcard as FormCard
 
 import org.kde.neochat
 
-Kirigami.Dialog {
+KDialogs.Dialog {
     id: root
 
     required property string room
@@ -22,31 +25,23 @@ Kirigami.Dialog {
     topPadding: 0
     bottomPadding: 0
 
-    standardButtons: Kirigami.Dialog.NoButton
+    standardButtons: KDialogs.Dialog.NoButton
 
-    width: Math.min(QQC2.ApplicationWindow.window.width, Kirigami.Units.gridUnit * 24)
+    width: Math.min(QQC2.ApplicationWindow.window.width, Platform.Units.gridUnit * 24)
     title: i18nc("@title:dialog", "Join Room")
 
-    contentItem: ColumnLayout {
-        spacing: 0
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.leftMargin: Kirigami.Units.largeSpacing
-            Layout.rightMargin: Kirigami.Units.largeSpacing
-            Layout.topMargin: Kirigami.Units.largeSpacing
-            Layout.bottomMargin: Kirigami.Units.largeSpacing
-            spacing: Kirigami.Units.largeSpacing
-
-            KirigamiComponents.Avatar {
+    contentItem: Forms.FormGroup {
+        background: null
+        Forms.FormEntry {
+            leadingItems: KirigamiComponents.Avatar {
                 id: avatar
-                Layout.preferredWidth: Kirigami.Units.iconSizes.huge
-                Layout.preferredHeight: Kirigami.Units.iconSizes.huge
+                implicitWidth: Platform.Units.iconSizes.large
+                implicitHeight: Platform.Units.iconSizes.large
 
                 name: root.room.slice(1, -1)
                 initialsMode: KirigamiComponents.Avatar.UseInitials
             }
-
-            Kirigami.Heading {
+            contentItem: KirigamiControls.Heading {
                 level: 1
                 Layout.fillWidth: true
                 font.bold: true
@@ -57,17 +52,16 @@ Kirigami.Dialog {
                 textFormat: Text.PlainText
             }
         }
-
-        Kirigami.Separator {
-            Layout.fillWidth: true
-        }
-
-        FormCard.FormButtonDelegate {
-            text: i18nc("@action:button", "Join room")
-            icon.name: "irc-join-channel"
-            onClicked: {
-                RoomManager.resolveResource(root.room, "join_confirmed");
-                root.close();
+        Forms.FormSeparator {}
+        Forms.FormAction {
+            visible: root.connection.inKDESession()
+            action: QQC2.Action {
+                text: i18nc("@action:button", "Join room")
+                icon.name: "irc-join-channel"
+                onTriggered: {
+                    RoomManager.resolveResource(root.room, "join_confirmed");
+                    root.close();
+                }
             }
         }
     }

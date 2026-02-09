@@ -3,60 +3,70 @@
 
 import QtCore
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Dialogs
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KControls.ScrollablePage {
     id: root
 
     title: i18nc("@title:window", "Export Keys")
 
     required property NeoChatConnection connection
 
-    header: Kirigami.InlineMessage {
+    header: KControls.InlineMessage {
         id: banner
         showCloseButton: true
         visible: false
-        type: Kirigami.MessageType.Error
-        position: Kirigami.InlineMessage.Position.Header
+        type: KControls.MessageType.Error
+        position: KControls.InlineMessage.Position.Header
     }
 
-    FormCard.FormCard {
-        Layout.topMargin: Kirigami.Units.largeSpacing
-        FormCard.FormTextFieldDelegate {
-            id: passphraseField
-            label: i18nc("@label:textbox", "Passphrase:")
-            echoMode: TextInput.Password
-        }
-        FormCard.FormTextDelegate {
-            text: i18n("A passphrase to secure your key backup. It should not be your account password.")
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormButtonDelegate {
-            enabled: passphraseField.text.length > 0
-            text: i18nc("@action:button", "Export keys")
-            onClicked: {
-                let dialog = saveDialog.createObject(root);
-                dialog.accepted.connect(() => {
-                    banner.visible = false;
-                    let error = root.connection.exportMegolmSessions(passphraseField.text, dialog.selectedFile);
-                    passphraseField.text = "";
-                    if (error === KeyImport.Success) {
-                        banner.text = i18nc("@info", "Keys exported successfully");
-                        banner.type = Kirigami.MessageType.Positive;
-                        banner.visible = true;
-                    } else {
-                        banner.text = i18nc("@info", "Unknown error");
-                        banner.type = Kirigami.MessageType.Error;
-                        banner.visible = true;
+    Forms.Form {
+        Forms.FormGroup {
+            Forms.FormEntry {
+                title: i18nc("@label:textbox", "Passphrase:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: KControls.PasswordField {
+                    id: passphraseField
+                    Layout.fillWidth: true
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.Label {
+                    text: i18n("A passphrase to secure your key backup. It should not be your account password.")
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormAction {
+                enabled: passphraseField.text.length > 0
+                action: QQC2.Action {
+                    text: i18nc("@action:button", "Export keys")
+                    onTriggered: {
+                        let dialog = saveDialog.createObject(root);
+                        dialog.accepted.connect(() => {
+                            banner.visible = false;
+                            let error = root.connection.exportMegolmSessions(passphraseField.text, dialog.selectedFile);
+                            passphraseField.text = "";
+                            if (error === KeyImport.Success) {
+                                banner.text = i18nc("@info", "Keys exported successfully");
+                                banner.type = Kirigami.MessageType.Positive;
+                                banner.visible = true;
+                            } else {
+                                banner.text = i18nc("@info", "Unknown error");
+                                banner.type = Kirigami.MessageType.Error;
+                                banner.visible = true;
+                            }
+                        });
+                        dialog.open();
                     }
-                });
-                dialog.open();
+                }
             }
         }
     }

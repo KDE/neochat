@@ -5,13 +5,17 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.dialogs as KDialogs
+import org.kde.kirigami.layouts as KLayouts
+import org.kde.kirigami.forms as Forms
 import org.kde.kirigamiaddons.labs.components as Components
 
 import org.kde.neochat.libneochat
 
-Kirigami.Dialog {
+KDialogs.Dialog {
     id: root
 
     property string parentId
@@ -22,40 +26,40 @@ Kirigami.Dialog {
     signal newChild(string childName)
 
     title: i18nc("@title", "Select Existing Room")
-    implicitWidth: Kirigami.Units.gridUnit * 20
-    standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+    width: Math.min(QQC2.ApplicationWindow.window.width, Platform.Units.gridUnit * 24)
+    standardButtons: KDialogs.Dialog.Ok | KDialogs.Dialog.Cancel
 
     onAccepted: root.addChild(chosenRoomDelegate.roomId, existingOfficialCheck.checked, makeCanonicalCheck.checked);
 
     Component.onCompleted: pickRoomDelegate.forceActiveFocus()
 
-    ColumnLayout {
-        spacing: Kirigami.Units.largeSpacing
-
-        FormCard.FormButtonDelegate {
+    contentItem: Forms.FormGroup {
+        background: null
+        Forms.FormAction {
             id: pickRoomDelegate
-
             visible: !chosenRoomDelegate.visible
-            text: i18nc("@action:button", "Pick Room")
-            onClicked: {
-                let dialog = ((root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow).pageStack as Kirigami.PageRow).pushDialogLayer(Qt.createComponent('org.kde.neochat.libneochat', 'ExploreRoomsPage'), {
-                    connection: root.connection
-                }, {
-                    title: i18nc("@title Explore public rooms and spaces", "Explore")
-                });
-                dialog.roomSelected.connect((roomId, displayName, avatarUrl, alias, topic, memberCount, isJoined) => {
-                    chosenRoomDelegate.roomId = roomId;
-                    chosenRoomDelegate.displayName = displayName;
-                    chosenRoomDelegate.avatarUrl = avatarUrl;
-                    chosenRoomDelegate.alias = alias;
-                    chosenRoomDelegate.topic = topic;
-                    chosenRoomDelegate.memberCount = memberCount;
-                    chosenRoomDelegate.isJoined = isJoined;
-                    chosenRoomDelegate.visible = true;
-                });
+            action: QQC2.Action {
+                text: i18nc("@action:button", "Pick Room")
+                onTriggered: {
+                    let dialog = (root.KLayouts.PageStack.pageStack as KControls.PageRow).pushDialogLayer(Qt.createComponent('org.kde.neochat.libneochat', 'ExploreRoomsPage'), {
+                        connection: root.connection
+                    }, {
+                        title: i18nc("@title Explore public rooms and spaces", "Explore")
+                    });
+                    dialog.roomSelected.connect((roomId, displayName, avatarUrl, alias, topic, memberCount, isJoined) => {
+                        chosenRoomDelegate.roomId = roomId;
+                        chosenRoomDelegate.displayName = displayName;
+                        chosenRoomDelegate.avatarUrl = avatarUrl;
+                        chosenRoomDelegate.alias = alias;
+                        chosenRoomDelegate.topic = topic;
+                        chosenRoomDelegate.memberCount = memberCount;
+                        chosenRoomDelegate.isJoined = isJoined;
+                        chosenRoomDelegate.visible = true;
+                    });
+                }
             }
         }
-        FormCard.AbstractFormDelegate {
+        Forms.FormEntry{
             id: chosenRoomDelegate
             property string roomId
             property string displayName
@@ -66,62 +70,59 @@ Kirigami.Dialog {
             property bool isJoined
 
             visible: false
+            clickEnabled: true
+            leadingItems: Components.Avatar {
+                implicitWidth: Platform.Units.gridUnit * 2
+                implicitHeight: Platform.Units.gridUnit * 2
 
-            contentItem: RowLayout {
-                Components.Avatar {
-                    Layout.preferredWidth: Kirigami.Units.gridUnit * 2
-                    Layout.preferredHeight: Kirigami.Units.gridUnit * 2
-
-                    source: chosenRoomDelegate.avatarUrl
-                    name: chosenRoomDelegate.displayName
-                }
-                ColumnLayout {
+                source: chosenRoomDelegate.avatarUrl
+                name: chosenRoomDelegate.displayName
+            }
+            contentItem: ColumnLayout {
+                Layout.fillWidth: true
+                RowLayout {
                     Layout.fillWidth: true
-                    RowLayout {
+                    KControls.Heading {
                         Layout.fillWidth: true
-                        Kirigami.Heading {
-                            Layout.fillWidth: true
-                            level: 4
-                            text: chosenRoomDelegate.displayName
-                            font.bold: true
-                            textFormat: Text.PlainText
-                            elide: Text.ElideRight
-                            wrapMode: Text.NoWrap
-                        }
-                        QQC2.Label {
-                            visible: chosenRoomDelegate.isJoined
-                            text: i18n("Joined")
-                            color: Kirigami.Theme.linkColor
-                        }
-                    }
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        visible: text
-                        text: chosenRoomDelegate.topic ? chosenRoomDelegate.topic.replace(/(\r\n\t|\n|\r\t)/gm, " ") : ""
+                        level: 4
+                        text: chosenRoomDelegate.displayName
+                        font.bold: true
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         wrapMode: Text.NoWrap
                     }
-                    RowLayout {
+                    QQC2.Label {
+                        visible: chosenRoomDelegate.isJoined
+                        text: i18n("Joined")
+                        color: Platform.Theme.linkColor
+                    }
+                }
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    visible: text
+                    text: chosenRoomDelegate.topic ? chosenRoomDelegate.topic.replace(/(\r\n\t|\n|\r\t)/gm, " ") : ""
+                    textFormat: Text.PlainText
+                    elide: Text.ElideRight
+                    wrapMode: Text.NoWrap
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Primitives.Icon {
+                        source: "user"
+                        color: Platform.Theme.disabledTextColor
+                        implicitHeight: Platform.Units.iconSizes.small
+                        implicitWidth: Platform.Units.iconSizes.small
+                    }
+                    QQC2.Label {
+                        text: chosenRoomDelegate.memberCount + " " + (chosenRoomDelegate.alias ?? chosenRoomDelegate.roomId)
+                        color: Platform.Theme.disabledTextColor
+                        elide: Text.ElideRight
                         Layout.fillWidth: true
-                        Kirigami.Icon {
-                            source: "user"
-                            color: Kirigami.Theme.disabledTextColor
-                            implicitHeight: Kirigami.Units.iconSizes.small
-                            implicitWidth: Kirigami.Units.iconSizes.small
-                        }
-                        QQC2.Label {
-                            text: chosenRoomDelegate.memberCount + " " + (chosenRoomDelegate.alias ?? chosenRoomDelegate.roomId)
-                            color: Kirigami.Theme.disabledTextColor
-                            elide: Text.ElideRight
-                            Layout.fillWidth: true
-                        }
                     }
                 }
             }
-
             onClicked: {
-                let dialog = pageStack.pushDialogLayer(Qt.createComponent('org.kde.neochat', 'ExploreRoomsPage'), {
+                let dialog = (root.KLayouts.PageStack.pageStack as KControls.PageRow).pushDialogLayer(Qt.createComponent('org.kde.neochat', 'ExploreRoomsPage'), {
                     connection: root.connection
                 }, {});
                 dialog.roomSelected.connect((roomId, displayName, avatarUrl, alias, topic, memberCount, isJoined) => {
@@ -136,21 +137,13 @@ Kirigami.Dialog {
                 });
             }
         }
-
-        FormCard.FormDelegateSeparator {
-            below: existingOfficialCheck
-        }
-
-        FormCard.FormCheckDelegate {
-            id: existingOfficialCheck
+        Forms.FormSeparator {}
+        Forms.FormEntry {
+            id: existingOfficialCheckEntry
             visible: root.parentId.length > 0
-            text: i18nc("@option:check As in make the space from which this dialog was created an official parent.", "Make this parent official")
-            description: enabled ? i18nc("@info:description", "You have the required privilege level in the child to set this state") : i18n("You do not have a high enough privilege level in the child to set this state")
-            checked: enabled
-
             enabled: {
                 if (chosenRoomDelegate.visible) {
-                    let room = root.connection.room(chosenRoomDelegate.roomId);
+                    let room = root.connection.room(chosenRoomDelegate.roomId) as NeoChatRoom;
                     if (room) {
                         if (room.canSendState("m.space.parent")) {
                             return true;
@@ -159,20 +152,25 @@ Kirigami.Dialog {
                 }
                 return false;
             }
+            subtitle: enabled ? i18nc("@info:description", "You have the required privilege level in the child to set this state") : i18n("You do not have a high enough privilege level in the child to set this state")
+            contentItem: QQC2.CheckDelegate {
+                id: existingOfficialCheck
+                Layout.fillWidth: true
+                text: i18nc("@option:check As in make the space from which this dialog was created an official parent.", "Make this parent official")
+                checked: existingOfficialCheckEntry.enabled
+            }
         }
-
-        FormCard.FormDelegateSeparator {
-            above: existingOfficialCheck
-            below: makeCanonicalCheck
-        }
-
-        FormCard.FormCheckDelegate {
-            id: makeCanonicalCheck
-            text: i18nc("@option:check The canonical parent is the default one if a room has multiple parent spaces.", "Make this space the canonical parent")
-            description: i18nc("@info:description", "The canonical parent is the default one if a room has multiple parent spaces.")
-            checked: enabled
-
+        Forms.FormSeparator {}
+        Forms.FormEntry {
+            id: makeCanonicalCheckEntry
             enabled: existingOfficialCheck.enabled
+            subtitle: i18nc("@info:description", "The canonical parent is the default one if a room has multiple parent spaces.")
+            contentItem: QQC2.CheckDelegate {
+                id: makeCanonicalCheck
+                Layout.fillWidth: true
+                text: i18nc("@option:check The canonical parent is the default one if a room has multiple parent spaces.", "Make this space the canonical parent")
+                checked: makeCanonicalCheckEntry.enabled
+            }
         }
     }
 }

@@ -7,14 +7,17 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KirigamiControls
+import org.kde.kirigami.layouts as KirigamiLayouts
+import org.kde.kirigami.forms as Forms
 import org.kde.kirigamiaddons.labs.components as KirigamiComponents
 
 import org.kde.neochat
 import org.kde.neochat.settings
 
-Kirigami.Page {
+KirigamiControls.Page {
     id: root
 
     property bool showExisting: false
@@ -27,7 +30,7 @@ Kirigami.Page {
     signal connectionChosen
 
     title: i18n("Welcome")
-    globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
+    globalToolBarStyle: KirigamiControls.ApplicationHeaderStyle.None
 
     header: QQC2.Control {
         topPadding: 0
@@ -38,125 +41,123 @@ Kirigami.Page {
         contentItem: ColumnLayout {
             spacing: 0
 
-            Kirigami.Separator {
+            Primitives.Separator {
                 Layout.fillWidth: true
             }
 
-            Kirigami.InlineMessage {
+            KirigamiControls.InlineMessage {
                 id: headerMessage
-                type: Kirigami.MessageType.Error
+                type: KirigamiControls.MessageType.Error
                 showCloseButton: true
                 visible: false
 
                 Layout.fillWidth: true
-                Layout.margins: Kirigami.Units.largeSpacing
+                Layout.margins: Platform.Units.largeSpacing
             }
         }
     }
 
     contentItem: Item {
-        ColumnLayout {
+        Forms.Form {
             anchors {
                 left: parent.left
                 right: parent.right
                 verticalCenter: parent.verticalCenter
             }
 
-            spacing: 0
-
-            Kirigami.Icon {
+            Primitives.Icon {
+                Layout.alignment: Qt.AlignHCenter
                 source: "org.kde.neochat"
-                Layout.alignment: Qt.AlignHCenter
-                implicitWidth: Math.round(Kirigami.Units.iconSizes.huge * 1.5)
-                implicitHeight: Math.round(Kirigami.Units.iconSizes.huge * 1.5)
+                implicitWidth: Math.round(Platform.Units.iconSizes.huge * 1.5)
+                implicitHeight: Math.round(Platform.Units.iconSizes.huge * 1.5)
             }
-
-            Kirigami.Heading {
-                id: welcomeMessage
-
+            KirigamiControls.Heading {
+                Layout.alignment: Qt.AlignHCenter
                 text: i18n("NeoChat")
-
-                Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: Kirigami.Units.largeSpacing
             }
-
-            FormCard.FormHeader {
-                id: existingAccountsHeader
-                title: i18nc("@title", "Continue with an existing account")
+            Forms.FormGroup {
                 visible: (loadedAccounts.count > 0 || loadingAccounts.count > 0) && root._showExisting
-                maximumWidth: Kirigami.Units.gridUnit * 20
-            }
-
-            FormCard.FormCard {
-                visible: existingAccountsHeader.visible
-                maximumWidth: Kirigami.Units.gridUnit * 20
+                title: i18nc("@title", "Continue with an existing account")
                 Repeater {
                     id: loadedAccounts
                     model: AccountRegistry
-                    delegate: FormCard.FormButtonDelegate {
-                        id: delegate
-
+                    delegate: Forms.FormEntry {
+                        id: accountDelegate
                         required property string userId
                         required property NeoChatConnection connection
-
-                        text: QmlUtils.escapeString(connection.localUser.displayName)
-                        description: connection.localUser.id
-
-                        onClicked: {
-                            Controller.activeConnection = delegate.connection;
-                            root.connectionChosen();
-                        }
-
-                        leading: KirigamiComponents.Avatar {
-                            name: delegate.text
+                        subtitle: connection.localUser.id
+                        clickEnabled: true
+                        leadingItems: KirigamiComponents.Avatar {
+                            name: accountLabel.text
                             // Note: User::avatarUrl does not set user_id, and thus cannot be used directly here. Hence the makeMediaUrl.
-                            source: delegate.connection.localUser.avatarUrl.toString().length > 0 ? delegate.connection.makeMediaUrl(delegate.connection.localUser.avatarUrl) : ""
-                            implicitWidth: Kirigami.Units.iconSizes.medium
-                            implicitHeight: Kirigami.Units.iconSizes.medium
+                            source: accountDelegate.connection.localUser.avatarUrl.toString().length > 0 ? accountDelegate.connection.makeMediaUrl(accountDelegate.connection.localUser.avatarUrl) : ""
+                            implicitWidth: Platform.Units.iconSizes.medium
+                            implicitHeight: Platform.Units.iconSizes.medium
+                            onColorChanged: console.warn(name, color)
                         }
+                        contentItem: QQC2.Label {
+                            id: accountLabel
+                            Layout.fillWidth: true
+                            text: QmlUtils.escapeString(accountDelegate.connection.localUser.displayName)
+                        }
+                        trailingItems: RowLayout {
+                            Primitives.Icon {
+                                implicitWidth: Platform.Units.iconSizes.smallMedium
+                                implicitHeight: Platform.Units.iconSizes.smallMedium
+                                source: LayoutMirroring.enabled === Qt.RightToLeft ? "arrow-left-symbolic" : "arrow-right-symbolic";
+                            }
+                            QQC2.ToolButton {
+                                Layout.preferredHeight: Platform.Units.gridUnit * 2
+                                text: i18nc("@action:button", "Log out of this account")
+                                icon.name: "im-kick-user"
+                                display: QQC2.Button.IconOnly
 
-                        trailing: QQC2.ToolButton {
-                            text: i18nc("@action:button", "Log out of this account")
-                            icon.name: "im-kick-user"
-                            display: QQC2.Button.IconOnly
+                                onClicked: (Qt.createComponent("org.kde.neochat", "ConfirmLogoutDialog").createObject(root.QQC2.Overlay.overlay, {connection: accountDelegate.connection}) as ConfirmLogoutDialog).open()
 
-                            onClicked: (Qt.createComponent("org.kde.neochat", "ConfirmLogoutDialog").createObject(root.QQC2.Overlay.overlay, {connection: delegate.connection}) as ConfirmLogoutDialog).open()
-
-                            Layout.preferredHeight: Kirigami.Units.gridUnit * 2
-
-                            QQC2.ToolTip.text: text
-                            QQC2.ToolTip.visible: hovered
-                            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                                QQC2.ToolTip.text: text
+                                QQC2.ToolTip.visible: hovered
+                                QQC2.ToolTip.delay: Platform.Units.toolTipDelay
+                            }
+                        }
+                        onClicked: {
+                            Controller.activeConnection = accountDelegate.connection;
+                            root.connectionChosen();
                         }
                     }
                 }
                 Repeater {
                     id: loadingAccounts
                     model: Controller.accountsLoading
-                    delegate: FormCard.FormButtonDelegate {
-                        id: loadingDelegate
-
+                    delegate: Forms.FormEntry {
+                        id: loadingAccountDelegate
                         required property string modelData
-
-                        text: i18nc("As in 'this account is still loading'", "%1 (loading)", loadingDelegate.modelData)
-
-                        leading: QQC2.BusyIndicator {
-                            implicitWidth: Kirigami.Units.iconSizes.medium
-                            implicitHeight: Kirigami.Units.iconSizes.medium
+                        clickEnabled: true
+                        leadingItems: QQC2.BusyIndicator {
+                            implicitWidth: Platform.Units.iconSizes.medium
+                            implicitHeight: Platform.Units.iconSizes.medium
                         }
+                        contentItem: QQC2.Label {
+                            Layout.fillWidth: true
+                            text: i18nc("As in 'this account is still loading'", "%1 (loading)", loadingAccountDelegate.modelData)
+                        }
+                        trailingItems: RowLayout {
+                            Primitives.Icon {
+                                implicitWidth: Platform.Units.iconSizes.smallMedium
+                                implicitHeight: Platform.Units.iconSizes.smallMedium
+                                source: LayoutMirroring.enabled === Qt.RightToLeft ? "arrow-left-symbolic" : "arrow-right-symbolic";
+                            }
+                            QQC2.ToolButton {
+                                Layout.preferredHeight: Platform.Units.gridUnit * 2
+                                text: i18nc("@action:button", "Log out of this account")
+                                icon.name: "im-kick-user"
+                                display: QQC2.Button.IconOnly
 
-                        trailing: QQC2.ToolButton {
-                            text: i18nc("@action:button", "Log out of this account")
-                            icon.name: "im-kick-user"
-                            display: QQC2.Button.IconOnly
+                                onClicked: Controller.removeConnection(loadingAccountDelegate.modelData)
 
-                            onClicked: Controller.removeConnection(loadingDelegate.modelData)
-
-                            Layout.preferredHeight: Kirigami.Units.gridUnit * 2
-
-                            QQC2.ToolTip.text: text
-                            QQC2.ToolTip.visible: hovered
-                            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                                QQC2.ToolTip.text: text
+                                QQC2.ToolTip.visible: hovered
+                                QQC2.ToolTip.delay: Platform.Units.toolTipDelay
+                            }
                         }
                     }
                     onCountChanged: {
@@ -167,115 +168,110 @@ Kirigami.Page {
                     }
                 }
             }
+            Loader {
+                id: module
+                Layout.fillWidth: true
+                sourceComponent: Qt.createComponent('org.kde.neochat.login', root.initialStep)
 
-            FormCard.FormHeader {
-                title: i18nc("@title", "Log in or Create a New Account")
-                maximumWidth: Kirigami.Units.gridUnit * 20
+                Connections {
+                    id: stepConnections
+                    target: root.currentStep
+
+                    function onProcessed(nextStep: string): void {
+                        module.source = nextStep + ".qml";
+                        root.currentStepString = nextStep;
+                        headerMessage.text = "";
+                        headerMessage.visible = false;
+                        if (!(root.currentStep as LoginStep).noControls) {
+                            (root.currentStep as LoginStep).forceActiveFocus();
+                        } else {
+                            continueEntry.forceActiveFocus();
+                        }
+                    }
+
+                    function onShowMessage(message: string): void {
+                        headerMessage.text = message;
+                        headerMessage.visible = true;
+                        headerMessage.type = KirigamiControls.MessageType.Information;
+                    }
+
+                    function onClearError(): void {
+                        headerMessage.text = "";
+                        headerMessage.visible = false;
+                    }
+
+                    function onCloseDialog(): void {
+                        root.KirigamiLayouts.PageStack.closeDialog();
+                    }
+                }
+
+                Connections {
+                    target: Registration
+
+                    function onNextStepChanged() {
+                        if (Registration.nextStep === "m.login.recaptcha") {
+                            stepConnections.onProcessed("Captcha");
+                        }
+                        if (Registration.nextStep === "m.login.registration_token") {
+                            stepConnections.onProcessed("RegistrationToken");
+                        }
+                        if (Registration.nextStep === "m.login.terms") {
+                            stepConnections.onProcessed("Terms");
+                        }
+                        if (Registration.nextStep === "m.login.email.identity") {
+                            stepConnections.onProcessed("Email");
+                        }
+                    }
+                }
+                Connections {
+                    target: LoginHelper
+
+                    function onLoginErrorOccurred(message) {
+                        headerMessage.text = message;
+                        headerMessage.visible = message.length > 0;
+                        headerMessage.type = KirigamiControls.MessageType.Error;
+                    }
+                }
             }
-
-            FormCard.FormCard {
-                maximumWidth: Kirigami.Units.gridUnit * 20
-                Loader {
-                    id: module
-                    Layout.fillWidth: true
-                    sourceComponent: Qt.createComponent('org.kde.neochat.login', root.initialStep)
-
-                    Connections {
-                        id: stepConnections
-                        target: root.currentStep
-
-                        function onProcessed(nextStep: string): void {
-                            module.source = nextStep + ".qml";
-                            root.currentStepString = nextStep;
-                            headerMessage.text = "";
-                            headerMessage.visible = false;
-                            if (!(root.currentStep as LoginStep).noControls) {
-                                (root.currentStep as LoginStep).forceActiveFocus();
-                            } else {
-                                continueButton.forceActiveFocus();
-                            }
-                        }
-
-                        function onShowMessage(message: string): void {
-                            headerMessage.text = message;
-                            headerMessage.visible = true;
-                            headerMessage.type = Kirigami.MessageType.Information;
-                        }
-
-                        function onClearError(): void {
-                            headerMessage.text = "";
-                            headerMessage.visible = false;
-                        }
-
-                        function onCloseDialog(): void {
-                            root.Kirigami.PageStack.closeDialog();
-                        }
-                    }
-
-                    Connections {
-                        target: Registration
-
-                        function onNextStepChanged() {
-                            if (Registration.nextStep === "m.login.recaptcha") {
-                                stepConnections.onProcessed("Captcha");
-                            }
-                            if (Registration.nextStep === "m.login.registration_token") {
-                                stepConnections.onProcessed("RegistrationToken");
-                            }
-                            if (Registration.nextStep === "m.login.terms") {
-                                stepConnections.onProcessed("Terms");
-                            }
-                            if (Registration.nextStep === "m.login.email.identity") {
-                                stepConnections.onProcessed("Email");
-                            }
-                        }
-                    }
-                    Connections {
-                        target: LoginHelper
-
-                        function onLoginErrorOccurred(message) {
-                            headerMessage.text = message;
-                            headerMessage.visible = message.length > 0;
-                            headerMessage.type = Kirigami.MessageType.Error;
-                        }
-                    }
-                }
-
-                FormCard.FormDelegateSeparator {
-                    above: null // Set this manually so KA doesn't decide to pick another unrelated delegate
-                    below: continueButton
-                    visible: (root.currentStep as LoginStep).nextAction
-                }
-
-                FormCard.FormButtonDelegate {
-                    id: continueButton
-                    text: (root.currentStep as LoginStep).nextAction && (root.currentStep as LoginStep).nextAction.text ? (root.currentStep as LoginStep).nextAction.text : i18nc("@action:button", "Continue")
-                    visible: (root.currentStep as LoginStep).nextAction
-                    onClicked: (root.currentStep as LoginStep).nextAction.trigger()
+            Forms.FormGroup {
+                id: bottomGroup
+                readonly property bool continueVisible: (root.currentStep as LoginStep).nextAction
+                readonly property bool previousVisible: (root.currentStep as LoginStep).previousAction
+                visible: continueVisible || previousVisible || root.showSettings
+                Forms.FormAction {
+                    id: continueEntry
+                    visible: bottomGroup.continueVisible
                     enabled: (root.currentStep as LoginStep).nextAction ? (root.currentStep as LoginStep).nextAction.enabled : false
+                    action: QQC2.Action {
+                        text: (root.currentStep as LoginStep).nextAction && (root.currentStep as LoginStep).nextAction.text ? (root.currentStep as LoginStep).nextAction.text : i18nc("@action:button", "Continue")
+                        onTriggered: (root.currentStep as LoginStep).nextAction.trigger()
+                    }
                 }
-            }
-
-            FormCard.FormCard {
-                Layout.topMargin: Kirigami.Units.largeSpacing * 2
-                maximumWidth: Kirigami.Units.gridUnit * 20
-                visible: root.showSettings || previousButtonDelegate.visible
-
-                FormCard.FormButtonDelegate {
-                    text: i18nc("@action:button", "Settings")
-                    icon.name: "settings-configure"
-                    visible: root.showSettings
-                    onClicked: NeoChatSettingsView.open()
+                Forms.FormSeparator {
+                    id: continueSeparator
+                    visible: continueEntry.visible && (previousEntry.visible || settingEntry.visible)
                 }
-
-                FormCard.FormButtonDelegate {
-                    id: previousButtonDelegate
-
-                    text: i18nc("@action:button", "Go Back")
-                    visible: (root.currentStep as LoginStep).previousAction
-                    onClicked: (root.currentStep as LoginStep).previousAction.trigger()
+                Forms.FormAction {
+                    id: previousEntry
+                    visible: bottomGroup.previousVisible
                     enabled: (root.currentStep as LoginStep).previousAction ? (root.currentStep as LoginStep).previousAction.enabled : false
-                    trailingLogo.direction: Qt.LeftArrow
+                    action: QQC2.Action {
+                        text: i18nc("@action:button", "Go Back")
+                        onTriggered: (root.currentStep as LoginStep).previousAction.trigger()
+                    }
+                    triggerIcon.name: "go-previous-symbolic"
+                }
+                Forms.FormSeparator {
+                    visible: settingEntry.visible && previousEntry.visible
+                }
+                Forms.FormAction {
+                    id: settingEntry
+                    visible: root.showSettings
+                    action: QQC2.Action {
+                        text: i18nc("@action:button", "Settings")
+                        icon.name: "settings-configure"
+                        onTriggered: NeoChatSettingsView.open()
+                    }
                 }
             }
         }

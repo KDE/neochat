@@ -7,15 +7,17 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.forms as Forms
+import org.kde.kirigamiaddons.components as KirigamiComponents
 import org.kde.kirigamiaddons.delegates as Delegates
-import org.kde.kirigamiaddons.labs.components as KirigamiComponents
 import org.kde.kitemmodels
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KControls.ScrollablePage {
     id: root
 
     property NeoChatRoom room
@@ -28,203 +30,200 @@ FormCard.FormCardPage {
         showMute: false
     }
 
-    FormCard.FormHeader {
-        title: i18nc("@title", "Privileged Members")
-        visible: !root.loading
-    }
-    FormCard.FormCard {
-        visible: !root.loading
+    Forms.Form {
+        Forms.FormGroup {
+            visible: !root.loading
+            title: i18nc("@title", "Privileged Members")
 
-        FormCard.AbstractFormDelegate {
-            id: userListSearchCard
-            visible: root.room.canSendState("m.room.power_levels")
+            Forms.FormEntry {
+                id: userListSearchEntry
+                visible: root.room.canSendState("m.room.power_levels")
+                contentItem: KControls.SearchField {
+                    id: userListSearchField
+                    Layout.fillWidth: true
+                    autoAccept: false
 
-            contentItem: Kirigami.SearchField {
-                id: userListSearchField
+                    Keys.onUpPressed: userListView.decrementCurrentIndex()
+                    Keys.onDownPressed: userListView.incrementCurrentIndex()
 
-                autoAccept: false
-
-                Layout.fillWidth: true
-
-                Keys.onUpPressed: userListView.decrementCurrentIndex()
-                Keys.onDownPressed: userListView.incrementCurrentIndex()
-
-                onAccepted: (userListView.itemAtIndex(userListView.currentIndex) as Delegates.RoundedItemDelegate).action.trigger()
-            }
-            QQC2.Popup {
-                id: userListSearchPopup
-
-                x: userListSearchField.x
-                y: userListSearchField.y - height
-                width: userListSearchField.width
-                height: {
-                    let maxHeight = userListSearchField.mapToGlobal(userListSearchField.x, userListSearchField.y).y - Kirigami.Units.largeSpacing * 3;
-                    let minHeight = Kirigami.Units.gridUnit * 2 + userListSearchPopup.padding * 2;
-                    let filterContentHeight = userListView.contentHeight + userListSearchPopup.padding * 2;
-                    return Math.max(Math.min(filterContentHeight, maxHeight), minHeight);
+                    onAccepted: (userListView.itemAtIndex(userListView.currentIndex) as Delegates.RoundedItemDelegate).action.trigger()
                 }
-                padding: Kirigami.Units.smallSpacing
-                leftPadding: Kirigami.Units.smallSpacing / 2
-                rightPadding: Kirigami.Units.smallSpacing / 2
-                modal: false
-                onClosed: userListSearchField.text = ""
+                QQC2.Popup {
+                    id: userListSearchPopup
 
-                background: Kirigami.ShadowedRectangle {
-                    property color borderColor: Kirigami.Theme.textColor
+                    x: userListSearchEntry.x
+                    y: userListSearchEntry.y - height
+                    width: userListSearchEntry.width
+                    height: {
+                        let maxHeight = userListSearchEntry.mapToGlobal(userListSearchEntry.x, userListSearchEntry.y).y - Platform.Units.largeSpacing * 3;
+                        let minHeight = Platform.Units.gridUnit * 2 + userListSearchPopup.padding * 2;
+                        let filterContentHeight = userListView.contentHeight + userListSearchPopup.padding * 2;
+                        return Math.max(Math.min(filterContentHeight, maxHeight), minHeight);
+                    }
+                    padding: Platform.Units.smallSpacing
+                    leftPadding: Platform.Units.smallSpacing / 2
+                    rightPadding: Platform.Units.smallSpacing / 2
+                    modal: false
+                    onClosed: userListSearchField.text = ""
 
-                    Kirigami.Theme.colorSet: Kirigami.Theme.View
-                    Kirigami.Theme.inherit: false
+                    background: Primitives.ShadowedRectangle {
+                        property color borderColor: Platform.Theme.textColor
 
-                    radius: Kirigami.Units.cornerRadius
-                    color: Kirigami.Theme.backgroundColor
+                        Platform.Theme.colorSet: Platform.Theme.View
+                        Platform.Theme.inherit: false
 
-                    border {
-                        color: Qt.rgba(borderColor.r, borderColor.g, borderColor.b, 0.3)
-                        width: 1
+                        radius: Platform.Units.cornerRadius
+                        color: Platform.Theme.backgroundColor
+
+                        border {
+                            color: Qt.rgba(borderColor.r, borderColor.g, borderColor.b, 0.3)
+                            width: 1
+                        }
+
+                        shadow {
+                            xOffset: 0
+                            yOffset: 4
+                            color: Qt.rgba(0, 0, 0, 0.3)
+                            size: 8
+                        }
                     }
 
-                    shadow {
-                        xOffset: 0
-                        yOffset: 4
-                        color: Qt.rgba(0, 0, 0, 0.3)
-                        size: 8
-                    }
-                }
+                    contentItem: QQC2.ScrollView {
+                        ListView {
+                            id: userListView
+                            clip: true
 
-                contentItem: QQC2.ScrollView {
-                    ListView {
-                        id: userListView
-                        clip: true
+                            model: UserFilterModel {
+                                id: userListFilterModel
+                                sourceModel: RoomManager.userListModel
+                                filterText: userListSearchField.text
 
-                        model: UserFilterModel {
-                            id: userListFilterModel
-                            sourceModel: RoomManager.userListModel
-                            filterText: userListSearchField.text
+                                onFilterTextChanged: {
+                                    if (filterText.length > 0 && !userListSearchPopup.visible) {
+                                        userListSearchPopup.open();
+                                    } else if (filterText.length <= 0 && userListSearchPopup.visible) {
+                                        userListSearchPopup.close();
+                                    }
+                                }
+                            }
 
-                            onFilterTextChanged: {
-                                if (filterText.length > 0 && !userListSearchPopup.visible) {
-                                    userListSearchPopup.open();
-                                } else if (filterText.length <= 0 && userListSearchPopup.visible) {
+                            delegate: Delegates.RoundedItemDelegate {
+                                id: userListItem
+
+                                required property string userId
+                                required property url avatar
+                                required property string name
+                                required property int powerLevel
+                                required property string powerLevelString
+
+                                text: name
+
+                                contentItem: RowLayout {
+                                    KirigamiComponents.Avatar {
+                                        Layout.preferredWidth: Platform.Units.iconSizes.medium
+                                        Layout.preferredHeight: Platform.Units.iconSizes.medium
+                                        source: userListItem.avatar
+                                        name: userListItem.name
+                                    }
+
+                                    Delegates.SubtitleContentItem {
+                                        itemDelegate: userListItem
+                                        subtitle: userListItem.userId
+                                        labelItem.textFormat: Text.PlainText
+                                        subtitleItem.textFormat: Text.PlainText
+                                        Layout.fillWidth: true
+                                    }
+
+                                    QQC2.Label {
+                                        visible: userListItem.powerLevel > 0
+                                        text: userListItem.powerLevelString
+                                        color: Platform.Theme.disabledTextColor
+                                        textFormat: Text.PlainText
+                                        wrapMode: Text.NoWrap
+                                    }
+                                }
+
+                                onClicked: {
                                     userListSearchPopup.close();
+                                    (powerLevelDialog.createObject(root.QQC2.Overlay.overlay, {
+                                        room: root.room,
+                                        userId: userListItem.userId,
+                                        powerLevel: userListItem.powerLevel
+                                    }) as PowerLevelDialog).open();
+                                }
+
+                                Component {
+                                    id: powerLevelDialog
+                                    PowerLevelDialog {}
+                                }
+                            }
+
+                            QQC2.Label {
+                                text: i18nc("@info", "No users found.")
+                                visible: userListView.count === 0
+
+                                anchors {
+                                    left: parent.left
+                                    leftMargin: Platform.Units.mediumSpacing
+                                    verticalCenter: parent.verticalCenter
                                 }
                             }
                         }
+                    }
+                }
+            }
+            Forms.FormSeparator {
+                visible: root.room.canSendState("m.room.power_levels")
+            }
+            Repeater {
+                id: permissions
+                model: KSortFilterProxyModel {
+                    sourceModel: RoomManager.userListModel
+                    sortRoleName: "powerLevel"
+                    sortOrder: Qt.DescendingOrder
+                    filterRowCallback: function (source_row, source_parent) {
+                        let powerLevelRole = sourceModel.data(sourceModel.index(source_row, 0, source_parent), UserListModel.PowerLevelRole);
+                        return powerLevelRole != 0;
+                    }
+                }
+                delegate: Forms.FormEntry {
+                    id: privilegedUserDelegate
+                    required property string userId
+                    required property string name
+                    required property int powerLevel
+                    required property string powerLevelString
+                    required property bool isCreator
 
-                        delegate: Delegates.RoundedItemDelegate {
-                            id: userListItem
-
-                            required property string userId
-                            required property url avatar
-                            required property string name
-                            required property int powerLevel
-                            required property string powerLevelString
-
-                            text: name
-
-                            contentItem: RowLayout {
-                                KirigamiComponents.Avatar {
-                                    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                                    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                                    source: userListItem.avatar
-                                    name: userListItem.name
-                                }
-
-                                Delegates.SubtitleContentItem {
-                                    itemDelegate: userListItem
-                                    subtitle: userListItem.userId
-                                    labelItem.textFormat: Text.PlainText
-                                    subtitleItem.textFormat: Text.PlainText
-                                    Layout.fillWidth: true
-                                }
-
-                                QQC2.Label {
-                                    visible: userListItem.powerLevel > 0
-
-                                    text: userListItem.powerLevelString
-                                    color: Kirigami.Theme.disabledTextColor
-                                    textFormat: Text.PlainText
-                                    wrapMode: Text.NoWrap
-                                }
-                            }
-
-                            onClicked: {
-                                userListSearchPopup.close();
-                                (powerLevelDialog.createObject(root.QQC2.Overlay.overlay, {
-                                    room: root.room,
-                                    userId: userListItem.userId,
-                                    powerLevel: userListItem.powerLevel
-                                }) as PowerLevelDialog).open();
-                            }
-
-                            Component {
-                                id: powerLevelDialog
-                                PowerLevelDialog {}
-                            }
-                        }
-
+                    subtitle: userId
+                    contentItem: QQC2.Label {
+                        text: privilegedUserDelegate.name
+                        textFormat: Text.PlainText
+                    }
+                    trailingItems: RowLayout {
+                        spacing: Platform.Units.largeSpacing
                         QQC2.Label {
-                            text: i18nc("@info", "No users found.")
-                            visible: userListView.count === 0
-
-                            anchors {
-                                left: parent.left
-                                leftMargin: Kirigami.Units.mediumSpacing
-                                verticalCenter: parent.verticalCenter
-                            }
+                            id: powerLevelLabel
+                            text: privilegedUserDelegate.powerLevelString
+                            visible: (!root.room.canSendState("m.room.power_levels") || (root.room.memberEffectivePowerLevel(root.room.localMember.id) <= privilegedUserDelegate.powerLevel && privilegedUserDelegate.userId != root.room.localMember.id)) || privilegedUserDelegate.isCreator
+                            color: Platform.Theme.disabledTextColor
                         }
-                    }
-                }
-            }
-        }
-        FormCard.FormDelegateSeparator {
-            above: userListSearchCard
-        }
-        Repeater {
-            id: permissions
-            model: KSortFilterProxyModel {
-                sourceModel: RoomManager.userListModel
-                sortRoleName: "powerLevel"
-                sortOrder: Qt.DescendingOrder
-                filterRowCallback: function (source_row, source_parent) {
-                    let powerLevelRole = sourceModel.data(sourceModel.index(source_row, 0, source_parent), UserListModel.PowerLevelRole);
-                    return powerLevelRole != 0;
-                }
-            }
-            delegate: FormCard.FormTextDelegate {
-                id: privilegedUserDelegate
-                required property string userId
-                required property string name
-                required property int powerLevel
-                required property string powerLevelString
-                required property bool isCreator
-
-                text: name
-                textItem.textFormat: Text.PlainText
-                description: userId
-                contentItem.children: RowLayout {
-                    spacing: Kirigami.Units.largeSpacing
-                    QQC2.Label {
-                        id: powerLevelLabel
-                        text: privilegedUserDelegate.powerLevelString
-                        visible: (!root.room.canSendState("m.room.power_levels") || (root.room.memberEffectivePowerLevel(root.room.localMember.id) <= privilegedUserDelegate.powerLevel && privilegedUserDelegate.userId != root.room.localMember.id)) || privilegedUserDelegate.isCreator
-                        color: Kirigami.Theme.disabledTextColor
-                    }
-                    QQC2.ComboBox {
-                        focusPolicy: Qt.NoFocus // provided by parent
-                        model: PowerLevelModel {}
-                        textRole: "name"
-                        valueRole: "value"
-                        visible: !powerLevelLabel.visible
-                        Component.onCompleted: {
-                            let index = indexOfValue(privilegedUserDelegate.powerLevel)
-                            if (index === -1) {
-                                displayText = privilegedUserDelegate.powerLevelString;
-                            } else {
-                                currentIndex = index;
+                        QQC2.ComboBox {
+                            focusPolicy: Qt.NoFocus // provided by parent
+                            model: PowerLevelModel {}
+                            textRole: "name"
+                            valueRole: "value"
+                            visible: !powerLevelLabel.visible
+                            Component.onCompleted: {
+                                let index = indexOfValue(privilegedUserDelegate.powerLevel)
+                                if (index === -1) {
+                                    displayText = privilegedUserDelegate.powerLevelString;
+                                } else {
+                                    currentIndex = index;
+                                }
                             }
-                        }
-                        onActivated: {
-                            root.room.setUserPowerLevel(privilegedUserDelegate.userId, currentValue);
+                            onActivated: {
+                                root.room.setUserPowerLevel(privilegedUserDelegate.userId, currentValue);
+                            }
                         }
                     }
                 }
@@ -236,7 +235,7 @@ FormCard.FormCardPage {
         visible: root.loading
         Layout.fillWidth: true
         implicitHeight: root.height * 0.9
-        Kirigami.LoadingPlaceholder {
+        KControls.LoadingPlaceholder {
             anchors.centerIn: parent
             text: i18nc("@placeholder", "Loading…")
         }

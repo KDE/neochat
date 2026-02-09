@@ -8,19 +8,21 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Window
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.dialogs as KDialogs
+import org.kde.kirigami.forms as Forms
 import org.kde.kirigamiaddons.components as KirigamiComponents
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KControls.ScrollablePage {
     id: root
 
     title: i18nc("@title:window", "Edit Account")
     property NeoChatConnection connection
     readonly property bool hasUnsavedChanges: root.connection.localUser.displayName !== name.text
-        || avatar.source != avatar.findOriginalAvatarUrl()
+        || avatar.source !== avatar.findOriginalAvatarUrl()
         || timezoneField !== timezoneLabel.textValue;
     property string timezoneField: root.connection.profileField("m.tz")
 
@@ -32,8 +34,8 @@ FormCard.FormCardPage {
     }
 
     function saveChanges(): void {
-        if (avatar.source != avatar.findOriginalAvatarUrl() && !root.connection.setAvatar(avatar.source)) {
-            (root.Window.window as Kirigami.ApplicationWindow).showPassiveNotification(i18nc("@info", "New avatar could not be set."));
+        if (avatar.source !== avatar.findOriginalAvatarUrl() && !root.connection.setAvatar(avatar.source)) {
+            (root.Window.window as KControls.ApplicationWindow).showPassiveNotification(i18nc("@info", "New avatar could not be set."));
         }
         if (root.connection.localUser.displayName !== name.text) {
             root.connection.localUser.rename(name.text);
@@ -69,13 +71,13 @@ FormCard.FormCardPage {
     }
 
     actions: [
-        Kirigami.Action {
+        QQC2.Action {
             text: i18nc("@action:button", "Reset Changes")
             icon.name: "edit-reset-symbolic"
             enabled: root.hasUnsavedChanges
             onTriggered: root.resetChanges()
         },
-        Kirigami.Action {
+        QQC2.Action {
             text: i18nc("@action:button Save changes to user", "Save")
             icon.name: "document-save-symbolic"
             enabled: root.hasUnsavedChanges
@@ -83,11 +85,11 @@ FormCard.FormCardPage {
         }
     ]
 
-    Kirigami.PromptDialog {
+    KDialogs.PromptDialog {
         id: resetChangesDialog
 
         parent: root.QQC2.Overlay.overlay
-        preferredWidth: Kirigami.Units.gridUnit * 24
+        preferredWidth: Platform.Units.gridUnit * 24
 
         title: i18nc("@title:dialog Apply unsaved settings", "Apply Settings")
         subtitle: i18nc("@info", "There are unsaved changes to user information. Apply the changes or discard them?")
@@ -123,277 +125,301 @@ FormCard.FormCardPage {
 
     Component.onCompleted: resetChanges()
 
-    KirigamiComponents.AvatarButton {
-        id: avatar
+    Forms.Form {
+        KirigamiComponents.AvatarButton {
+            id: avatar
 
-        property OpenFileDialog fileDialog: null
+            property OpenFileDialog fileDialog: null
 
-        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-        Layout.topMargin: Kirigami.Units.largeSpacing
+            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+            Layout.topMargin: Platform.Units.largeSpacing
 
-        // Square button
-        implicitWidth: Kirigami.Units.gridUnit * 5
-        implicitHeight: implicitWidth
+            // Square button
+            implicitWidth: Platform.Units.gridUnit * 5
+            implicitHeight: implicitWidth
 
-        padding: 0
+            padding: 0
 
-        name: root.connection.localUser.displayName
+            name: root.connection.localUser.displayName
 
-        function findOriginalAvatarUrl(): string {
-            return root.connection && (root.connection.localUser.avatarUrl.toString().length > 0 ? root.connection.makeMediaUrl(root.connection.localUser.avatarUrl) : "");
-        }
-
-        onClicked: {
-            if (fileDialog) {
-                return;
+            function findOriginalAvatarUrl(): string {
+                return root.connection && (root.connection.localUser.avatarUrl.toString().length > 0 ? root.connection.makeMediaUrl(root.connection.localUser.avatarUrl) : "");
             }
-            fileDialog = openFileDialog.createObject(this);
-            fileDialog.chosen.connect(receivedSource => {
-                if (!receivedSource) {
+
+            onClicked: {
+                if (fileDialog) {
                     return;
                 }
-                source = receivedSource;
-            });
-            fileDialog.open();
-        }
-
-        QQC2.Button {
-            anchors {
-                bottom: parent.bottom
-                right: parent.right
+                fileDialog = openFileDialog.createObject(this);
+                fileDialog.chosen.connect(receivedSource => {
+                    if (!receivedSource) {
+                        return;
+                    }
+                    source = receivedSource;
+                });
+                fileDialog.open();
             }
-            visible: avatar.source.toString().length === 0
-            icon.name: "cloud-upload"
-            text: i18n("Upload new avatar")
-            display: QQC2.AbstractButton.IconOnly
 
-            onClicked: parent.clicked()
-
-            QQC2.ToolTip.text: text
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-        }
-
-        QQC2.Button {
-            anchors {
-                bottom: parent.bottom
-                right: parent.right
-            }
-            visible: avatar.source.toString().length !== 0
-            icon.name: "edit-clear"
-            text: i18n("Remove current avatar")
-            display: QQC2.AbstractButton.IconOnly
-
-            onClicked: avatar.source = ""
-
-            QQC2.ToolTip.text: text
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-        }
-        Component {
-            id: openFileDialog
-
-            OpenFileDialog {
-                currentFolder: Core.StandardPaths.standardLocations(Core.StandardPaths.PicturesLocation)[0]
-                parentWindow: root.Window.window
-
-                onAccepted: destroy()
-                onRejected: destroy()
-            }
-        }
-    }
-
-    FormCard.FormHeader {
-        title: i18nc("@title:group", "User Information")
-    }
-    FormCard.FormCard {
-        FormCard.FormTextFieldDelegate {
-            id: name
-            label: i18n("Display Name:")
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormTextDelegate {
-            id: userIdDelegate
-            text: i18nc("@info:label", "User ID")
-            description: root.connection.localUserId
-
-            contentItem.children: QQC2.Button {
-                text: i18nc("@action:button", "Copy user ID to clipboard")
-                icon.name: "edit-copy"
+            QQC2.Button {
+                anchors {
+                    bottom: parent.bottom
+                    right: parent.right
+                }
+                visible: avatar.source.toString().length === 0
+                icon.name: "cloud-upload"
+                text: i18n("Upload new avatar")
                 display: QQC2.AbstractButton.IconOnly
 
-                onClicked: {
-                    Clipboard.saveText(root.connection.localUserId);
-                }
+                onClicked: parent.clicked()
 
                 QQC2.ToolTip.text: text
-                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
                 QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Platform.Units.toolTipDelay
             }
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormComboBoxDelegate {
-            id: timezoneLabel
 
-            property string textValue: root.connection ? root.connection.profileField("m.tz") : ""
-
-            visible: root.connection.supportsProfileFields
-            enabled: root.connection.profileFieldWritable("m.tz")
-            text: i18nc("@label:combobox", "Timezone:")
-            model: TimeZoneModel {}
-            textRole: "display"
-            valueRole: "display"
-            onActivated: index => updateTextValue(index)
-
-            function updateTextValue(index: int): void {
-                // "Prefer not to say" choice clears it.
-                if (index === 0) {
-                    textValue = "";
-                    return;
+            QQC2.Button {
+                anchors {
+                    bottom: parent.bottom
+                    right: parent.right
                 }
+                visible: avatar.source.toString().length !== 0
+                icon.name: "edit-clear"
+                text: i18n("Remove current avatar")
+                display: QQC2.AbstractButton.IconOnly
 
-                // Otherwise, set it to the text value which is the IANA identifier
-                textValue = timezoneLabel.currentValue;
-            }
-        }
-    }
+                onClicked: avatar.source = ""
 
-    FormCard.FormHeader {
-        title: i18nc("@title:group", "Password")
-        visible: root.connection.accountManagementUri.length === 0
-    }
-    FormCard.FormCard {
-        visible: root.connection.accountManagementUri.length === 0
-        FormCard.FormTextDelegate {
-            visible: root.connection !== undefined && root.connection.canChangePassword === false
-            text: i18nc("@info", "Your server doesn't support changing your password")
-        }
-        FormCard.FormDelegateSeparator {
-            visible: root.connection !== undefined && root.connection.canChangePassword === false
-        }
-        FormCard.FormTextFieldDelegate {
-            id: currentPassword
-            label: i18nc("@label:textbox", "Current Password:")
-            enabled: root.connection !== undefined && root.connection.canChangePassword !== false
-            echoMode: TextInput.Password
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormTextFieldDelegate {
-            id: newPassword
-            label: i18nc("@label:textbox", "New Password:")
-            enabled: root.connection !== undefined && root.connection.canChangePassword !== false
-            echoMode: TextInput.Password
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormTextFieldDelegate {
-            id: confirmPassword
-            label: i18nc("@label:textbox", "Confirm New Password:")
-            enabled: root.connection !== undefined && root.connection.canChangePassword !== false
-            echoMode: TextInput.Password
-            onTextChanged: if (newPassword.text !== confirmPassword.text && confirmPassword.text.length > 0) {
-                confirmPassword.status = Kirigami.MessageType.Error;
-                confirmPassword.statusMessage = i18nc("@info", "Passwords don't match");
-            } else {
-                confirmPassword.status = Kirigami.MessageType.Information;
-                confirmPassword.statusMessage = '';
+                QQC2.ToolTip.text: text
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Platform.Units.toolTipDelay
             }
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormButtonDelegate {
-            text: i18n("Save")
-            icon.name: "document-save-symbolic"
-            enabled: currentPassword.text.length > 0 && newPassword.text.length > 0 && confirmPassword.text.length > 0 && newPassword.text === confirmPassword.text
-            onClicked: {
-                if (newPassword.text === confirmPassword.text) {
-                    root.connection.changePassword(currentPassword.text, newPassword.text);
+            Component {
+                id: openFileDialog
+
+                OpenFileDialog {
+                    currentFolder: Core.StandardPaths.standardLocations(Core.StandardPaths.PicturesLocation)[0]
+                    parentWindow: root.Window.window
+
+                    onAccepted: destroy()
+                    onRejected: destroy()
                 }
             }
         }
-    }
-    ThreePIdCard {
-        visible: root.connection.accountManagementUri.length === 0
-        connection: root.connection
-        title: i18nc("@title:group", "Email Addresses")
-        medium: "email"
-    }
-    FormCard.FormHeader {
-        visible: root.connection.accountManagementUri.length === 0
-        Layout.fillWidth: true
-        title: i18nc("@title:group", "Identity Server")
-    }
-    FormCard.FormCard {
-        visible: root.connection.accountManagementUri.length === 0
-        IdentityServerDelegate {
+        Forms.FormGroup {
+            title: i18nc("@title:group", "User Information")
+            Forms.FormEntry {
+                id: nameField
+                title: i18n("Display Name:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: QQC2.TextField {
+                    id: name
+                    Layout.fillWidth: true
+                    Accessible.name: nameField.title
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                subtitle: root.connection.localUserId
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: i18nc("@info:label", "User ID")
+                }
+                trailingItems: QQC2.Button {
+                    text: i18nc("@action:button", "Copy user ID to clipboard")
+                    icon.name: "edit-copy"
+                    display: QQC2.AbstractButton.IconOnly
+
+                    onClicked: {
+                        Clipboard.saveText(root.connection.localUserId);
+                    }
+
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.delay: Platform.Units.toolTipDelay
+                    QQC2.ToolTip.visible: hovered
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                visible: root.connection.supportsProfileFields
+                enabled: root.connection.profileFieldWritable("m.tz")
+                title: i18nc("@label:combobox", "Timezone:")
+                fullWidth: true
+                clickEnabled: Platform.Settings.isMobile
+                contentItem: QQC2.ComboBox {
+                    id: timezoneLabel
+                    property string textValue: root.connection ? root.connection.profileField("m.tz") : ""
+                    Layout.fillWidth: true
+                    textRole: "display"
+                    valueRole: "display"
+                    model: TimeZoneModel {}
+                    onActivated: index => updateTextValue(index)
+
+                    function updateTextValue(index: int): void {
+                        // "Prefer not to say" choice clears it.
+                        if (index === 0) {
+                            textValue = "";
+                            return;
+                        }
+
+                        // Otherwise, set it to the text value which is the IANA identifier
+                        textValue = timezoneLabel.currentValue;
+                    }
+                }
+            }
+        }
+        Forms.FormGroup {
+            visible: root.connection.accountManagementUri.length === 0
+            title: i18nc("@title:group", "Password")
+            Forms.FormEntry {
+                visible: root.connection !== undefined && root.connection.canChangePassword === false
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: i18nc("@info", "Your server doesn't support changing your password")
+                }
+            }
+            Forms.FormSeparator {
+                visible: root.connection !== undefined && root.connection.canChangePassword === false
+            }
+            Forms.FormEntry {
+                enabled: root.connection !== undefined && root.connection.canChangePassword !== false
+                title: i18nc("@label:textbox", "Current Password:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: KControls.PasswordField {
+                    id: currentPassword
+                    Layout.fillWidth: true
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                enabled: root.connection !== undefined && root.connection.canChangePassword !== false
+                title: i18nc("@label:textbox", "New Password:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: KControls.PasswordField {
+                    id: newPassword
+                    Layout.fillWidth: true
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                enabled: root.connection !== undefined && root.connection.canChangePassword !== false
+                title: i18nc("@label:textbox", "Confirm New Password:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: KControls.PasswordField {
+                    id: confirmPassword
+                    Layout.fillWidth: true
+                    onTextChanged: if (newPassword.text !== confirmPassword.text && confirmPassword.text.length > 0) {
+                        confirmPassword.status = KControls.MessageType.Error;
+                        confirmPassword.statusMessage = i18nc("@info", "Passwords don't match");
+                    } else {
+                        confirmPassword.status = KControls.MessageType.Information;
+                        confirmPassword.statusMessage = '';
+                    }
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormAction {
+                enabled: currentPassword.text.length > 0 && newPassword.text.length > 0 && confirmPassword.text.length > 0 && newPassword.text === confirmPassword.text
+                action: QQC2.Action {
+                    text: i18n("Save")
+                    icon.name: "document-save-symbolic"
+                    onTriggered: {
+                        if (newPassword.text === confirmPassword.text) {
+                            root.connection.changePassword(currentPassword.text, newPassword.text);
+                        }
+                    }
+                }
+            }
+        }
+        ThreePIdCard {
+            visible: root.connection.accountManagementUri.length === 0
             connection: root.connection
+            title: i18nc("@title:group", "Email Addresses")
+            medium: "email"
         }
-    }
-
-    FormCard.FormHeader {
-        title: i18nc("@title:group", "Account Management")
-    }
-
-    FormCard.FormCard {
-        visible: root.connection.accountManagementUri.length > 0
-        FormCard.FormLinkDelegate {
-            text: i18nc("@info", "Manage Account")
-            url: root.connection.accountManagementUri
-        }
-    }
-
-    FormCard.FormCard {
-        visible: root.connection.accountManagementUri.length === 0
-        FormCard.FormButtonDelegate {
-            id: deactivateAccountButton
-            text: i18nc("@action:button", "Deactivate Account…")
-            icon.name: "trash-empty-symbolic"
-            onClicked: {
-                const component = Qt.createComponent('org.kde.neochat', 'ConfirmDeactivateAccountDialog');
-                const dialog = component.createObject(QQC2.ApplicationWindow.window, {
-                    connection: root.connection,
-                });
-                dialog.open();
+        Forms.FormGroup {
+            visible: root.connection.accountManagementUri.length === 0
+            title: i18nc("@title:group", "Identity Server")
+            IdentityServerDelegate {
+                connection: root.connection
             }
         }
-    }
-
-    FormCard.FormHeader {
-        Layout.fillWidth: true
-        title: i18nc("@title:group", "Server Information")
-    }
-    FormCard.FormCard {
-        FormCard.FormTextDelegate {
-            text: i18n("Homeserver url")
-            description: root.connection.homeserver
+        Forms.FormGroup {
+            visible: root.connection.accountManagementUri.length > 0
+            title: i18nc("@title:group", "Account Management")
+            Forms.FormAction {
+                triggerIcon.name: LayoutMirroring.enabled ? "open-link-symbolic-rtl" : "open-link-symbolic"
+                action: QQC2.Action {
+                    text: i18nc("@info", "Manage Account")
+                    onTriggered: Qt.openUrlExternally(root.connection.accountManagementUri)
+                }
+            }
         }
-
-        /* TODO but needs first some api in Quotient
-        FormCard.FormTextDelegate {
-            text: i18n("Server file upload limit")
-            description: root.connection.homeserver
+        Forms.FormGroup {
+            visible: root.connection.accountManagementUri.length === 0
+            Forms.FormAction {
+                action: QQC2.Action {
+                    text: i18nc("@action:button", "Deactivate Account…")
+                    icon.name: "trash-empty-symbolic"
+                    onTriggered: {
+                        const component = Qt.createComponent('org.kde.neochat', 'ConfirmDeactivateAccountDialog');
+                        const dialog = component.createObject(QQC2.ApplicationWindow.window, {
+                            connection: root.connection,
+                        });
+                        dialog.open();
+                    }
+                }
+            }
         }
-
-        FormCard.FormTextDelegate {
-            text: i18n("Server name")
-            description: root.connection.homeserver
+        Forms.FormGroup {
+            title: i18nc("@title:group", "Server Information")
+            Forms.FormEntry {
+                subtitle: root.connection.homeserver
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: i18n("Homeserver url")
+                }
+            }
+            /* TODO but needs first some api in Quotient
+            Forms.FormEntry {
+                subtitle: root.connection.homeserver
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: i18n("Server file upload limit")
+                }
+            }
+            Forms.FormEntry {
+                subtitle: root.connection.homeserver
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: i18n("Server name")
+                }
+            }
+            Forms.FormEntry {
+                subtitle: root.connection.homeserver
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: i18n("Server version")
+                }
+            }
+            */
         }
-
-        FormCard.FormTextDelegate {
-            text: i18n("Server version")
-            description: root.connection.homeserver
-        }*/
     }
 
     data: Connections {
         target: root.connection
         function onPasswordStatus(status) {
             if (status === NeoChatConnection.Success) {
-                confirmPassword.status = Kirigami.MessageType.Positive
+                confirmPassword.status = KControls.MessageType.Positive
                 confirmPassword.statusMessage = i18nc("@info", "Password changed successfully");
             } else if (status === NeoChatConnection.Wrong) {
-                confirmPassword.status = Kirigami.MessageType.Error
+                confirmPassword.status = KControls.MessageType.Error
                 confirmPassword.statusMessage = i18nc("@info", "Invalid password");
             } else {
-                confirmPassword.status = Kirigami.MessageType.Error
+                confirmPassword.status = KControls.MessageType.Error
                 confirmPassword.statusMessage = i18nc("@info", "Unknown problem while trying to change password");
             }
         }

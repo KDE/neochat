@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
-import QtQuick.Layouts
+import QtQuick.Controls as QQC2
 
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
@@ -15,15 +15,17 @@ LoginStep {
         loginPasswordButton.forceActiveFocus();
     }
 
-    FormCard.FormButtonDelegate {
+    Forms.FormAction {
         id: loginPasswordButton
-        text: i18nc("@action:button", "Login with password")
-        onClicked: root.processed("Password")
+        action: QQC2.Action {
+            text: i18nc("@action:button", "Login with password")
+            onTriggered: root.processed("Password")
+        }
     }
-
-    FormCard.FormButtonDelegate {
-        id: loginSsoButton
-        text: i18nc("@action:button", "Login with single sign-on")
-        onClicked: root.processed("Sso")
+    Forms.FormAction {
+        action: QQC2.Action {
+            text: i18nc("@action:button", "Login with single sign-on")
+            onTriggered: root.processed("Sso")
+        }
     }
 }

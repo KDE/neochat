@@ -5,33 +5,32 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KirigamiControls
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.AbstractFormDelegate {
+Forms.FormEntry{
     id: root
 
     required property NeoChatConnection connection
 
     property bool editServerUrl: false
 
-    text: connection.identityServer
-
     onClicked: editIdServerButton.toggle()
 
     contentItem: RowLayout {
-        spacing: Kirigami.Units.largeSpacing
+        spacing: Platform.Units.largeSpacing
 
         QQC2.Label {
             Layout.fillWidth: true
             visible: !root.editServerUrl
-            text: root.text
+            text: root.connection.identityServer
             elide: Text.ElideRight
         }
         ColumnLayout {
-            Kirigami.ActionTextField {
+            KirigamiControls.ActionTextField {
                 id: editUrlField
                 Layout.fillWidth: true
                 visible: root.editServerUrl
@@ -39,16 +38,16 @@ FormCard.AbstractFormDelegate {
                 Accessible.description: i18n("New identity server url")
 
                 rightActions: [
-                    Kirigami.Action {
+                    QQC2.Action {
                         text: i18nc("@action:button", "Cancel editing identity server url")
                         icon.name: "edit-delete-remove"
                         onTriggered: editIdServerButton.toggle()
                     },
-                    Kirigami.Action {
+                    KirigamiControls.Action {
                         enabled: identityServerHelper.status == IdentityServerHelper.Valid
                         text: i18nc("@action:button", "Confirm new identity server url")
                         icon.name: "checkmark"
-                        visible: editUrlField.text !== root.text
+                        visible: editUrlField.text !== root.connection.identityServer
                         onTriggered: {
                             identityServerHelper.setIdentityServer();
                             editUrlField.text = "";
@@ -63,10 +62,10 @@ FormCard.AbstractFormDelegate {
                     editIdServerButton.toggle();
                 }
             }
-            Kirigami.InlineMessage {
+            KirigamiControls.InlineMessage {
                 id: editUrlStatus
                 visible: root.editServerUrl && text.length > 0 && !warningTimer.running
-                Layout.topMargin: visible ? Kirigami.Units.smallSpacing : 0
+                Layout.topMargin: visible ? Platform.Units.smallSpacing : 0
                 Layout.fillWidth: true
                 text: switch(identityServerHelper.status) {
                 case IdentityServerHelper.Invalid:
@@ -79,11 +78,11 @@ FormCard.AbstractFormDelegate {
 
                 type: switch(identityServerHelper.status) {
                 case IdentityServerHelper.Invalid:
-                    return Kirigami.MessageType.Error;
+                    return KirigamiControls.MessageType.Error;
                 case IdentityServerHelper.Match:
-                    return Kirigami.MessageType.Warning;
+                    return KirigamiControls.MessageType.Warning;
                 default:
-                    return Kirigami.MessageType.Information;
+                    return KirigamiControls.MessageType.Information;
                 }
 
                 Timer {
@@ -108,7 +107,7 @@ FormCard.AbstractFormDelegate {
             }
             QQC2.ToolTip {
                 text: editIdServerButton.text
-                delay: Kirigami.Units.toolTipDelay
+                delay: Platform.Units.toolTipDelay
                 visible: editIdServerButton.hovered
             }
         }
@@ -127,7 +126,7 @@ FormCard.AbstractFormDelegate {
             }
             QQC2.ToolTip {
                 text: removeIdServerButton.text
-                delay: Kirigami.Units.toolTipDelay
+                delay: Platform.Units.toolTipDelay
                 visible: removeIdServerButton.hovered
             }
         }

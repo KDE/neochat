@@ -5,12 +5,15 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.dialogs as KDialogs
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat.libneochat
 
-Kirigami.Dialog {
+KDialogs.Dialog {
     id: root
 
     required property NeoChatRoom parentRoom
@@ -27,24 +30,29 @@ Kirigami.Dialog {
 
     title: i18nc("@title", "Remove Child")
 
-    width: Math.min(QQC2.ApplicationWindow.window.width, Kirigami.Units.gridUnit * 24)
+    width: Math.min(QQC2.ApplicationWindow.window.width, Platform.Units.gridUnit * 24)
 
-    standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+    standardButtons: KDialogs.Dialog.Ok | KDialogs.Dialog.Cancel
 
     onAccepted: parentRoom.removeChild(root.roomId, removeOfficalCheck.checked)
 
-    contentItem: ColumnLayout {
-        spacing: 0
-        FormCard.FormTextDelegate {
-            text: i18n("The child %1 will be removed from the space %2", root.displayName, root.parentDisplayName)
-            textItem.wrapMode: Text.Wrap
+    contentItem: Forms.FormGroup {
+        background: null
+        Forms.FormEntry {
+            contentItem: QQC2.Label {
+                Layout.fillWidth: true
+                text: i18n("The child %1 will be removed from the space %2", root.displayName, root.parentDisplayName)
+                wrapMode: Text.Wrap
+            }
         }
-        FormCard.FormCheckDelegate {
-            id: removeOfficalCheck
+        Forms.FormEntry {
             visible: root.isDeclaredParent
             enabled: root.canSetParent
-            text: i18n("The current space is the official parent of this room, should this be cleared?")
-            checked: root.canSetParent
+            contentItem: QQC2.CheckBox {
+                Layout.fillWidth: true
+                text: i18n("The current space is the official parent of this room, should this be cleared?")
+                checked: root.canSetParent
+            }
         }
     }
 }

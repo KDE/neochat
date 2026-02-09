@@ -7,11 +7,10 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+Kirigami.ScrollablePage {
     id: root
 
     title: i18nc("@title:window", "Devices")
@@ -27,58 +26,61 @@ FormCard.FormCardPage {
         connection: root.connection
     }
 
-    DevicesCard {
-        id: thisDeviceCard
-        title: i18nc("@info:group", "This Device")
-        type: DevicesModel.This
-        showVerifyButton: false
-        devicesModel: root.devicesModel
+    Kirigami.Form {
+        DevicesCard {
+            id: thisDeviceCard
+            title: i18nc("@info:group", "This Device")
+            type: DevicesModel.This
+            showVerifyButton: false
+            devicesModel: root.devicesModel
 
-        FormCard.FormDelegateSeparator {
-            visible: verifyThisDeviceDelegate.visible
+            Kirigami.FormSeparator {}
+            Kirigami.FormEntry {
+                visible: !root.connection.isVerifiedSession || NeoChatConfig.alwaysVerifyDevice
+                clickEnabled: true
+                leadingItems: Kirigami.Icon {
+                    implicitWidth: Kirigami.Units.iconSizes.smallMedium
+                    implicitHeight: Kirigami.Units.iconSizes.smallMedium
+                    source: !root.connection.isVerifiedSession ? "security-low" : "security-high"
+                }
+                contentItem: QQC2.Label {
+                    Layout.fillWidth: true
+                    text: i18nc("@action:button", "Verify This Device")
+                }
+                onClicked: root.connection.startSelfVerification()
+            }
         }
-        FormCard.FormButtonDelegate {
-            id: verifyThisDeviceDelegate
-
-            icon.name: !root.connection.isVerifiedSession ? "security-low" : "security-high"
-            text: i18nc("@action:button", "Verify This Device")
-            description: !root.connection.isVerifiedSession ? i18nc("@info:description", "This device is marked as insecure until it's verified by another device. It's recommended to verify as soon as possible.")
-                            : i18nc("@info:description", "This device is marked as secure.")
-            visible: !root.connection.isVerifiedSession || NeoChatConfig.alwaysVerifyDevice
-            onClicked: root.connection.startSelfVerification()
+        DevicesCard {
+            title: i18nc("@info:group", "Verified Devices")
+            type: DevicesModel.Verified
+            showVerifyButton: true
+            devicesModel: root.devicesModel
         }
-    }
-    DevicesCard {
-        title: i18nc("@info:group", "Verified Devices")
-        type: DevicesModel.Verified
-        showVerifyButton: true
-        devicesModel: root.devicesModel
-    }
-    DevicesCard {
-        title: i18nc("@info:group", "Unverified Devices")
-        type: DevicesModel.Unverified
-        showVerifyButton: true
-        devicesModel: root.devicesModel
-    }
-    DevicesCard {
-        title: i18nc("@info:group", "Devices without Encryption Support")
-        type: DevicesModel.Unencrypted
-        showVerifyButton: false
-        devicesModel: root.devicesModel
-    }
-
-    FormCard.AbstractFormDelegate {
-        Layout.fillWidth: true
-        visible: root.connection && root.devicesModel.count === 0 // We can assume 0 means loading since there is at least one device
-        contentItem: Kirigami.LoadingPlaceholder {}
-    }
-
-    Kirigami.InlineMessage {
-        Layout.fillWidth: true
-        Layout.maximumWidth: Kirigami.Units.gridUnit * 30
-        Layout.alignment: Qt.AlignHCenter
-        text: i18n("Please login to view the signed-in devices for your account.")
-        type: Kirigami.MessageType.Information
-        visible: !root.connection
+        DevicesCard {
+            title: i18nc("@info:group", "Unverified Devices")
+            type: DevicesModel.Unverified
+            showVerifyButton: true
+            devicesModel: root.devicesModel
+        }
+        DevicesCard {
+            title: i18nc("@info:group", "Devices without Encryption Support")
+            type: DevicesModel.Unencrypted
+            showVerifyButton: false
+            devicesModel: root.devicesModel
+        }
+        Kirigami.FormGroup {
+            visible: root.connection && root.devicesModel.count === 0 // We can assume 0 means loading since there is at least one device
+            Kirigami.FormEntry {
+                contentItem: Kirigami.LoadingPlaceholder {}
+            }
+        }
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 30
+            Layout.alignment: Qt.AlignHCenter
+            text: i18n("Please login to view the signed-in devices for your account.")
+            type: Kirigami.MessageType.Information
+            visible: !root.connection
+        }
     }
 }

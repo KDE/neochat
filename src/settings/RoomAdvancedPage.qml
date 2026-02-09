@@ -2,116 +2,114 @@
 // SPDX-FileCopyrightText: 2025 Joshua Goins <josh@redstrate.com>
 // SPDX-License-Identifier: GPL-3.0-only
 
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Window
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.forms as Forms
+import org.kde.kirigami.dialogs as KDialog
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KControls.ScrollablePage {
     id: root
 
     property NeoChatRoom room
 
     title: i18nc("@window:title", "Advanced")
 
-    FormCard.FormCard {
-        Layout.topMargin: Kirigami.Units.gridUnit
-
-        FormCard.FormTextDelegate {
-            id: roomIdDelegate
-            text: i18nc("@info:label", "Room ID")
-            description: root.room.id
-
-            contentItem.children: QQC2.Button {
-                text: i18nc("@action:button", "Copy room ID to clipboard")
-                icon.name: "edit-copy"
-                display: QQC2.AbstractButton.IconOnly
-
-                onClicked: {
-                    Clipboard.saveText(root.room.id);
+    Forms.Form {
+        Forms.FormGroup {
+            Forms.FormEntry {
+                subtitle: root.room.id
+                contentItem: QQC2.Label {
+                    text: i18nc("@info:label", "Room ID")
                 }
+                trailingItems: QQC2.Button {
+                    text: i18nc("@action:button", "Copy room ID to clipboard")
+                    icon.name: "edit-copy"
+                    display: QQC2.AbstractButton.IconOnly
 
-                QQC2.ToolTip.text: text
-                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
-                QQC2.ToolTip.visible: hovered
+                    onClicked: {
+                        Clipboard.saveText(root.room.id);
+                    }
+
+                    QQC2.ToolTip.text: text
+                    QQC2.ToolTip.delay: Platform.Units.toolTipDelay
+                    QQC2.ToolTip.visible: hovered
+                }
             }
-        }
-        FormCard.FormDelegateSeparator {
-            above: roomIdDelegate
-            below: roomVersionDelegate
-        }
-        FormCard.FormTextDelegate {
-            id: roomVersionDelegate
-            text: i18nc("@info:label", "Room Version")
-            description: root.room.version
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                subtitle: root.room.version
+                contentItem: QQC2.Label {
+                    text: i18nc("@info:label", "Room Version")
+                }
+                trailingItems: QQC2.Button {
+                    visible: root.room.canSwitchVersions()
+                    enabled: root.room.version < root.room.maxRoomVersion
+                    text: i18nc("@action:button", "Upgrade Room…")
+                    icon.name: "arrow-up-double"
 
-            contentItem.children: QQC2.Button {
-                visible: root.room.canSwitchVersions()
-                enabled: root.room.version < root.room.maxRoomVersion
-                text: i18nc("@action:button", "Upgrade Room…")
-                icon.name: "arrow-up-double"
-
-                onClicked: {
-                    if (root.room.canSwitchVersions()) {
-                        roomUpgradeDialog.currentRoomVersion = root.room.version;
-                        roomUpgradeDialog.open();
+                    onClicked: {
+                        if (root.room.canSwitchVersions()) {
+                            roomUpgradeDialog.currentRoomVersion = root.room.version;
+                            roomUpgradeDialog.open();
+                        }
+                    }
+                    QQC2.ToolTip {
+                        text: text
+                        delay: Platform.Units.toolTipDelay
                     }
                 }
-
-                QQC2.ToolTip {
-                    text: text
-                    delay: Kirigami.Units.toolTipDelay
+            }
+        }
+        Forms.FormGroup {
+            title: i18nc("@title:group", "Room Creators")
+            visible: creatorModel.count > 0 // This shouldn't be possible, but this is meant for libQuotient <0.10
+            Repeater {
+                id: creatorModel
+                model: root.room.creatorIds
+                delegate: Forms.FormEntry {
+                    id: creatorUserDelegate
+                    required property string modelData
+                    contentItem: QQC2.Label {
+                        text: creatorUserDelegate.modelData
+                        textFormat: Text.PlainText
+                    }
                 }
             }
         }
     }
-    FormCard.FormHeader {
-        title: i18nc("@title:group", "Room Creators")
-        visible: creatorModel.count > 0 // This shouldn't be possible, but this is meant for libQuotient <0.10
 
-        Layout.topMargin: Kirigami.Units.largeSpacing
-    }
-    FormCard.FormCard {
-        visible: creatorModel.count > 0
-
-        Repeater {
-            id: creatorModel
-
-            model: root.room.creatorIds
-
-            delegate: FormCard.FormTextDelegate {
-                id: creatorUserDelegate
-
-                text: modelData
-                textItem.textFormat: Text.PlainText
-            }
-        }
-    }
-
-    property Kirigami.Dialog roomUpgradeDialog: Kirigami.Dialog {
+    property KDialog.Dialog roomUpgradeDialog: KDialog.Dialog {
         id: roomUpgradeDialog
 
         property var currentRoomVersion
 
-        width: Kirigami.Units.gridUnit * 16
+        width: Platform.Units.gridUnit * 16
 
         title: i18nc("@title", "Upgrade the Room")
-        ColumnLayout {
-            FormCard.FormSpinBoxDelegate {
-                id: spinBox
-                label: i18nc("@label:spinbox", "Select new version")
-                from: root.room.version
-                to: root.room.maxRoomVersion
-                value: root.room.version
+        contentItem: Forms.FormGroup {
+            background: null
+            Forms.FormEntry {
+                title: i18nc("@label:spinbox", "Select new version")
+                contentItem: QQC2.SpinBox {
+                    id: spinBox
+                    Layout.fillWidth: true
+                    from: root.room.version
+                    to: root.room.maxRoomVersion
+                    value: root.room.version
+                }
             }
         }
         customFooterActions: [
-            Kirigami.Action {
+            QQC2.Action {
                 text: i18nc("@action:button", "Confirm")
                 icon.name: "dialog-ok"
                 onTriggered: {

@@ -2,9 +2,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
@@ -15,15 +17,28 @@ LoginStep {
         registrationTokenField.forceActiveFocus();
     }
 
-    FormCard.FormTextFieldDelegate {
-        id: registrationTokenField
-        label: i18nc("@label", "Registration Token:")
-        echoMode: TextInput.Password
-        onTextChanged: timer.restart()
-        statusMessage: Registration.status === Registration.InvalidRegistrationToken ? i18nc("@info", "Invalid registration token") : ""
-        Keys.onReturnPressed: {
-            if (root.nextAction.enabled) {
-                root.nextAction.trigger();
+    Forms.FormEntry {
+        id: registrationTokenTextField
+        title: i18nc("@label", "Registration Token:")
+        clickEnabled: false
+        contentItem: ColumnLayout {
+            Layout.fillWidth: true
+            KControls.PasswordField {
+                id: registrationTokenField
+                Layout.fillWidth: true
+                placeholderText: i18n("Registration token")
+                onTextChanged: timer.restart()
+                Keys.onReturnPressed: {
+                    if (root.nextAction.enabled) {
+                        root.nextAction.trigger();
+                    }
+                }
+            }
+            KControls.InlineMessage {
+                Layout.fillWidth: true
+                visible: Registration.status === Registration.InvalidRegistrationToken
+                text: i18nc("@info", "Invalid registration token")
+                type: KControls.MessageType.Error
             }
         }
     }
@@ -34,12 +49,12 @@ LoginStep {
         onTriggered: Registration.registrationToken = registrationTokenField.text
     }
 
-    nextAction: Kirigami.Action {
+    nextAction: QQC2.Action {
         onTriggered: Registration.registerAccount();
         enabled: Registration.status === Registration.Ready || Registration.status === Registration.NoRegistrationTokenPrevalidation
     }
 
-    previousAction: Kirigami.Action {
+    previousAction: QQC2.Action {
         onTriggered: root.processed("RegisterPassword")
     }
 }

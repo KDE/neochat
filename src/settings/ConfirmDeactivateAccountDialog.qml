@@ -5,11 +5,13 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-import org.kde.kirigamiaddons.formcard as FormCard
-import org.kde.kirigami as Kirigami
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.dialogs as KDialogs
+import org.kde.kirigami.forms as Forms
+
 import org.kde.neochat
 
-Kirigami.PromptDialog {
+KDialogs.PromptDialog {
     id: root
 
     required property NeoChatConnection connection
@@ -17,25 +19,28 @@ Kirigami.PromptDialog {
     title: i18nc("@title:dialog", "Confirm Account Deactivation")
     subtitle: i18n("Your account will be permanently disabled.\nThis cannot be undone.\nYour Matrix ID will not be available for new accounts.\nYour messages will stay available.")
 
-    dialogType: Kirigami.PromptDialog.Warning
+    dialogType: KDialogs.PromptDialog.Warning
     standardButtons: QQC2.Dialog.Cancel
 
     onAccepted: root.connection.deactivateAccount(passwordField.text, eraseDelegate.checked)
 
-    mainItem: ColumnLayout {
-        FormCard.FormTextFieldDelegate {
-            id: passwordField
-            label: i18nc("@label:textbox", "Password")
-            echoMode: TextInput.Password
-            horizontalPadding: 0
-            bottomPadding: 0
+    mainItem: Forms.FormGroup {
+        background: null
+        Forms.FormEntry {
+            title: i18n("Password:")
+            clickEnabled: false
+            contentItem: KControls.PasswordField {
+                id: passwordField
+                Layout.fillWidth: true
+            }
         }
-
-        FormCard.FormCheckDelegate {
-            id: eraseDelegate
-            text: i18nc("@label:checkbox", "Erase Data")
-            description: i18nc("@info", "Request your server to delete as much user data as possible.")
-            visible: connection.canEraseData
+        Forms.FormEntry {
+            visible: root.connection.canEraseData
+            subtitle: i18nc("@info", "Request your server to delete as much user data as possible.")
+            contentItem: QQC2.CheckBox {
+                id: eraseDelegate
+                text: i18nc("@label:checkbox", "Erase Data")
+            }
         }
     }
 

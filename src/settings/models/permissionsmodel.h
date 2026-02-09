@@ -24,13 +24,18 @@ class PermissionsModel : public QAbstractListModel
      */
     Q_PROPERTY(NeoChatRoom *room READ room WRITE setRoom NOTIFY roomChanged)
 
+    /**
+     * @brief Whether the model data has been loaded from the server.
+     */
+    Q_PROPERTY(bool loaded READ loaded NOTIFY loadedChanged)
+
 public:
     /**
      * @brief Defines the model roles.
      */
     enum Roles {
         NameRole = Qt::UserRole, /**< The permission name. */
-        SubtitleRole, /**< The description of the permission. */
+        DescriptionRole, /**< The description of the permission. */
         TypeRole, /**< The base type of the permission, normally the event type id except for ban, kick, etc. */
         LevelRole, /**< The current power level for the permission. */
         LevelNameRole, /**< The current power level for the permission as a string. */
@@ -45,6 +50,8 @@ public:
 
     NeoChatRoom *room() const;
     void setRoom(NeoChatRoom *room);
+
+    bool loaded() const;
 
     /**
      * @brief Get the given role value at the given index.
@@ -79,6 +86,7 @@ public:
 
 Q_SIGNALS:
     void roomChanged();
+    void loadedChanged();
 
 private:
     QPointer<NeoChatRoom> m_room;

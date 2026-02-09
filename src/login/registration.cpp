@@ -172,7 +172,7 @@ void Registration::registerAccount()
         m_terms.clear();
         for (const auto &term : params["m.login.terms"_L1]["policies"_L1].toObject().keys()) {
             QVariantMap termData;
-            termData["title"_L1] = params["m.login.terms"_L1]["policies"_L1][term]["en"_L1]["name"_L1].toString();
+            termData["name"_L1] = params["m.login.terms"_L1]["policies"_L1][term]["en"_L1]["name"_L1].toString();
             termData["url"_L1] = params["m.login.terms"_L1]["policies"_L1][term]["en"_L1]["url"_L1].toString();
             m_terms += termData;
             Q_EMIT termsChanged();

@@ -9,7 +9,7 @@ import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
 
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.forms as Forms
 import org.kde.kirigamiaddons.delegates as Delegates
 
 import org.kde.neochat
@@ -28,42 +28,43 @@ Kirigami.Dialog {
 
     contentItem: ColumnLayout {
         spacing: 0
-
-        FormCard.FormComboBoxDelegate {
-            id: pollTypeCombo
-
-            text: i18nc("@label The type of poll to create", "Show Results:")
-            currentIndex: 0
-            textRole: "text"
-            valueRole: "value"
-            model: [
-                { value: PollKind.Disclosed, text: i18nc("@item:inlistbox Show results after a user votes", "After Voting") },
-                { value: PollKind.Undisclosed, text: i18nc("@item:inlistbox Show results after the poll ends", "After Poll Ends") }
-            ]
-        }
-        FormCard.AbstractFormDelegate {
-            id: anonymousWarningDelegate
-
-            contentItem: Kirigami.InlineMessage {
-                showCloseButton: false
-                visible: true
-                type: Kirigami.MessageType.Information
-                position: Kirigami.InlineMessage.Position.Inline
-                text: i18nc("@info", "Votes are not anonymous and will be visible to everyone in the room.")
+        Forms.FormEntry {
+            title: i18nc("@label The type of poll to create", "Show Results:")
+            fullWidth: true
+            clickEnabled: Kirigami.Settings.isMobile
+            contentItem: QQC2.ComboBox {
+                id: pollTypeCombo
+                Layout.fillWidth: true
+                currentIndex: 0
+                textRole: "text"
+                valueRole: "value"
+                model: [
+                    { value: PollKind.Disclosed, text: i18nc("@item:inlistbox Show results after a user votes", "After Voting") },
+                    { value: PollKind.Undisclosed, text: i18nc("@item:inlistbox Show results after the poll ends", "After Poll Ends") }
+                ]
             }
         }
-        FormCard.FormDelegateSeparator {
-            above: anonymousWarningDelegate
-            below: questionTextField
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            showCloseButton: false
+            visible: true
+            type: Kirigami.MessageType.Information
+            position: Kirigami.InlineMessage.Position.Inline
+            text: i18nc("@info", "Votes are not anonymous and will be visible to everyone in the room.")
         }
-        FormCard.FormTextFieldDelegate {
+        Forms.FormSeparator {}
+        QQC2.Label {
+            id: questionTextFieldLabel
+            Layout.fillWidth: true
+            text: i18nc("@label", "Question:")
+        }
+        QQC2.TextField {
             id: questionTextField
-            label: i18nc("@label", "Question:")
+            Layout.fillWidth: true
+            Accessible.name: questionTextFieldLabel.text
             placeholderText: i18nc("@info:placeholder Example poll question", "What's your favorite food?")
         }
-        FormCard.FormDelegateSeparator {
-            above: questionTextField
-        }
+        Forms.FormSeparator {}
         Repeater {
             id: optionRepeater
 
@@ -94,9 +95,8 @@ Kirigami.Dialog {
                     return textValues;
                 }
             }
-            delegate: FormCard.AbstractFormDelegate {
+            delegate: Forms.FormEntry {
                 id: optionDelegate
-
                 required property int index
                 required property string optionText
 
@@ -137,8 +137,6 @@ Kirigami.Dialog {
                         }
                     }
                 }
-
-                background: null
             }
         }
     }

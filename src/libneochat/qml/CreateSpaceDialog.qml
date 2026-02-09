@@ -5,12 +5,13 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.dialogs as KDialog
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-Kirigami.Dialog {
+KDialog.Dialog {
     id: root
 
     property string parentId
@@ -20,7 +21,7 @@ Kirigami.Dialog {
     signal newChild(string childName)
 
     title: i18nc("@title", "Create a Space")
-    implicitWidth: Kirigami.Units.gridUnit * 20
+    implicitWidth: Platform.Units.gridUnit * 20
     showCloseButton: false
     standardButtons: QQC2.Dialog.Cancel
 
@@ -42,12 +43,13 @@ Kirigami.Dialog {
     }
 
     ColumnLayout {
-        spacing: Kirigami.Units.largeSpacing
-
-        FormCard.FormTextFieldDelegate {
-            id: roomNameField
-            label: i18nc("@info:label Name of the space", "Name:")
-            placeholderText: i18nc("@info:placeholder", "New Space")
+        Forms.FormEntry {
+            title: i18nc("@info:label Name of the space", "Name:")
+            contentItem: QQC2.TextField {
+                id: roomNameField
+                Layout.fillWidth: true
+                placeholderText: i18nc("@info:placeholder", "New Space")
+            }
         }
     }
 }

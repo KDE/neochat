@@ -4,14 +4,19 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 import QtQuick.Window
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KirigamiControls
+import org.kde.kirigami.layouts as KirigamiLayouts
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KirigamiControls.ScrollablePage {
     id: root
 
     required property NeoChatRoom room
@@ -19,27 +24,30 @@ FormCard.FormCardPage {
 
     title: root.eventType
 
-    FormCard.FormHeader {
-        title: i18nc("The name of one instance of a state of configuration. Unless you really know what you're doing, best leave this untranslated.", "State Keys")
-    }
-    FormCard.FormCard {
-        Repeater {
-            model: StateKeysModel {
-                id: stateKeysModel
-                room: root.room
-                eventType: root.eventType
-            }
+    Forms.Form {
+        Forms.FormGroup {
+            title: i18nc("The name of one instance of a state of configuration. Unless you really know what you're doing, best leave this untranslated.", "State Keys")
+            Repeater {
+                model: StateKeysModel {
+                    id: stateKeysModel
+                    room: root.room
+                    eventType: root.eventType
+                }
 
-            delegate: FormCard.FormButtonDelegate {
-                required property string stateKey
-                text: stateKey
-                onClicked: root.openEventSource(stateKey)
+                delegate: Forms.FormAction {
+                    id: stateKeyDelegate
+                    required property string stateKey
+                    action: QQC2.Action {
+                        text: stateKeyDelegate.stateKey
+                        onTriggered: root.openEventSource(stateKey)
+                    }
+                }
             }
         }
     }
 
     function openEventSource(stateKey: string): void {
-        (Kirigami.PageStack.pageStack as Kirigami.PageRow).pushDialogLayer(Qt.createComponent('org.kde.neochat', 'MessageSourceSheet'), {
+        (KirigamiLayouts.PageStack.pageStack as KirigamiControls.PageRow).pushDialogLayer(Qt.createComponent('org.kde.neochat', 'MessageSourceSheet'), {
             model: stateKeysModel,
             allowEdit: true,
             room: root.room,
@@ -47,7 +55,7 @@ FormCard.FormCardPage {
             stateKey: stateKey
         }, {
             title: i18nc("@title:window", "Event Source"),
-            width: Kirigami.Units.gridUnit * 25
+            width: Platform.Units.gridUnit * 25
         });
     }
 }

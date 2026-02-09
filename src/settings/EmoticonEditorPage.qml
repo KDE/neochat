@@ -9,12 +9,14 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Window
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KControls.ScrollablePage {
     id: root
 
     required property string description
@@ -26,45 +28,47 @@ FormCard.FormCardPage {
     property bool newEmoticon: false
     required property var emoticonType
 
-    title: emoticonType === EmoticonFormCard.Stickers ? (newEmoticon ? i18nc("@title:window", "Add Sticker") : i18nc("@title:window", "Edit Sticker")) : (newEmoticon ? i18nc("@title:window", "Add Emoji") : i18nc("@title:window", "Edit Emoji"))
+    title: emoticonType === EmoticonFormGroup.Stickers ? (newEmoticon ? i18nc("@title:window", "Add Sticker") : i18nc("@title:window", "Edit Sticker")) : (newEmoticon ? i18nc("@title:window", "Add Emoji") : i18nc("@title:window", "Edit Emoji"))
 
-    FormCard.FormHeader {
-        title: root.emoticonType === EmoticonFormCard.Stickers ? i18nc("@info:group", "Sticker") : i18nc("@info:group", "Emoji")
-    }
-    FormCard.FormCard {
-        FormCard.AbstractFormDelegate {
-            background: Item {}
-            contentItem: RowLayout {
-                Item {
+    Forms.Form {
+        Forms.FormGroup {
+            title: root.emoticonType === EmoticonFormGroup.Stickers ? i18nc("@info:group", "Sticker") : i18nc("@info:group", "Emoji")
+
+            Forms.FormEntry {
+                contentItem: Item {
                     Layout.fillWidth: true
-                }
-                Image {
-                    id: image
-                    Layout.alignment: Qt.AlignRight
-                    Layout.minimumWidth: Kirigami.Units.gridUnit * 4
-                    Layout.minimumHeight: Kirigami.Units.gridUnit * 4
-                    source: root.url
-                    sourceSize.width: Kirigami.Units.gridUnit * 4
-                    sourceSize.height: Kirigami.Units.gridUnit * 4
-
-                    Kirigami.Icon {
-                        source: root.emoticonType === EmoticonFormCard.Stickers ? "stickers" : "preferences-desktop-emoticons"
-                        anchors.fill: parent
-                        visible: parent.status !== Image.Ready
+                    implicitWidth: Math.max(image.implicitWidth, Platform.Units.gridUnit * 4)
+                    implicitHeight: Math.max(image.implicitHeight, Platform.Units.gridUnit * 4)
+                    Image {
+                        id: image
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        source: root.url
+                        sourceSize.width: Platform.Units.gridUnit * 4
+                        sourceSize.height: Platform.Units.gridUnit * 4
                     }
-
+                    Primitives.Icon {
+                        id: defaultIcon
+                        anchors.top: parent.top
+                        anchors.bottom: parent.bottom
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        implicitWidth: Platform.Units.gridUnit * 4
+                        implicitHeight: Platform.Units.gridUnit * 4
+                        source: root.emoticonType === EmoticonFormGroup.Stickers ? "stickers" : "preferences-desktop-emoticons"
+                        visible: image.status !== Image.Ready
+                    }
                     QQC2.Button {
                         icon.name: "edit-entry"
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
+                        anchors.right: defaultIcon.visible ? defaultIcon.right : image.right
+                        anchors.bottom: defaultIcon.visible ? defaultIcon.bottom : image.bottom
                         onClicked: mouseArea.clicked()
-                        text: image.source != "" ? i18n("Change Image") : i18n("Set Image")
+                        text: image.source !== "" ? i18n("Change Image") : i18n("Set Image")
                         QQC2.ToolTip.text: text
                         QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                        QQC2.ToolTip.delay: Platform.Units.toolTipDelay
                         display: QQC2.Button.IconOnly
                     }
-
                     MouseArea {
                         id: mouseArea
                         anchors.fill: parent
@@ -90,45 +94,56 @@ FormCard.FormCardPage {
                         }
                     }
                 }
-                Item {
+            }
+            Forms.FormEntry {
+                id: shortcodeField
+                title: i18n("Shortcode:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: QQC2.TextField {
                     Layout.fillWidth: true
+                    Accessible.name: shortcodeField.title
+                    onTextChanged: root.shortcode = text
                 }
             }
-        }
-        FormCard.FormTextFieldDelegate {
-            label: i18n("Shortcode:")
-            text: root.shortcode
-            onTextChanged: root.shortcode = text
-        }
-        FormCard.FormTextFieldDelegate {
-            label: i18n("Description:")
-            text: root.description
-            onTextChanged: root.description = text
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormButtonDelegate {
-            id: save
-            text: i18n("Save")
-            icon.name: "document-save"
-            enabled: !root.newEmoticon || (image.source.toString().length > 0 && root.shortcode && root.description)
-            onClicked: {
-                if (root.newEmoticon) {
-                    root.model.addEmoticon(image.source, root.shortcode, root.description, root.emoticonType === EmoticonFormCard.Stickers ? "sticker" : "emoticon");
-                } else {
-                    if (root.description !== root.description) {
-                        root.model.setEmoticonBody(root.proxyModel.mapToSource(root.proxyModel.index(root.model.index, 0)).row, root.description);
-                    }
-                    if (root.shortcode !== root.shortcode) {
-                        root.model.setEmoticonShortcode(root.proxyModel.mapToSource(root.proxyModel.index(root.model.index, 0)).row, root.shortcode);
-                    }
-                    if (image.source + "" !== root.url) {
-                        root.model.setEmoticonImage(root.proxyModel.mapToSource(root.proxyModel.index(root.model.index, 0)).row, image.source);
+            Forms.FormEntry {
+                id: descriptionField
+                title: i18n("Description:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: QQC2.TextField {
+                    Layout.fillWidth: true
+                    Accessible.name: descriptionField.title
+                    onTextChanged: root.description = text
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormAction {
+                enabled: !root.newEmoticon || (image.source.toString().length > 0 && root.shortcode && root.description)
+                action: QQC2.Action {
+                    text: i18n("Save")
+                    icon.name: "document-save"
+                    onTriggered: {
+                        if (root.newEmoticon) {
+                            root.model.addEmoticon(image.source, root.shortcode, root.description, root.emoticonType === EmoticonFormGroup.Stickers ? "sticker" : "emoticon");
+                        } else {
+                            if (root.description !== root.description) {
+                                root.model.setEmoticonBody(root.proxyModel.mapToSource(root.proxyModel.index(root.model.index, 0)).row, root.description);
+                            }
+                            if (root.shortcode !== root.shortcode) {
+                                root.model.setEmoticonShortcode(root.proxyModel.mapToSource(root.proxyModel.index(root.model.index, 0)).row, root.shortcode);
+                            }
+                            if (image.source + "" !== root.url) {
+                                root.model.setEmoticonImage(root.proxyModel.mapToSource(root.proxyModel.index(root.model.index, 0)).row, image.source);
+                            }
+                        }
+                        root.closeDialog();
                     }
                 }
-                root.closeDialog();
             }
         }
     }
+
     property Component openFileDialog: Component {
         OpenFileDialog {
             currentFolder: Core.StandardPaths.standardLocations(Core.StandardPaths.PicturesLocation)[0]

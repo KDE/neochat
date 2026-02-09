@@ -5,128 +5,121 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KControls.ScrollablePage {
     id: root
 
     title: i18nc("@title:window", "Proxy")
     property int currentType
     property bool proxyConfigChanged: false
 
-    FormCard.FormCard {
-        Layout.topMargin: Kirigami.Units.largeSpacing * 4
-
-        FormCard.FormRadioDelegate {
-            id: systemDefault
-            text: i18n("System Default")
-            checked: root.currentType === 0
-            enabled: !NeoChatConfig.isProxyTypeImmutable
-            onToggled: {
-                root.currentType = 0
-            }
-        }
-
-        FormCard.FormDelegateSeparator { below: systemDefault; above: noProxy }
-
-        FormCard.FormRadioDelegate {
-            id:noProxy
-            text: i18n("No Proxy")
-            checked: root.currentType === 3
-            enabled: !NeoChatConfig.isProxyTypeImmutable
-            onToggled: {
-                root.currentType = 3;
-            }
-        }
-
-        FormCard.FormDelegateSeparator { below: noProxy; above: http }
-
-        FormCard.FormRadioDelegate {
-            id: http
-            text: i18n("HTTP")
-            checked: root.currentType === 1
-            enabled: !NeoChatConfig.isProxyTypeImmutable
-            onToggled: {
-                root.currentType = 1
-            }
-        }
-
-        FormCard.FormDelegateSeparator { below: http; above: socks5 }
-
-        FormCard.FormRadioDelegate {
-            id: socks5
-            text: i18n("Socks5")
-            checked: root.currentType === 2
-            enabled: !NeoChatConfig.isProxyTypeImmutable
-            onToggled: {
-                root.currentType = 2
-            }
-        }
-    }
-
-    FormCard.FormHeader {
-        title: i18n("Proxy Settings")
-    }
-
-    FormCard.FormCard {
-        // It makes no sense to configure proxy settings for "System Default" and "No Proxy"
-        enabled: root.currentType !== 0 && root.currentType !== 3
-
-        FormCard.FormTextFieldDelegate {
-            id: hostField
-            label: i18n("Host")
-            text: NeoChatConfig.proxyHost
-            inputMethodHints: Qt.ImhUrlCharactersOnly
-            onEditingFinished: {
-                root.proxyConfigChanged = true
-            }
-        }
-        FormCard.FormDelegateSeparator { below: hostField; above: portField }
-        // we probably still need a FormSpinBoxDelegate
-        FormCard.AbstractFormDelegate {
-            Layout.fillWidth: true
-            contentItem: RowLayout {
-                QQC2.Label {
-                    text: i18n("Port")
-                    Layout.fillWidth: true
-                }
-                QQC2.SpinBox {
-                    id: portField
-                    value: NeoChatConfig.proxyPort
-                    from: 0
-                    to: 65536
-                    validator: IntValidator {bottom: portField.from; top: portField.to}
-                    textFromValue: function(value, locale) {
-                        return value // it will add a thousands separator if we don't do this, not sure why
+    Forms.Form {
+        Forms.FormGroup {
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: i18n("System Default")
+                    checked: root.currentType === 0
+                    enabled: !NeoChatConfig.isProxyTypeImmutable
+                    onToggled: {
+                        root.currentType = 0
                     }
-                    onValueChanged: {
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: i18n("No Proxy")
+                    checked: root.currentType === 3
+                    enabled: !NeoChatConfig.isProxyTypeImmutable
+                    onToggled: {
+                        root.currentType = 3;
+                    }
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: i18n("HTTP")
+                    checked: root.currentType === 1
+                    enabled: !NeoChatConfig.isProxyTypeImmutable
+                    onToggled: {
+                        root.currentType = 1
+                    }
+                }
+            }
+            Forms.FormEntry {
+                contentItem: QQC2.RadioButton {
+                    text: i18n("Socks5")
+                    checked: root.currentType === 2
+                    enabled: !NeoChatConfig.isProxyTypeImmutable
+                    onToggled: {
+                        root.currentType = 2
+                    }
+                }
+            }
+        }
+        Forms.FormGroup {
+            title: i18n("Proxy Settings")
+            visible: root.currentType !== 0 && root.currentType !== 3
+            Forms.FormEntry {
+                title: i18n("Host:")
+                contentItem: QQC2.TextField {
+                    id: hostField
+                    text: NeoChatConfig.proxyHost
+                    inputMethodHints: Qt.ImhUrlCharactersOnly
+                    onEditingFinished: {
                         root.proxyConfigChanged = true
                     }
                 }
             }
-        }
-        FormCard.FormDelegateSeparator { below: portField; above: userField }
-        FormCard.FormTextFieldDelegate {
-            id: userField
-            label: i18n("User")
-            text: NeoChatConfig.proxyUser
-            inputMethodHints: Qt.ImhUrlCharactersOnly
-            onEditingFinished: {
-                root.proxyConfigChanged = true
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                contentItem: RowLayout {
+                    QQC2.Label {
+                        text: i18n("Port")
+                        Layout.fillWidth: true
+                    }
+                    QQC2.SpinBox {
+                        id: portField
+                        value: NeoChatConfig.proxyPort
+                        from: 0
+                        to: 65536
+                        validator: IntValidator {bottom: portField.from; top: portField.to}
+                        textFromValue: function(value, locale) {
+                            return value // it will add a thousands separator if we don't do this, not sure why
+                        }
+                        onValueChanged: {
+                            root.proxyConfigChanged = true
+                        }
+                    }
+                }
             }
-        }
-        FormCard.FormDelegateSeparator { below: userField; above: passwordField }
-        FormCard.FormTextFieldDelegate {
-            id: passwordField
-            label: i18n("Password")
-            text: NeoChatConfig.proxyPassword
-            echoMode: TextInput.Password
-            inputMethodHints: Qt.ImhUrlCharactersOnly
-            onEditingFinished: {
-                root.proxyConfigChanged = true
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                title: i18n("User")
+                contentItem: QQC2.TextField {
+                    id: userField
+                    text: NeoChatConfig.proxyUser
+                    inputMethodHints: Qt.ImhUrlCharactersOnly
+                    onEditingFinished: {
+                        root.proxyConfigChanged = true
+                    }
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                title: i18n("Password:")
+                contentItem: KControls.PasswordField {
+                    id: passwordField
+                    Layout.fillWidth: true
+                    text: NeoChatConfig.proxyPassword
+                    inputMethodHints: Qt.ImhUrlCharactersOnly
+                    onEditingFinished: {
+                        root.proxyConfigChanged = true
+                    }
+                }
             }
         }
     }

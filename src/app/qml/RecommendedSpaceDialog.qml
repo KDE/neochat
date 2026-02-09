@@ -4,64 +4,68 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
-import org.kde.kirigamiaddons.components
+
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KirigamiControls
+import org.kde.kirigami.dialogs as KDialog
+import org.kde.kirigami.forms as Forms
+import org.kde.kirigamiaddons.labs.components as KirigamiComponents
 
 import org.kde.neochat
 
-Kirigami.Dialog {
+KDialog.Dialog {
     id: root
 
     property var connection
 
-    leftPadding: 0
-    rightPadding: 0
-    topPadding: 0
-    bottomPadding: 0
-
     title: i18nc("@title Join <name of a space>", "Join %1", SpaceHierarchyCache.recommendedSpaceDisplayName)
 
-    width: Math.min(QQC2.ApplicationWindow.window.width, Kirigami.Units.gridUnit * 24)
+    width: Math.min(QQC2.ApplicationWindow.window.width, Platform.Units.gridUnit * 24)
 
     contentItem: ColumnLayout {
-        FormCard.AbstractFormDelegate {
-            background: null
-            contentItem: RowLayout {
-                spacing: Kirigami.Units.largeSpacing
-                Avatar {
-                    source: SpaceHierarchyCache.recommendedSpaceAvatar.toString().length > 0 ? root.connection.makeMediaUrl(SpaceHierarchyCache.recommendedSpaceAvatar) : 0
-                    name: SpaceHierarchyCache.recommendedSpaceDisplayName
-                }
-                ColumnLayout {
+        spacing: 0
+        RowLayout {
+            Layout.leftMargin: Platform.Units.largeSpacing
+            Layout.rightMargin: Platform.Units.largeSpacing
+            Layout.bottomMargin: Platform.Units.largeSpacing
+            spacing: Platform.Units.largeSpacing
+            KirigamiComponents.Avatar {
+                source: SpaceHierarchyCache.recommendedSpaceAvatar.toString().length > 0 ? root.connection.makeMediaUrl(SpaceHierarchyCache.recommendedSpaceAvatar) : 0
+                name: SpaceHierarchyCache.recommendedSpaceDisplayName
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                KirigamiControls.Heading {
                     Layout.fillWidth: true
-                    Kirigami.Heading {
-                        Layout.fillWidth: true
-                        text: SpaceHierarchyCache.recommendedSpaceDisplayName
-                    }
-                    QQC2.Label {
-                        Layout.fillWidth: true
-                        text: SpaceHierarchyCache.recommendedSpaceDescription
-                    }
+                    text: SpaceHierarchyCache.recommendedSpaceDisplayName
+                }
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    text: SpaceHierarchyCache.recommendedSpaceDescription
                 }
             }
         }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormButtonDelegate {
-            text: i18nc("@action:button", "Join")
-            icon.name: "list-add-symbolic"
-            onClicked: {
-                SpaceHierarchyCache.recommendedSpaceHidden = true;
-                RoomManager.resolveResource(SpaceHierarchyCache.recommendedSpaceId, "join");
-                root.close();
+        Forms.FormSeparator {}
+        Forms.FormAction {
+            id: joinButton
+            action: QQC2.Action {
+                text: i18nc("@action:button", "Join")
+                icon.name: "list-add-symbolic"
+                onTriggered: {
+                    SpaceHierarchyCache.recommendedSpaceHidden = true;
+                    RoomManager.resolveResource(SpaceHierarchyCache.recommendedSpaceId, "join");
+                    root.close();
+                }
             }
         }
-        FormCard.FormButtonDelegate {
-            icon.name: "mail-thread-ignored-symbolic"
-            text: i18nc("@action:button", "Ignore")
-            onClicked: {
-                SpaceHierarchyCache.recommendedSpaceHidden = true;
-                root.close();
+        Forms.FormAction {
+            action: QQC2.Action {
+                text: i18nc("@action:button", "Ignore")
+                icon.name: "mail-thread-ignored-symbolic"
+                onTriggered: {
+                    SpaceHierarchyCache.recommendedSpaceHidden = true;
+                    root.close();
+                }
             }
         }
     }

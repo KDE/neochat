@@ -2,35 +2,39 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.forms as Forms
 
-import org.kde.neochat
+import org.kde.neochat.login
 
 LoginStep {
     id: root
+
+    Layout.fillWidth: true
 
     onActiveFocusChanged: if (activeFocus) {
         loginButton.forceActiveFocus(Qt.TabFocusReason);
     }
 
-    Layout.fillWidth: true
-
-    spacing: 0
-
-    FormCard.FormButtonDelegate {
+    Forms.FormAction {
         id: loginButton
-        icon.name: "user-symbolic"
-        text: i18nc("@action:button", "Login")
-        onClicked: root.processed("Login")
+        Layout.fillWidth: true
+        action: QQC2.Action {
+            text: i18nc("@action:button", "Login")
+            icon.name: "user-symbolic"
+            onTriggered: root.processed("Login")
+        }
     }
-
-    FormCard.FormDelegateSeparator {}
-
-    FormCard.FormButtonDelegate {
-        icon.name: "network-server-symbolic"
-        text: i18nc("@action:button", "Register")
-        onClicked: root.processed("Homeserver")
+    Forms.FormSeparator {}
+    Forms.FormAction {
+        action: QQC2.Action {
+            text: i18nc("@action:button", "Register")
+            icon.name: "network-server-symbolic"
+            onTriggered: root.processed("Homeserver")
+        }
     }
 }

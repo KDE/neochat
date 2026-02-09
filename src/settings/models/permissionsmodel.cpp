@@ -132,6 +132,8 @@ static const QStringList generalPermissions = {
 PermissionsModel::PermissionsModel(QObject *parent)
     : QAbstractListModel(parent)
 {
+    connect(this, &PermissionsModel::rowsInserted, this, &PermissionsModel::loadedChanged);
+    connect(this, &PermissionsModel::rowsRemoved, this, &PermissionsModel::loadedChanged);
 }
 
 NeoChatRoom *PermissionsModel::room() const
@@ -148,6 +150,11 @@ void PermissionsModel::setRoom(NeoChatRoom *room)
     Q_EMIT roomChanged();
 
     initializeModel();
+}
+
+bool PermissionsModel::loaded() const
+{
+    return rowCount() > 0;
 }
 
 void PermissionsModel::initializeModel()
@@ -197,7 +204,7 @@ QVariant PermissionsModel::data(const QModelIndex &index, int role) const
         }
         return permission;
     }
-    if (role == SubtitleRole) {
+    if (role == DescriptionRole) {
         if (knownPermissions.contains(permission) && permissionNames.keys().contains(permission)) {
             return permission;
         }
@@ -251,7 +258,7 @@ QHash<int, QByteArray> PermissionsModel::roleNames() const
 {
     QHash<int, QByteArray> roles = QAbstractItemModel::roleNames();
     roles[NameRole] = "name";
-    roles[SubtitleRole] = "subtitle";
+    roles[DescriptionRole] = "description";
     roles[TypeRole] = "type";
     roles[LevelRole] = "level";
     roles[LevelNameRole] = "levelName";

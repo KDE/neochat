@@ -5,17 +5,19 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.forms as Forms
+import org.kde.kirigami.dialogs as KDialogs
 
-Kirigami.Dialog {
+KDialogs.Dialog {
     id: root
 
     signal submitPassword(string password)
 
     title: i18nc("@title:dialog", "Enter password")
 
-    preferredWidth: Kirigami.Units.gridUnit * 24
+    preferredWidth: Platform.Units.gridUnit * 24
 
     standardButtons: QQC2.Dialog.Ok | QQC2.Dialog.Cancel
     onAccepted: {
@@ -24,11 +26,16 @@ Kirigami.Dialog {
         root.close();
     }
 
-    ColumnLayout {
-        FormCard.FormTextFieldDelegate {
-            id: passwordField
-            label: i18nc("@label:textbox", "Password:")
-            echoMode: TextInput.Password
+    contentItem: Forms.FormGroup {
+        background: null
+        Forms.FormEntry {
+            title: i18nc("@label:textbox", "Password:")
+            clickEnabled: false
+            fullWidth: true
+            contentItem: KControls.PasswordField {
+                id: passwordField
+                Layout.fillWidth: true
+            }
         }
     }
 }

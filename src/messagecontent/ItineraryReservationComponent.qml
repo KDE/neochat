@@ -4,13 +4,14 @@
 import QtQuick
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.forms as Forms
 
 /**
  * @brief A base component for an itinerary reservation.
  */
-FormCard.FormCard {
+Forms.FormGroup {
     id: root
 
     /**
@@ -26,21 +27,14 @@ FormCard.FormCard {
     Layout.fillWidth: true
     implicitWidth: Math.max(headerDelegate.implicitWidth, content.implicitWidth)
 
-    Component.onCompleted: children[0].radius = Kirigami.Units.cornerRadius
+    Component.onCompleted: children[0].radius = Platform.Units.cornerRadius
 
-    FormCard.AbstractFormDelegate {
+    Forms.FormEntry {
         id: headerDelegate
-        Layout.fillWidth: true
-        background: Rectangle {
-            color: Kirigami.Theme.backgroundColor
-            Kirigami.Theme.colorSet: Kirigami.Theme.Header
-            Kirigami.Theme.inherit: false
-        }
+        hovered: true
     }
-    FormCard.AbstractFormDelegate {
+    Forms.FormEntry {
         id: content
-        Layout.fillWidth: true
-        background: null
     }
 }
 

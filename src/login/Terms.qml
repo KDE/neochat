@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
@@ -14,28 +14,33 @@ LoginStep {
 
     noControls: true
 
-    FormCard.FormTextDelegate {
-        text: i18n("Terms & Conditions")
-        description: i18n("By continuing with the registration, you agree to the following terms and conditions:")
+    Forms.FormEntry {
+        subtitle: i18n("By continuing with the registration, you agree to the following terms and conditions:")
+        contentItem: QQC2.Label {
+            Layout.fillWidth: true
+            text: i18n("Terms & Conditions")
+        }
     }
-
     Repeater {
         model: Registration.terms
-        delegate: FormCard.FormTextDelegate {
+        delegate: Forms.FormEntry {
+            id: termDelegate
             required property string url
-            required property string title
-
-            text: "<a href=\"" + url + "\">" + title + "</a>"
-            onLinkActivated: Qt.openUrlExternally(url)
+            required property string name
+            contentItem: QQC2.Label {
+                Layout.fillWidth: true
+                text: "<a href=\"" + termDelegate.url + "\">" + termDelegate.name + "</a>"
+                onLinkActivated: Qt.openUrlExternally(termDelegate.url)
+            }
         }
     }
 
-    nextAction: Kirigami.Action {
+    nextAction: QQC2.Action {
         onTriggered: {
             Registration.registerAccount();
         }
     }
-    previousAction: Kirigami.Action {
+    previousAction: QQC2.Action {
         onTriggered: root.processed("Username")
     }
 }

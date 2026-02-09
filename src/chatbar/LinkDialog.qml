@@ -5,29 +5,43 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.dialogs as KDialog
+import org.kde.kirigami.forms as Forms
 
-FormCard.FormCardDialog {
+QQC2.Dialog {
     id: root
-
-    property alias linkText: linkTextField.text
-    property alias linkUrl: linkUrlField.text
+    property alias linkText: link.text
+    property alias linkUrl: url.text
 
     title: i18nc("@title:window", "Insert Link")
     standardButtons: QQC2.Dialog.Ok | QQC2.Dialog.Cancel
-
-    FormCard.FormTextFieldDelegate {
-        id: linkTextField
-
-        label: i18nc("@label:textbox", "Link Text:")
+    header: KDialog.DialogHeader {
+        dialog: root
     }
 
-    FormCard.FormDelegateSeparator {}
-
-    FormCard.FormTextFieldDelegate {
-        id: linkUrlField
-
-        label: i18nc("@label:textbox", "Link URL:")
+    contentItem: ColumnLayout {
+        Forms.FormEntry {
+            id: linkField
+            title: i18nc("@label:textbox", "Link Text:")
+            clickEnabled: false
+            fullWidth: true
+            contentItem: QQC2.TextField {
+                id: link
+                Layout.fillWidth: true
+                Accessible.name: linkField.title
+            }
+        }
+        Forms.FormSeparator {}
+        Forms.FormEntry {
+            id: urlField
+            title: i18nc("@label:textbox", "Url:")
+            clickEnabled: false
+            fullWidth: true
+            contentItem: QQC2.TextField {
+                id: url
+                Layout.fillWidth: true
+                Accessible.name: urlField.title
+            }
+        }
     }
 }

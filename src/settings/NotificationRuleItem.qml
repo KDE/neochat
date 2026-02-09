@@ -6,11 +6,10 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
 
 import org.kde.neochat
 
-FormCard.AbstractFormDelegate {
+Kirigami.FormEntry {
     id: root
 
     required property string id
@@ -26,15 +25,15 @@ FormCard.AbstractFormDelegate {
     signal notificatonActionChanged(int action)
     signal deleteRule
 
+    clickEnabled: true
     enabled: ruleAction !== PushRuleAction.Unknown
 
-    text: name
-
     onClicked: {
-        notificationAction = nextNotificationRuleAction(notificationAction);
+        nextNotificationRuleAction(ruleAction);
     }
 
     contentItem: RowLayout {
+        Layout.fillWidth: true
         spacing: Kirigami.Units.largeSpacing
 
         QQC2.Label {
@@ -56,7 +55,7 @@ FormCard.AbstractFormDelegate {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
 
-            text: root.text
+            text: root.name
             elide: Text.ElideRight
             wrapMode: Text.Wrap
             maximumLineCount: 2

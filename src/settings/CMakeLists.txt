@@ -30,12 +30,11 @@ ecm_add_qml_module(Settings GENERATE_PLUGIN_SOURCE
         PushNotification.qml
         RoomGeneralPage.qml
         RoomSecurityPage.qml
-        ColorScheme.qml
         ConfirmDeactivateAccountDialog.qml
         ConfirmEncryptionDialog.qml
         DevicesCard.qml
         DeviceDelegate.qml
-        EmoticonFormCard.qml
+        EmoticonFormGroup.qml
         IdentityServerDelegate.qml
         IgnoredUsersDialog.qml
         NotificationRuleItem.qml

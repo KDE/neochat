@@ -6,7 +6,6 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
 import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
 
 /**
  * @brief A component for a flight itinerary reservation.
@@ -48,7 +47,7 @@ ItineraryReservationComponent {
 
     headerItem: RowLayout {
         TransportIcon {
-            source: "qrc:/qt/qml/org/kde/neochat/timeline/images/flight.svg"
+            source: "qrc:/qt/qml/org/kde/neochat/messagecontent/images/flight.svg"
             isMask: true
             size: Kirigami.Units.iconSizes.smallMedium
         }

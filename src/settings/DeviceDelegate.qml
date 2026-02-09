@@ -6,12 +6,15 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.primitives as Primitives
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.dialogs as KDialogs
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.AbstractFormDelegate {
+Forms.FormEntry {
     id: root
 
     required property string id
@@ -24,20 +27,21 @@ FormCard.AbstractFormDelegate {
     property bool editDeviceName: false
     property bool showVerifyButton
 
+    clickEnabled: true
     onClicked: root.editDeviceName = true
 
     contentItem: RowLayout {
-        spacing: Kirigami.Units.largeSpacing
+        spacing: Platform.Units.largeSpacing
 
-        Kirigami.Icon {
+        Primitives.Icon {
             source: "network-connect"
-            implicitWidth: Kirigami.Units.iconSizes.medium
-            implicitHeight: Kirigami.Units.iconSizes.medium
+            implicitWidth: Platform.Units.iconSizes.medium
+            implicitHeight: Platform.Units.iconSizes.medium
         }
         ColumnLayout {
             id: deviceLabel
             Layout.fillWidth: true
-            spacing: Kirigami.Units.smallSpacing
+            spacing: Platform.Units.smallSpacing
             visible: !root.editDeviceName
 
             QQC2.Label {
@@ -51,13 +55,13 @@ FormCard.AbstractFormDelegate {
             QQC2.Label {
                 Layout.fillWidth: true
                 text: root.timestamp.length > 0 ? i18nc("@label (Device ID), Last activity: (timestamp)", "%1, Last activity: %2", root.id, root.timestamp) : root.id
-                color: Kirigami.Theme.disabledTextColor
-                font: Kirigami.Theme.smallFont
+                color: Platform.Theme.disabledTextColor
+                font: Platform.Theme.smallFont
                 elide: Text.ElideRight
                 visible: text.length > 0
             }
         }
-        Kirigami.ActionTextField {
+        KControls.ActionTextField {
             id: nameField
             Accessible.description: i18n("New device name")
             Layout.fillWidth: true
@@ -67,14 +71,14 @@ FormCard.AbstractFormDelegate {
             text: root.displayName
 
             rightActions: [
-                Kirigami.Action {
+                QQC2.Action {
                     text: i18n("Cancel editing display name")
                     icon.name: "edit-delete-remove"
                     onTriggered: {
                         root.editDeviceName = false;
                     }
                 },
-                Kirigami.Action {
+                KControls.Action {
                     text: i18n("Confirm new display name")
                     icon.name: "checkmark"
                     visible: nameField.text !== root.displayName
@@ -92,7 +96,7 @@ FormCard.AbstractFormDelegate {
             icon.name: "document-edit"
             onClicked: root.editDeviceName = true
             QQC2.ToolTip.text: text
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            QQC2.ToolTip.delay: Platform.Units.toolTipDelay
             QQC2.ToolTip.visible: hovered
         }
         QQC2.ToolButton {
@@ -103,13 +107,13 @@ FormCard.AbstractFormDelegate {
             onClicked: root.devicesModel.connection.startKeyVerificationSession(root.devicesModel.connection.localUserId, root.id)
 
             QQC2.ToolTip.text: text
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            QQC2.ToolTip.delay: Platform.Units.toolTipDelay
             QQC2.ToolTip.visible: hovered
         }
-        Kirigami.Icon {
+        Primitives.Icon {
             visible: root.showVerifyButton && root.type === DevicesModel.Verified
-            implicitWidth: Kirigami.Units.iconSizes.smallMedium
-            implicitHeight: Kirigami.Units.iconSizes.smallMedium
+            implicitWidth: Platform.Units.iconSizes.smallMedium
+            implicitHeight: Platform.Units.iconSizes.smallMedium
             source: "security-high"
 
             HoverHandler {
@@ -117,7 +121,7 @@ FormCard.AbstractFormDelegate {
             }
             QQC2.ToolTip {
                 text: i18nc("This device is verified", "Verified")
-                delay: Kirigami.Units.toolTipDelay
+                delay: Platform.Units.toolTipDelay
                 visible: verifyHover.hovered
             }
         }
@@ -131,17 +135,17 @@ FormCard.AbstractFormDelegate {
             }
 
             QQC2.ToolTip.text: text
-            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            QQC2.ToolTip.delay: Platform.Units.toolTipDelay
             QQC2.ToolTip.visible: hovered
         }
     }
 
-    Kirigami.Dialog {
+    KDialogs.Dialog {
         id: passwordSheet
 
         property string deviceId
 
-        preferredWidth: Kirigami.Units.gridUnit * 24
+        preferredWidth: Platform.Units.gridUnit * 24
 
         title: i18nc("@title:dialog", "Remove device")
 
@@ -149,17 +153,21 @@ FormCard.AbstractFormDelegate {
 
         Component.onCompleted: passwordField.forceActiveFocus()
 
-        contentItem: FormCard.FormTextFieldDelegate {
-            id: passwordField
-            label: i18n("Password:")
-            echoMode: TextInput.Password
+        contentItem: Forms.FormGroup {
+            background: null
+            Forms.FormEntry {
+                title: i18n("Password:")
+                clickEnabled: false
+                contentItem: KControls.PasswordField {
+                    id: passwordField
+                    Layout.fillWidth: true
+                }
+            }
         }
-
         onAccepted: {
             root.devicesModel.logout(passwordSheet.deviceId, passwordField.text);
             passwordField.text = "";
         }
-
         footer: QQC2.DialogButtonBox {
             QQC2.Button {
                 text: i18nc("@action:button As in 'Remove this device'", "Remove")

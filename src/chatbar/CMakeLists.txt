@@ -25,7 +25,6 @@ ecm_add_qml_module(Chatbar GENERATE_PLUGIN_SOURCE
         LinkDialog.qml
         LocationChooser.qml
         NewPollDialog.qml
-        TableDialog.qml
         StyleButton.qml
     SOURCES
         actionsmodel.cpp

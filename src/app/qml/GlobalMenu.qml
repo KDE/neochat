@@ -6,6 +6,7 @@ import Qt.labs.platform as Labs
 import QtQuick
 import QtQuick.Window
 
+import org.kde.coreaddons as Core
 import org.kde.kirigami as Kirigami
 
 import org.kde.neochat
@@ -95,12 +96,9 @@ Labs.MenuBar {
         Labs.MenuItem {
             icon.name: "help-about-symbolic"
             text: i18nc("menu", "About NeoChat")
-            onTriggered: root.appWindow.pageStack.pushDialogLayer(Qt.createComponent("org.kde.kirigamiaddons.formcard", "AboutPage"))
-        }
-        Labs.MenuItem {
-            icon.name: "kde-symbolic"
-            text: i18nc("menu", "About KDE")
-            onTriggered: root.appWindow.pageStack.pushDialogLayer(Qt.createComponent("org.kde.kirigamiaddons.formcard", "AboutKDEPage"))
+            onTriggered: root.appWindow.pageStack.pushDialogLayer(Qt.createComponent("org.kde.kirigami.controls", "AboutPage", {
+                aboutData: Core.AboutData
+            }))
         }
     }
 }

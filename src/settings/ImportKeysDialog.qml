@@ -2,15 +2,17 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.controls as KControls
+import org.kde.kirigami.layouts as KLayouts
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KControls.ScrollablePage {
     id: root
 
     required property NeoChatConnection connection
@@ -21,64 +23,71 @@ FormCard.FormCardPage {
 
     title: i18nc("@title:window", "Import Keys")
 
-    header: Kirigami.InlineMessage {
+    header: KControls.InlineMessage {
         id: banner
         showCloseButton: true
         visible: false
-        type: Kirigami.MessageType.Error
-        position: Kirigami.InlineMessage.Position.Header
+        type: KControls.MessageType.Error
+        position: KControls.InlineMessage.Position.Header
     }
 
-    FormCard.FormCard {
-        Layout.topMargin: Kirigami.Units.largeSpacing
-        FormCard.FormButtonDelegate {
-            id: fileButton
-            text: i18nc("@action:button", "Choose backup file")
-            description: root.backupFile
-            icon.name: "cloud-upload"
-            onClicked: {
-                let dialog = Qt.createComponent("QtQuick.Dialogs", "FileDialog").createObject(root, {
-                    fileMode: FileDialog.OpenFile
-                });
-                dialog.accepted.connect(() => {
-                    root.backupFile = dialog.selectedFile.toString();
-                });
-                dialog.open();
+    Forms.Form {
+        Forms.FormGroup {
+            Forms.FormAction {
+                id: fileButton
+                subtitle: root.backupFile
+                action: QQC2.Action {
+                    text: i18nc("@action:button", "Choose backup file")
+                    icon.name: "cloud-upload"
+                    onTriggered: {
+                        let dialog = Qt.createComponent("QtQuick.Dialogs", "FileDialog").createObject(root, {
+                            fileMode: FileDialog.OpenFile
+                        });
+                        dialog.accepted.connect(() => {
+                            root.backupFile = dialog.selectedFile.toString();
+                        });
+                        dialog.open();
+                    }
+                }
             }
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormTextFieldDelegate {
-            id: passphraseField
-            label: i18nc("@label:textbox", "Passphrase:")
-            echoMode: TextInput.Password
-        }
-        FormCard.FormDelegateSeparator {}
-        FormCard.FormButtonDelegate {
-            text: i18nc("@action:button", "Import keys")
-            enabled: root.backupFile.length > 0 && passphraseField.text.length > 0
-            onClicked: {
-                banner.visible = false;
-                let error = KeyImport.importKeys(Controller.loadFileContent(root.backupFile), passphraseField.text, root.connection);
-                passphraseField.text = "";
-                if (error === KeyImport.Success) {
-                    root.success();
-                    root.Kirigami.PageStack.pageStack.layers.pop();
-                } else if (error === KeyImport.InvalidPassphrase) {
-                    banner.text = i18nc("@info", "Invalid passphrase");
-                    banner.type = Kirigami.MessageType.Error;
-                    banner.visible = true;
-                } else if (error === KeyImport.InvalidData) {
-                    banner.text = i18nc("@info", "Invalid key backup data");
-                    banner.type = Kirigami.MessageType.Error;
-                    banner.visible = true;
-                } else {
-                    banner.text = i18nc("@info", "Unknown error");
-                    banner.type = Kirigami.MessageType.Error;
-                    banner.visible = true;
+            Forms.FormSeparator {}
+            Forms.FormEntry {
+                title: i18nc("@label:textbox", "Passphrase:")
+                clickEnabled: false
+                fullWidth: true
+                contentItem: KControls.PasswordField {
+                    id: passphraseField
+                    Layout.fillWidth: true
+                }
+            }
+            Forms.FormSeparator {}
+            Forms.FormAction {
+                enabled: root.backupFile.length > 0 && passphraseField.text.length > 0
+                action: QQC2.Action {
+                    text: i18nc("@action:button", "Import keys")
+                    onTriggered: {
+                        banner.visible = false;
+                        let error = KeyImport.importKeys(Controller.loadFileContent(root.backupFile), passphraseField.text, root.connection);
+                        passphraseField.text = "";
+                        if (error === KeyImport.Success) {
+                            root.success();
+                            (root.KLayouts.PageStack.pageStack as KControls.PageRow).layers.pop();
+                        } else if (error === KeyImport.InvalidPassphrase) {
+                            banner.text = i18nc("@info", "Invalid passphrase");
+                            banner.type = KControls.MessageType.Error;
+                            banner.visible = true;
+                        } else if (error === KeyImport.InvalidData) {
+                            banner.text = i18nc("@info", "Invalid key backup data");
+                            banner.type = KControls.MessageType.Error;
+                            banner.visible = true;
+                        } else {
+                            banner.text = i18nc("@info", "Unknown error");
+                            banner.type = KControls.MessageType.Error;
+                            banner.visible = true;
+                        }
+                    }
                 }
             }
         }
     }
-
-
 }

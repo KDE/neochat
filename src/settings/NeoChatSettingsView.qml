@@ -8,6 +8,8 @@ import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.settings as KirigamiSettings
 import QtQuick.Layouts
 
+import org.kde.coreaddons as Core
+
 import org.kde.neochat
 
 KirigamiSettings.ConfigurationView {
@@ -102,15 +104,13 @@ KirigamiSettings.ConfigurationView {
             moduleId: "aboutNeochat"
             text: i18n("About NeoChat")
             icon.name: "help-about-symbolic"
-            page: () => Qt.createComponent("org.kde.kirigamiaddons.formcard", "AboutPage")
+            page: () => Qt.createComponent("org.kde.kirigami.controls", "AboutPage")
             category: i18nc("@title:group", "About")
-        },
-        KirigamiSettings.ConfigurationModule {
-            moduleId: "aboutKDE"
-            text: i18n("About KDE")
-            icon.name: "kde-symbolic"
-            page: () => Qt.createComponent("org.kde.kirigamiaddons.formcard", "AboutKDEPage")
-            category: i18nc("@title:group", "About")
+            initialProperties: () => {
+                return {
+                    aboutData: Core.AboutData
+                };
+            }
         }
     ]
 

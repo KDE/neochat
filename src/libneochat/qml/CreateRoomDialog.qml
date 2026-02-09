@@ -5,12 +5,13 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.dialogs as KDialog
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-Kirigami.Dialog {
+KDialog.Dialog {
     id: root
 
     property string parentId
@@ -20,7 +21,7 @@ Kirigami.Dialog {
     signal newChild(string childName)
 
     title: i18nc("@title", "Create Room")
-    implicitWidth: Kirigami.Units.gridUnit * 20
+    implicitWidth: Platform.Units.gridUnit * 20
     showCloseButton: false
     standardButtons: QQC2.Dialog.Cancel
 
@@ -41,34 +42,40 @@ Kirigami.Dialog {
     Component.onCompleted: roomNameField.forceActiveFocus()
 
     ColumnLayout {
-        spacing: Kirigami.Units.largeSpacing
-
-        FormCard.FormRadioDelegate {
-            id: privateTypeDelegate
-            text: i18nc("@info:label", "Private")
-            description: i18nc("@info:description", "This room can only be joined with an invite.")
-            checked: true
+        spacing: 0
+        Forms.FormEntry {
+            subtitle: i18nc("@info:description", "This room can only be joined with an invite.")
+            contentItem: QQC2.RadioButton {
+                id: privateTypeDelegate
+                text: i18nc("@info:label", "Private")
+                checked: true
+            }
         }
-
-        FormCard.FormRadioDelegate {
-            id: publicTypeDelegate
-            text: i18nc("@info:label", "Public")
-            description: i18nc("@info:description", "This room can be found and joined by anyone.")
+        Forms.FormEntry {
+            subtitle: i18nc("@info:description", "This room can be found and joined by anyone.")
+            contentItem: QQC2.RadioButton {
+                id: publicTypeDelegate
+                text: i18nc("@info:label", "Public")
+                checked: true
+            }
         }
-
-        FormCard.FormDelegateSeparator {}
-
-        FormCard.FormTextFieldDelegate {
-            id: roomNameField
-            label: i18nc("@info:label Name of the room", "Name:")
-            placeholderText: i18nc("@info:placeholder Placeholder for room name", "New Room")
+        Forms.FormSeparator {}
+        Forms.FormEntry {
+            title: i18nc("@info:label Name of the room", "Name:")
+            contentItem: QQC2.TextField {
+                id: roomNameField
+                Layout.fillWidth: true
+                placeholderText: i18nc("@info:placeholder Placeholder for room name", "New Room")
+            }
         }
-
-        FormCard.FormTextFieldDelegate {
-            id: roomAddressField
-            label: i18nc("@info:label Address or alias to refer to the room by", "Address:")
-            placeholderText: i18nc("@info:placeholder Placeholder address for the room", "new-room")
+        Forms.FormEntry {
             visible: publicTypeDelegate.checked
+            title: i18nc("@info:label Address or alias to refer to the room by", "Address:")
+            contentItem: QQC2.TextField {
+                id: roomAddressField
+                Layout.fillWidth: true
+                placeholderText: i18nc("@info:placeholder Placeholder address for the room", "new-room")
+            }
         }
     }
 }

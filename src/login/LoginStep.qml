@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Controls as QQC2
-import QtQuick.Layouts
+
+import org.kde.kirigami.forms as Forms
 
 /// Step for the login/registration flow
-ColumnLayout {
+Forms.FormGroup {
     id: root
 
     /// Set to true if the login step does not have any controls. This will ensure that the focus remains on the "continue" button

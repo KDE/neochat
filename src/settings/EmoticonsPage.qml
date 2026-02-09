@@ -4,30 +4,28 @@
 import QtQuick
 import QtQuick.Layouts
 
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.controls as KirigamiControls
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
-FormCard.FormCardPage {
+KirigamiControls.ScrollablePage {
     id: root
 
     required property NeoChatConnection connection
 
     title: i18nc("@title:window", "Stickers & Emojis")
 
-    FormCard.FormHeader {
-        title: i18nc("@title:group", "Emojis")
-    }
-    EmoticonFormCard {
-        emoticonType: EmoticonFormCard.Emojis
-        connection: root.connection
-    }
-
-    FormCard.FormHeader {
-        title: i18nc("@title:group", "Stickers")
-    }
-    EmoticonFormCard {
-        emoticonType: EmoticonFormCard.Stickers
-        connection: root.connection
+    Forms.Form {
+        EmoticonFormGroup {
+            title: i18nc("@title:group", "Emojis")
+            emoticonType: EmoticonFormGroup.Emojis
+            connection: root.connection
+        }
+        EmoticonFormGroup {
+            title: i18nc("@title:group", "Stickers")
+            emoticonType: EmoticonFormGroup.Stickers
+            connection: root.connection
+        }
     }
 }

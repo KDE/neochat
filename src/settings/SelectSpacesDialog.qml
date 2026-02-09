@@ -7,13 +7,14 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.platform as Platform
+import org.kde.kirigami.dialogs as KDialogs
+import org.kde.kirigami.forms as Forms
 import org.kde.kirigamiaddons.labs.components as Components
 
 import org.kde.neochat
 
-Kirigami.Dialog {
+KDialogs.Dialog {
     id: root
 
     /**
@@ -31,10 +32,10 @@ Kirigami.Dialog {
     topPadding: 0
     bottomPadding: 0
 
-    width: Math.min(QQC2.ApplicationWindow.window.width, Kirigami.Units.gridUnit * 24)
+    width: Math.min(QQC2.ApplicationWindow.window.width, Platform.Units.gridUnit * 24)
     title: i18nc("@title", "Select Spaces")
 
-    standardButtons: Kirigami.Dialog.Ok | Kirigami.Dialog.Cancel
+    standardButtons: KDialogs.Dialog.Ok | KDialogs.Dialog.Cancel
     onAccepted: {
         let ids = [];
         for (let i in spaceGroup.buttons) {
@@ -50,26 +51,26 @@ Kirigami.Dialog {
         exclusive: false
     }
 
-    contentItem: ColumnLayout {
-        spacing: 0
+    contentItem: Forms.FormGroup {
+        background: null
         Repeater {
             model: root.room.parentObjects(true)
 
-            delegate: FormCard.FormCheckDelegate {
+            delegate: Forms.FormEntry {
                 id: parentDelegate
                 required property var modelData
-
-                text: modelData.displayName
-                description: modelData.canonicalAlias
-                checked: root.allowIds.includes(modelData.id)
-                QQC2.ButtonGroup.group: spaceGroup
-
-                leading: Components.Avatar {
-                    Layout.preferredWidth: Kirigami.Units.gridUnit * 2
-                    Layout.preferredHeight: Kirigami.Units.gridUnit * 2
+                subtitle: modelData.canonicalAlias
+                leadingItems: Components.Avatar {
+                    implicitWidth: Platform.Units.iconSizes.medium
+                    implicitHeight: Platform.Units.iconSizes.medium
 
                     source: parentDelegate.modelData.avatarUrl.toString().length > 0 ? root.room.connection.makeMediaUrl(parentDelegate.modelData.avatarUrl) : ""
                     name: parentDelegate.modelData.displayName
+                }
+                contentItem: QQC2.CheckBox {
+                    text: parentDelegate.modelData.displayName
+                    checked: root.allowIds.includes(parentDelegate.modelData.id)
+                    QQC2.ButtonGroup.group: spaceGroup
                 }
             }
         }

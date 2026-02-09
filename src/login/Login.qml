@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 import QtQuick
+import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 
-import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.kirigami.forms as Forms
 
 import org.kde.neochat
 
@@ -20,22 +20,25 @@ LoginStep {
         LoginHelper.matrixId = "";
     }
 
-    FormCard.FormTextFieldDelegate {
-        id: matrixIdField
-        label: i18n("Matrix ID:")
-        text: LoginHelper.matrixId
-        placeholderText: "@user:example.org"
-        Accessible.name: i18n("Matrix ID")
-        onTextChanged: {
-            LoginHelper.matrixId = text;
-        }
-
-        Keys.onReturnPressed: {
-            root.nextAction.trigger();
+    Forms.FormEntry {
+        id: idEntry
+        title: i18n("Matrix ID:")
+        clickEnabled: false
+        fullWidth: true
+        contentItem: QQC2.TextField {
+            id: matrixIdField
+            Layout.fillWidth: true
+            Accessible.name: idEntry.title
+            text: LoginHelper.matrixId
+            placeholderText: "@user:example.org"
+            onTextChanged: LoginHelper.matrixId = text
+            Keys.onReturnPressed: {
+                root.nextAction.trigger();
+            }
         }
     }
 
-    nextAction: Kirigami.Action {
+    nextAction: QQC2.Action {
         text: LoginHelper.isLoggedIn ? i18n("Already logged in") : (LoginHelper.testing && matrixIdField.acceptableInput) ? i18n("Loading…") : i18nc("@action:button", "Continue")
         onTriggered: {
             if (LoginHelper.supportsSso && LoginHelper.supportsPassword) {
@@ -48,7 +51,7 @@ LoginStep {
         }
         enabled: LoginHelper.homeserverReachable
     }
-    previousAction: Kirigami.Action {
+    previousAction: QQC2.Action {
         onTriggered: {
             root.processed("LoginRegister");
         }
