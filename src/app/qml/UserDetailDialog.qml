@@ -188,6 +188,7 @@ Kirigami.Dialog {
                 Kirigami.Action {
                     text: KI18n.i18nc("@action:intoolbar Search for this user's messages.", "Search Messages…")
                     icon.name: "search-symbolic"
+                    visible: root.room // TODO: re-enable once we support searching through all rooms at once
 
                     onTriggered: {
                         ((root.QQC2.ApplicationWindow.window as Kirigami.ApplicationWindow).pageStack as Kirigami.PageRow).pushDialogLayer(Qt.createComponent('org.kde.neochat', 'RoomSearchPage'), {
