@@ -54,7 +54,7 @@ FormCard.FormCardPage {
         FormCard.FormSwitchDelegate {
             id: enableDeviceNotificationsDelegate
 
-            text: i18nc("@option:check", "Enable notifications for this device")
+            text: i18nc("@option:check", "Send notifications to this device")
             checked: root.connection.enableDeviceNotifications
             onToggled: root.connection.enableDeviceNotifications = checked
         }
@@ -67,62 +67,45 @@ FormCard.FormCardPage {
             id: configureSystemNotificationsDelegate
 
             icon.name: "configure-symbolic"
-            text: i18nc("@action:button", "Configure System Notifications…")
+            text: i18nc("@action:button Configure notification events", "Configure Events…")
             visible: root.connection.enableDeviceNotifications && root.connection.inKDESession()
 
-            // TODO: replace with proper KNotifications API in the future and when we can depend on it!
+            // TODO: replace with proper KNotifications API found in 6.29
             onClicked: Qt.openUrlExternally("systemsettings:/kcm_notifications/--notifyrc neochat")
         }
     }
 
-    FormCard.FormHeader {
-        title: i18nc("@title:group Background/push notifications", "Background Notifications")
-        visible: root.pushRuleModel.globalNotificationsEnabled && root.connection.enableDeviceNotifications && root.connection.pushNotificationsAvailable
-    }
     FormCard.FormCard {
         visible: root.pushRuleModel.globalNotificationsEnabled && root.connection.enableDeviceNotifications && root.connection.pushNotificationsAvailable
 
-        FormCard.AbstractFormDelegate {
-            id: pushNotificationsStatusDelegate
+        Layout.topMargin: Kirigami.Units.largeSpacing
 
-            contentItem: RowLayout {
-                spacing: Kirigami.Units.largeSpacing
-                Kirigami.Icon {
-                    source: {
-                        if (root.connection.pushNotificationsAvailable && !root.connection.enablePushNotifications) {
-                            "data-warning"
-                        } else {
-                            "data-information"
-                        }
-                    }
-                }
-                QQC2.Label {
-                    text: {
-                        if (root.connection.pushNotificationsAvailable) {
-                            if (root.connection.enablePushNotifications) {
-                                return i18nc("@info:label", "Notifications can appear even when NeoChat isn't running.");
-                            } else {
-                                return i18nc("@info:label", "The configured push distributor does not have a Matrix gateway.");
-                            }
-                        }
-                        return ""; // this section would be hidden anyway!
-                    }
-                    wrapMode: Text.WordWrap
+        FormCard.FormSwitchDelegate {
+            id: enableBackgroundNotificationsDelegate
 
-                    Layout.fillWidth: true
+            text: i18nc("@option:check", "Send notifications while closed using Push Services")
+            description: {
+                if (root.connection.pushNotificationsMissingGateway) {
+                    return i18nc("@info:label", "The configured push provider is not compatible with Matrix.");
                 }
+                return "";
             }
+            enabled: !root.connection.pushNotificationsMissingGateway || checked
+            checked: root.connection.enablePushNotifications
+            onToggled: root.connection.enablePushNotifications = checked
         }
+
         FormCard.FormDelegateSeparator {
-            above: pushNotificationsStatusDelegate
+            above: enableBackgroundNotificationsDelegate
             below: backgroundNotificationsDelegate
             visible: root.connection.inKDESession()
         }
+
         FormCard.FormButtonDelegate {
             id: backgroundNotificationsDelegate
 
             icon.name: "configure-symbolic"
-            text: i18nc("@action:button", "Configure Background Notifications…")
+            text: i18nc("@action:button", "Configure Push Services…")
             visible: root.connection.inKDESession()
 
             onClicked: Qt.openUrlExternally("systemsettings:/kcm_push_notifications")
