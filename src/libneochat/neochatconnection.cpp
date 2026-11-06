@@ -18,6 +18,7 @@
 #include <Quotient/quotient_common.h>
 #include <qt6keychain/keychain.h>
 
+#include <KConfigGroup>
 #include <KLocalizedString>
 #include <QGuiApplication>
 
@@ -35,6 +36,7 @@
 #ifdef HAVE_KUNIFIEDPUSH
 #include <QCoroNetwork>
 #include <Quotient/networkaccessmanager.h>
+#include <kunifiedpush/connector.h>
 #endif
 
 using namespace Quotient;
@@ -45,12 +47,14 @@ PushRuleAction::Action NeoChatConnection::m_defaultAction = PushRuleAction::Unkn
 
 NeoChatConnection::NeoChatConnection(QObject *parent)
     : Connection(parent)
+    , m_config(KSharedConfig::openStateConfig())
 {
     connectSignals();
 }
 
 NeoChatConnection::NeoChatConnection(const QUrl &server, QObject *parent)
     : Connection(server, parent)
+    , m_config(KSharedConfig::openStateConfig())
 {
     connectSignals();
 }
@@ -519,40 +523,112 @@ qsizetype NeoChatConnection::roomInvites() const
     });
 }
 
-QCoro::Task<void> NeoChatConnection::setupPushNotifications(QString endpoint)
+void NeoChatConnection::createPushConnector()
 {
 #ifdef HAVE_KUNIFIEDPUSH
-    QUrl gatewayEndpoint(endpoint);
-    gatewayEndpoint.setPath(u"/_matrix/push/v1/notify"_s);
+    // TODO: use userId to make the connector unique between connectors
+    // (this requires changes in Controller::listenForNotifications!)
+    m_connector = new KUnifiedPush::Connector(QGuiApplication::desktopFileName(), this);
+    connect(m_connector, &KUnifiedPush::Connector::endpointChanged, this, &NeoChatConnection::setupPushNotifications);
+    connect(m_connector, &KUnifiedPush::Connector::stateChanged, this, [this] {
+        if (m_connector->state() == KUnifiedPush::Connector::Registered) {
+            setupPushNotifications();
+        }
+        Q_EMIT pushNotificationsAvailableChanged();
+    });
 
-    QNetworkRequest checkGateway(gatewayEndpoint);
-    auto reply = co_await NetworkAccessManager::instance()->get(checkGateway);
+    // We only want push notifications on by default if we're on a mobile device.
+    bool enablePushNotificationsByDefault = false;
+#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS) || defined(UBUNTU_TOUCH)
+    enablePushNotificationsByDefault = true;
+#else
+    if (qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_MOBILE")) {
+        enablePushNotificationsByDefault = QByteArrayList{"1", "true"}.contains(qgetenv("QT_QUICK_CONTROLS_MOBILE"));
+    }
+#endif
 
-    // We want to check if this UnifiedPush server has a Matrix gateway
-    // This is because Matrix does not natively support UnifiedPush
-    const auto &replyJson = QJsonDocument::fromJson(reply->readAll()).object();
+    m_pushNotificationsEnabled = m_config->group(userId()).readEntry(u"EnablePushNotifications"_s, enablePushNotificationsByDefault);
+#endif
+}
 
-    if (replyJson["unifiedpush"_L1]["gateway"_L1].toString() == u"matrix"_s) {
-        callApi<PostPusherJob>(endpoint,
-                               u"http"_s,
+void NeoChatConnection::setupPushNotifications()
+{
+#ifdef HAVE_KUNIFIEDPUSH
+    if (!m_connector) {
+        createPushConnector();
+    }
+
+    const auto clearEndpoint = [this] {
+        callApi<PostPusherJob>(deviceId(),
+                               QString(),
                                QGuiApplication::desktopFileName(),
                                QCoreApplication::applicationName(),
                                deviceId(),
                                QString(), // profileTag is intentionally left empty for now, it's optional
                                u"en-US"_s,
-                               PostPusherJob::PusherData{gatewayEndpoint},
+                               PostPusherJob::PusherData{},
                                false);
+    };
 
-        qCInfo(GENERAL) << "Successfully registered for push notifications.";
-        m_pushNotificationsEnabled = true;
-    } else {
-        qCWarning(GENERAL) << "There's no gateway, not setting up push notifications.";
-        m_pushNotificationsEnabled = false;
+    if (!m_pushNotificationsEnabled) {
+        m_connector->unregisterClient();
+
+        // Clear pusher on the Matrix server before we leave
+        clearEndpoint();
+
+        return;
     }
-    Q_EMIT enablePushNotificationsChanged();
-#else
-    Q_UNUSED(endpoint)
-    co_return;
+
+    m_pushNotificationsMissingGateway = false;
+    Q_EMIT pushNotificationsMissingGatewayChanged();
+
+    m_connector->registerClient(
+        i18nc("The reason for using push notifications, as in: '[Push notifications are used for] Receiving notifications for new messages'",
+              "Receiving push notifications"));
+    if (m_connector->state() != KUnifiedPush::Connector::Registered) {
+        // endpoint is not available yet, stateChanged will be called later.
+        qCDebug(GENERAL) << "Endpoint not available yet, waiting until it's available...";
+        return;
+    }
+
+    QUrl gatewayEndpoint(m_connector->endpoint());
+    gatewayEndpoint.setPath(u"/_matrix/push/v1/notify"_s);
+
+    const QNetworkRequest checkGateway(gatewayEndpoint);
+    const auto reply = NetworkAccessManager::instance()->get(checkGateway);
+    connect(reply, &QNetworkReply::finished, this, [this, reply, gatewayEndpoint] {
+        // If this was toggled somehow between now and the network request returning, bye bye
+        if (!m_pushNotificationsEnabled) {
+            return;
+        }
+
+        // We want to check if this UnifiedPush server has a Matrix gateway
+        // This is because Matrix does not natively support UnifiedPush
+        const auto &replyJson = QJsonDocument::fromJson(reply->readAll()).object();
+
+        if (replyJson["unifiedpush"_L1]["gateway"_L1].toString() == u"matrix"_s) {
+            // Create/update the new pusher
+            callApi<PostPusherJob>(deviceId(),
+                                   u"http"_s,
+                                   QGuiApplication::desktopFileName(),
+                                   QCoreApplication::applicationName(),
+                                   deviceId(),
+                                   QString(), // profileTag is intentionally left empty for now, it's optional
+                                   u"en-US"_s,
+                                   PostPusherJob::PusherData{gatewayEndpoint},
+                                   false)
+                .onResult(this, [](const auto &job) {
+                    if (job->error() == BaseJob::Success) {
+                        qCDebug(GENERAL) << "Successfully registered for push notifications.";
+                    }
+                });
+        } else {
+            m_pushNotificationsMissingGateway = true;
+            Q_EMIT pushNotificationsMissingGatewayChanged();
+
+            qCWarning(GENERAL) << "There's no gateway, not setting up push notifications.";
+        }
+    });
 #endif
 }
 
@@ -611,15 +687,35 @@ bool NeoChatConnection::canEraseData() const
 bool NeoChatConnection::pushNotificationsAvailable() const
 {
 #ifdef HAVE_KUNIFIEDPUSH
-    return true;
-#else
-    return false;
+    if (m_connector) {
+        return m_connector->state() != KUnifiedPush::Connector::NoDistributor;
+    }
 #endif
+    return false;
 }
 
 bool NeoChatConnection::enablePushNotifications() const
 {
     return m_pushNotificationsEnabled;
+}
+
+void NeoChatConnection::setEnablePushNotifications(const bool enabled)
+{
+    if (m_pushNotificationsEnabled == enabled) {
+        return;
+    }
+
+    m_pushNotificationsEnabled = enabled;
+    Q_EMIT enablePushNotificationsChanged();
+
+    m_config->group(userId()).writeEntry(u"EnablePushNotifications"_s, enabled);
+
+    setupPushNotifications();
+}
+
+bool NeoChatConnection::pushNotificationsMissingGateway() const
+{
+    return m_pushNotificationsMissingGateway;
 }
 
 bool NeoChatConnection::isVerifiedSession() const
