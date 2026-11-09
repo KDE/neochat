@@ -23,6 +23,7 @@
 
 #include <Quotient/csapi/capabilities.h>
 #include <Quotient/csapi/profile.h>
+#include <Quotient/csapi/pusher.h>
 #include <Quotient/csapi/registration.h>
 #include <Quotient/csapi/versions.h>
 #include <Quotient/e2ee/sssshandler.h>
@@ -33,7 +34,6 @@
 
 #ifdef HAVE_KUNIFIEDPUSH
 #include <QCoroNetwork>
-#include <Quotient/csapi/pusher.h>
 #include <Quotient/networkaccessmanager.h>
 #endif
 
@@ -559,6 +559,13 @@ QCoro::Task<void> NeoChatConnection::setupPushNotifications(QString endpoint)
 QString NeoChatConnection::accountDataJsonString(const QString &type) const
 {
     return QString::fromUtf8(QJsonDocument(accountDataJson(type)).toJson());
+}
+
+void NeoChatConnection::requestPusherData()
+{
+    callApi<GetPushersJob>(ForegroundRequest).onResult(this, [this](const auto &job) {
+        Q_EMIT pusherDataAvailable(QString::fromUtf8(QJsonDocument(job->jsonData()).toJson()));
+    });
 }
 
 LinkPreviewer *NeoChatConnection::previewerForLink(const QUrl &link)
