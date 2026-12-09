@@ -13,3 +13,12 @@ Assuming libQuotient sources in a folder next to the neochat sources and `https:
     ```
     ~/flatpak-cargo-generator.py ../libquotient/Quotient/crypto-sdk/Cargo.lock -o flatpak/generated-sources.json
     ```
+
+## cxxbridge-cmd
+
+1. Download the crate from https://crates.io/api/v1/crates/cxxbridge-cmd/1.0.205/download (subsitute with the requested cxx version, it should be obvious from the logs.) Extract it, and take its `Cargo.lock` out.
+
+2. Then run the following, assuming your `Cargo.lock` is in `~/Downloads`:
+    ```
+    ~/flatpak-cargo-generator.py ~/Downloads/Cargo.lock -o flatpak/cxxbridge-cmd-generated-sources.json
+    ```
