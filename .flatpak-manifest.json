@@ -34,11 +34,18 @@
         "--talk-name=org.kde.kuiserver"
     ],
     "cleanup": [
+        "/bin/cmark",
+        "/bin/kunifiedpush-distributor",
+        "/bin/secret-tool",
         "/include",
         "/lib/*.a",
         "/lib/cmake",
         "/lib/pkgconfig",
-        "/share/ndk-modules"
+        "/lib/plugins",
+        "/mkspecs",
+        "/share/app-info",
+        "/share/kdevappwizard",
+        "/share/man"
     ],
     "modules": [
         {
