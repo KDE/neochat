@@ -142,7 +142,6 @@ QQC2.Control {
                     dialog = Qt.createComponent('org.kde.neochat.chatbar', 'EmojiDialog').createObject(root, {
                         modal: false,
                         includeCustom: true,
-                        closeOnChosen: false,
                         currentRoom: root.room,
                     });
                     dialog.y =  -dialog.implicitHeight - Kirigami.Units.smallSpacing;
