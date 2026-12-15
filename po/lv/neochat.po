@@ -3,13 +3,14 @@
 #
 # SPDX-FileCopyrightText: 2024-2026 Toms Trasuns <toms.trasuns@posteo.net>
 # Māris Nartišs <maris.kde@gmail.com>, 2024.
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:03+0000\n"
-"PO-Revision-Date: 2026-12-08 15:02+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-13 10:32+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -98,7 +99,7 @@ msgstr "toms.trasuns@posteo.net"
 #: src/app/main.cpp:160
 #, kde-format
 msgid "A Qt library to write cross-platform clients for Matrix"
-msgstr "„Qt“ bibliotēka starpplatormu „Matrix“ klientiem"
+msgstr "„Qt“ bibliotēka starpplatformu „Matrix“ klientiem"
 
 #: src/app/main.cpp:162
 #, kde-format
@@ -366,7 +367,7 @@ msgstr "Kopēt starpliktuvē"
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Confirm Leaving Space"
-msgstr "Apstiprināt istabas pamešanu"
+msgstr "Apstiprināt telpas pamešanu"
 
 #: src/app/qml/ConfirmLeaveDialog.qml:16
 #, kde-format
@@ -453,7 +454,7 @@ msgstr "Atgriezt izmaiņas"
 #, kde-format
 msgctxt "@action As in 'Apply the changes'"
 msgid "Apply"
-msgstr "Pielietot"
+msgstr "Lietot"
 
 #: src/app/qml/EmojiSas.qml:26
 #, kde-format
@@ -681,7 +682,7 @@ msgstr "Gaida ierīci verifikācijas pieņemšanai."
 #, kde-format
 msgctxt "@info:label Encryption device verification"
 msgid "Waiting for a device to respond to our verification request."
-msgstr "Gaida ierīci atbildēšanai uz verifikācijas pieprasījumu."
+msgstr "Gaida, kad ierīce atbildēs uz verifikācijas pieprasījumu."
 
 #: src/app/qml/KeyVerificationDialog.qml:185
 #: src/app/qml/OlmKeyVerificationDialog.qml:153
@@ -780,7 +781,7 @@ msgstr "Kopīgot"
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Key Storage"
-msgstr "Pārvaldīt atslēgu glabāšanu"
+msgstr "Pārvaldīt atslēgu krātuvi"
 
 #: src/app/qml/ManageKeyStorageDialog.qml:36
 #, kde-format
@@ -835,7 +836,7 @@ msgid ""
 "If you have a recovery key (also known as a “security key” or “backup "
 "passphrase”), enter it below or upload it as a file."
 msgstr ""
-"Ja jums šim kontam ir atgūšanas atslēgta (saukta arī par „drošības atslēgu“ "
+"Ja jums šim kontam ir atgūšanas atslēga (saukta arī par „drošības atslēgu“ "
 "vai „rezerves kopijas paroli“), ievadiet to te vai augšupielādējiet kā datni."
 
 #: src/app/qml/ManageKeyStorageDialog.qml:78
@@ -848,7 +849,7 @@ msgstr "Atgūšanas atslēga:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Upload From File"
-msgstr "Augšupielādēt kā datni"
+msgstr "Augšupielādēt no datnes"
 
 #: src/app/qml/ManageKeyStorageDialog.qml:101
 #, kde-format
@@ -888,7 +889,7 @@ msgstr "Atšifrēšanas atslēgas rezerves kopija"
 #, kde-format
 msgctxt "@action:button"
 msgid "Load Decryption Keys from Backup"
-msgstr "Ielādē atšifrēšanas atslēgas no rezerves kopijas"
+msgstr "Ielādēt atšifrēšanas atslēgas no rezerves kopijas"
 
 #: src/app/qml/ManualRoomDialog.qml:27
 #, kde-format
@@ -1084,7 +1085,7 @@ msgid ""
 "This report will <strong>only</strong> be sent to the administrators of "
 "<link>%1</link> (your server)."
 msgstr ""
-"Ziņa tiks nosūtīta <strong>tikai</strong> <link>%1</link> (jūsu servera) "
+"Ziņojums tiks nosūtīts <strong>tikai</strong> <link>%1</link> (jūsu servera) "
 "administratoriem."
 
 #: src/app/qml/RecommendedSpaceDialog.qml:23
@@ -1134,7 +1135,7 @@ msgstr "Meklēt"
 #, kde-format
 msgctxt "@info"
 msgid "This room contains official messages from your homeserver."
-msgstr "Šī telpa satur oficiālas ziņas no jūsu mājas servera."
+msgstr "Šī istaba satur oficiālas ziņas no jūsu mājas servera."
 
 #: src/app/qml/RoomPage.qml:216 src/roominfo/RoomInformation.qml:171
 #: src/roominfo/RoomPinnedMessagesPage.qml:22
@@ -1336,13 +1337,13 @@ msgstr "Drošība"
 #, kde-format
 msgctxt "@info:tooltip %1 is a Matrix ID"
 msgid "Contact via Matrix (%1)"
-msgstr "Sazināties caur „Matrix“ (%1)"
+msgstr "Sazināties, izmantojot „Matrix“ (%1)"
 
 #: src/app/qml/SupportDialog.qml:117
 #, kde-format
 msgctxt "@info:tooltip %1 is an e-mail address"
 msgid "Contact via e-mail (%1)"
-msgstr "Sazināties caur e-pastu (%1)"
+msgstr "Sazināties, izmantojot e-pastu (%1)"
 
 #: src/app/qml/UserDetailDialog.qml:56
 #, kde-format
@@ -1537,7 +1538,7 @@ msgstr "Laika josla"
 msgctxt ""
 "@title The set of common rooms between your current user and the one shown"
 msgid "Mutual Rooms"
-msgstr "Kopīgas istaba"
+msgstr "Kopīgās istabas"
 
 #: src/app/qml/UserDetailDialog.qml:463
 #, kde-format
@@ -2277,7 +2278,7 @@ msgstr "Jautājums:"
 #, kde-format
 msgctxt "@info:placeholder Example poll question"
 msgid "What's your favorite food?"
-msgstr "Kas tev vislabāk garšo?"
+msgstr "Kāds ir jūsu mīļākais ēdiens?"
 
 #: src/chatbar/NewPollDialog.qml:108
 #, kde-format
@@ -2319,7 +2320,7 @@ msgstr "Pasvītrots"
 #, kde-format
 msgctxt "@action:button"
 msgid "Format Text"
-msgstr "Formatēts teksts"
+msgstr "Formatēt tekstu"
 
 #: src/chatbar/RichEditBar.qml:198
 #, kde-format
@@ -2337,7 +2338,7 @@ msgstr "Rediģēt saiti"
 #, kde-format
 msgctxt "@action:button"
 msgid "Unordered List"
-msgstr "Nekārtot saraksts"
+msgstr "Nekārtots saraksts"
 
 #: src/chatbar/RichEditBar.qml:273 src/chatbar/RichEditBar.qml:344
 #, kde-format
@@ -2623,7 +2624,7 @@ msgstr "Zvani"
 #, kde-format
 msgctxt "@option:check Enable the rich text chat bar"
 msgid "Rich Chat Bar"
-msgstr "Formatētas tērzēšanas josla"
+msgstr "Formatēta teksta tērzēšanas josla"
 
 #: src/devtools/RoomData.qml:22
 #, kde-format
@@ -2884,7 +2885,7 @@ msgstr "6. galvene"
 #, kde-format
 msgctxt "As in code text style in the chat bar"
 msgid "Code"
-msgstr "Pirmkods"
+msgstr "Kods"
 
 #: src/libneochat/enums/richformat.cpp:45
 #, kde-format
@@ -3195,19 +3196,19 @@ msgstr "nomainīja istabas servera piekļuves kontroles sarakstu"
 #, kde-format
 msgctxt "[User] added <name> widget"
 msgid "added %1 widget"
-msgstr "pievienoja %1 logdaļu"
+msgstr "pievienoja %1 logrīku"
 
 #: src/libneochat/eventhandler.cpp:438
 #, kde-format
 msgctxt "[User] removed <name> widget"
 msgid "removed %1 widget"
-msgstr "noņēma %1 logdaļu"
+msgstr "noņēma %1 logrīku"
 
 #: src/libneochat/eventhandler.cpp:440
 #, kde-format
 msgctxt "[User] configured <name> widget"
 msgid "configured %1 widget"
-msgstr "konfigurēja %1 logdaļu"
+msgstr "konfigurēja %1 logrīku"
 
 #: src/libneochat/eventhandler.cpp:445
 #, kde-format
@@ -3474,17 +3475,17 @@ msgstr "%1 nomainīja istabas servera piekļuves kontroles sarakstu"
 #: src/libneochat/eventhandler.cpp:663
 #, kde-format
 msgid "%1 added a widget"
-msgstr "%1 pievienoja logdaļu"
+msgstr "%1 pievienoja logrīku"
 
 #: src/libneochat/eventhandler.cpp:666
 #, kde-format
 msgid "%1 removed a widget"
-msgstr "%1 noņēma logdaļu"
+msgstr "%1 noņēma logrīku"
 
 #: src/libneochat/eventhandler.cpp:668
 #, kde-format
 msgid "%1 configured a widget"
-msgstr "%1 konfigurēja logdaļu"
+msgstr "%1 konfigurēja logrīku"
 
 #: src/libneochat/eventhandler.cpp:673
 #, kde-format
@@ -3645,7 +3646,7 @@ msgstr[2] "%2 reaģēja ar %3"
 #, kde-format
 msgctxt "@item:inlistbox Prefer not to say which timezone im in"
 msgid "Prefer not to say"
-msgstr "Nevēlas teikt"
+msgstr "Nevēlos norādīt"
 
 #: src/libneochat/models/userlistmodel.cpp:102
 #, kde-format
@@ -4054,19 +4055,19 @@ msgstr "Reģistrācija šajā serverī ir izslēgta."
 #, kde-format
 msgctxt "@info"
 msgid "Registration for this server requires a registration token."
-msgstr "Reģistrācija šajā serverī ir iespējama tikai ar reģistrācijas žetonu."
+msgstr "Reģistrācija šajā serverī ir iespējama tikai ar reģistrācijas kodu."
 
 #: src/login/registration.cpp:431
 #, kde-format
 msgctxt "@info"
 msgid "This server cannot prevalidate registration tokens."
-msgstr "Serveris nevar iepriekš validēt reģistrācijas žetonus."
+msgstr "Serveris nevar iepriekš validēt reģistrācijas kodus."
 
 #: src/login/registration.cpp:433
 #, kde-format
 msgctxt "@info"
 msgid "This is not a valid registration token."
-msgstr "Šis nav derīgs reģistrācijas žetons."
+msgstr "Šis nav derīgs reģistrācijas kods."
 
 #: src/login/registration.cpp:435
 #, kde-format
@@ -4102,7 +4103,7 @@ msgstr "Darbojas"
 #, kde-format
 msgctxt "@info"
 msgid "Checking registration token."
-msgstr "Pārbauda reģistrācijas žetonu."
+msgstr "Pārbauda reģistrācijas kodu."
 
 #: src/login/registration.cpp:447
 #, kde-format
@@ -4114,13 +4115,13 @@ msgstr "Gaida ierakstīšanās apstiprinājumu pārlūkprogrammā."
 #, kde-format
 msgctxt "@label"
 msgid "Registration Token:"
-msgstr "Reģistrācijas žetons:"
+msgstr "Reģistrācijas kods:"
 
 #: src/login/RegistrationToken.qml:23
 #, kde-format
 msgctxt "@info"
 msgid "Invalid registration token"
-msgstr "Nederīgs reģistrācijas žetons"
+msgstr "Nederīgs reģistrācijas kods"
 
 #: src/login/Sso.qml:26
 #, kde-format
@@ -4483,7 +4484,7 @@ msgstr "Atsaukt"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Redo"
-msgstr "Atatsaukt"
+msgstr "Atkārtot"
 
 #: src/messagecontent/TextComponentEditMenu.qml:174
 #, kde-format
@@ -4538,7 +4539,7 @@ msgstr "Atlasīt visu"
 #, kde-format
 msgctxt "Short for train platform"
 msgid "Pl. %1"
-msgstr "%1. platf."
+msgstr "platf. %1"
 
 #: src/messagecontent/VideoComponent.qml:143
 #, kde-format
@@ -4744,7 +4745,7 @@ msgstr "Ziņas nav atrastas"
 #: src/roominfo/RoomSearchPage.qml:62
 #, kde-format
 msgid "Cannot search in encrypted rooms"
-msgstr "Nav iespējams meklēt šifrētās telpās"
+msgstr "Nav iespējams meklēt šifrētās istabās"
 
 #: src/roominfo/WidgetsPage.qml:18
 #, kde-format
@@ -4762,7 +4763,7 @@ msgstr "Nav paplašinājumu"
 #, kde-format
 msgctxt "@action:button"
 msgid "Remove widget"
-msgstr "Noņēma logdaļu"
+msgstr "Noņemt logrīku"
 
 #: src/rooms/ExploreComponent.qml:36
 #, kde-format
@@ -5173,7 +5174,7 @@ msgstr "Rediģēt kontu"
 #, kde-format
 msgctxt "@info"
 msgid "New avatar could not be set."
-msgstr "Neizdevās uzlikt jaunu profila attēlu."
+msgstr "Neizdevās iestatīt jaunu profila attēlu."
 
 #: src/settings/AccountEditorPage.qml:73
 #, kde-format
@@ -5191,7 +5192,7 @@ msgstr "Saglabāt"
 #, kde-format
 msgctxt "@title:dialog Apply unsaved settings"
 msgid "Apply Settings"
-msgstr "Pielietot iestatījumus"
+msgstr "Lietot iestatījumus"
 
 #: src/settings/AccountEditorPage.qml:93
 #, kde-format
@@ -5207,7 +5208,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button As in 'Remove this device'"
 msgid "Apply"
-msgstr "Apstiprināt"
+msgstr "Lietot"
 
 #: src/settings/AccountEditorPage.qml:111
 #, kde-format
@@ -5246,7 +5247,7 @@ msgstr "Lietotāja ID"
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy user ID to clipboard"
-msgstr "Kopēt starpliktuvē istabas ID"
+msgstr "Kopēt starpliktuvē lietotāja ID"
 
 #: src/settings/AccountEditorPage.qml:242
 #, kde-format
@@ -6001,7 +6002,7 @@ msgstr "Dalībnieki"
 #, kde-format
 msgctxt "@title"
 msgid "Privileged Members"
-msgstr "Priviliģētie dalībnieki"
+msgstr "Privileģētie dalībnieki"
 
 #: src/settings/Members.qml:166
 #, kde-format
@@ -6464,8 +6465,8 @@ msgid ""
 "You can customize this per-room under room settings. If unchecked, disables "
 "link previews in every room."
 msgstr ""
-"Varat pielāgot šos katras istabas apakšistabas iestatījumus. Ja nav "
-"atzīmēts, izslēdz priekšskatījumus katrā istabā."
+"To var pielāgot katrai istabai atsevišķi istabas iestatījumos. Ja nav "
+"atzīmēts, saišu priekšskatījumi ir izslēgti visās istabās."
 
 #: src/settings/NeoChatSecurityPage.qml:60
 #, kde-format
@@ -6477,7 +6478,7 @@ msgstr "Sūtīt informāciju, ka rakstāt"
 #, kde-format
 msgctxt "@option:check"
 msgid "Send read receipts"
-msgstr "Sūtīt statusus par to, ka ziņojumi ir izlasīti"
+msgstr "Sūtīt izlasīšanas apstiprinājumus"
 
 #: src/settings/NeoChatSecurityPage.qml:89
 #, kde-format
@@ -6562,13 +6563,13 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Manage Key Storage"
-msgstr "Pārvaldīt atslēgu glabāšanu"
+msgstr "Pārvaldīt atslēgu krātuvi"
 
 #: src/settings/NeoChatSecurityPage.qml:151
 #, kde-format
 msgctxt "@info"
 msgid "Import or unlock encryption keys from other devices."
-msgstr "Importēt vai atslēgt šifrēšanas atslēgas no citām ierīcēm."
+msgstr "Importēt vai atbloķēt šifrēšanas atslēgas no citām ierīcēm."
 
 #: src/settings/NeoChatSecurityPage.qml:163
 #, kde-format
@@ -6712,7 +6713,7 @@ msgstr "Lietotājs"
 #: src/settings/NetworkProxyPage.qml:142
 #, kde-format
 msgid "Apply"
-msgstr "Pielietot"
+msgstr "Lietot"
 
 #: src/settings/NotificationRuleItem.qml:70
 #, kde-format
@@ -6830,7 +6831,7 @@ msgstr "Apstiprināt"
 #, kde-format
 msgctxt "@title:group"
 msgid "Send Notifications For"
-msgstr "Sūtīt paziņojumus priekš"
+msgstr "Sūtīt paziņojumus par"
 
 #: src/settings/PushNotification.qml:32
 #, kde-format
@@ -6842,7 +6843,7 @@ msgstr "Noklusējuma iestatījumi"
 #, kde-format
 msgctxt "@window:title"
 msgid "Advanced"
-msgstr "Paplašināti"
+msgstr "Papildu"
 
 #: src/settings/RoomAdvancedPage.qml:27
 #, kde-format
@@ -7678,7 +7679,7 @@ msgstr "Šī telpa ir tukša"
 #, kde-format
 msgctxt "@info"
 msgid "Add rooms to this Space to get started."
-msgstr "Lai sāktu, pievienojieties telpai istabas."
+msgstr "Lai sāktu, pievienojiet šai telpai istabas."
 
 #: src/timeline/DelegateContextMenu.qml:159
 #, kde-format
