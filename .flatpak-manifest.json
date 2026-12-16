@@ -1,9 +1,10 @@
 {
     "id": "org.kde.neochat",
-    "branch": "master",
     "runtime": "org.kde.Platform",
     "runtime-version": "6.11",
     "sdk": "org.kde.Sdk",
+    "base": "io.qt.qtwebengine.BaseApp",
+    "base-version": "6.11",
     "sdk-extensions": [
         "org.freedesktop.Sdk.Extension.rust-stable"
     ],
@@ -11,7 +12,8 @@
         "append-path": "/usr/lib/sdk/rust-stable/bin",
         "env": {
             "CARGO_NET_OFFLINE": "true",
-            "RUSTFLAGS": "--remap-path-prefix =../"
+            "RUSTFLAGS": "--remap-path-prefix =../",
+            "CMAKE_BUILD_TYPE": "RelWithDebInfo"
         }
     },
     "command": "neochat",
@@ -31,7 +33,9 @@
         "--talk-name=org.kde.kwalletd5",
         "--talk-name=org.kde.StatusNotifierWatcher",
         "--talk-name=org.freedesktop.secrets",
-        "--talk-name=org.kde.kuiserver"
+        "--talk-name=org.kde.kuiserver",
+        "--env=QML_IMPORT_PATH=/app/qml",
+        "--env=QT_PLUGIN_PATH=/app/plugins:/app/lib64/plugins:/app/lib/plugins:/usr/share/runtime/lib/plugins"
     ],
     "cleanup": [
         "/bin/cmark",
@@ -47,6 +51,9 @@
         "/share/kdevappwizard",
         "/share/man"
     ],
+    "cleanup-commands": [
+        "/app/cleanup-BaseApp.sh"
+    ],
     "modules": [
         {
             "name": "kirigamiaddons",
@@ -54,6 +61,7 @@
                 "-DBUILD_TESTING=OFF"
             ],
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "git",
@@ -67,6 +75,7 @@
                 "-DBUILD_TESTING=OFF"
             ],
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "git",
@@ -81,6 +90,7 @@
                 "-DBUILD_TESTING=OFF"
             ],
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "git",
@@ -89,31 +99,9 @@
             ]
         },
         {
-            "name": "libsecret",
-            "buildsystem": "meson",
-            "config-opts": [
-                "-Dmanpage=false",
-                "-Dvapi=false",
-                "-Dgtk_doc=false",
-                "-Dintrospection=false",
-                "-Dcrypto=disabled"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.8.2.tar.xz",
-                    "sha256": "142948339c5b971d8f6a8c7099521f6fd319b6fe73d2694b4e6d3310ed28b6e6",
-                    "x-checker-data": {
-                        "type": "gnome",
-                        "name": "libsecret",
-                        "stable-only": true
-                    }
-                }
-            ]
-        },
-        {
             "name": "qtkeychain",
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "archive",
@@ -129,8 +117,6 @@
             ],
             "config-opts": [
                 "-DBUILD_WITH_QT6=ON",
-                "-DCMAKE_INSTALL_LIBDIR=/app/lib",
-                "-DLIB_INSTALL_DIR=/app/lib",
                 "-DBUILD_TRANSLATIONS=NO",
                 "-DBUILD_TESTING=OFF"
             ]
@@ -138,6 +124,7 @@
         {
             "name": "corrosion",
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 {
                     "type": "git",
@@ -149,6 +136,7 @@
         {
             "name": "libQuotient",
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "sources": [
                 "flatpak/generated-sources.json",
                 "flatpak/cxxbridge-cmd-generated-sources.json",
@@ -171,25 +159,23 @@
         {
             "name": "cmark",
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "config-opts": [
-                "-DCMARK_TESTS=OFF",
-                "-DCMAKE_BUILD_TYPE=Release",
-                "-DCMAKE_INSTALL_PREFIX=/app"
+                "-DCMARK_TESTS=OFF"
             ],
             "sources": [
                 {
                     "type": "git",
                     "url": "https://github.com/commonmark/cmark.git"
                 }
-            ],
-            "builddir": true
+            ]
         },
         {
             "name": "kunifiedpush",
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "config-opts": [
-                "-DENABLE_TESTING=OFF",
+                "-DBUILD_TESTING=OFF",
                 "-DKUNIFIEDPUSH_CLIENT_ONLY=ON"
             ],
             "sources": [
@@ -223,6 +209,7 @@
         {
             "name": "neochat",
             "buildsystem": "cmake-ninja",
+            "builddir": true,
             "config-opts": [
                 "-DBUILD_TESTING=OFF",
                 "-DNEOCHAT_FLATPAK=ON"
