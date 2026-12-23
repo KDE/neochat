@@ -13,6 +13,7 @@ import org.kde.kitemmodels
 
 import org.kde.neochat
 import org.kde.ki18n
+import org.kde.notification
 
 FormCard.FormCardPage {
     id: root
@@ -69,10 +70,9 @@ FormCard.FormCardPage {
 
             icon.name: "configure-symbolic"
             text: KI18n.i18nc("@action:button Configure notification events", "Configure Events…")
-            visible: root.connection.enableDeviceNotifications && root.connection.inKDESession()
+            visible: root.connection.enableDeviceNotifications
 
-            // TODO: replace with proper KNotifications API found in 6.29
-            onClicked: Qt.openUrlExternally("systemsettings:/kcm_notifications/--notifyrc neochat")
+            onClicked: NotificationConfiguration.show()
         }
     }
 
