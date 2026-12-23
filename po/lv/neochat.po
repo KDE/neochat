@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
-"PO-Revision-Date: 2026-12-16 10:15+0200\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
+"PO-Revision-Date: 2026-12-20 10:32+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -20,15 +20,7 @@ msgstr ""
 "2);\n"
 "X-Generator: Lokalize 26.08.3\n"
 
-#: src/app/controller.cpp:186
-#, kde-format
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "Saņem pašpiegādes paziņojumus"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, kde-format
 msgid "Receiving push notifications"
 msgstr "Saņem pašpiegādes paziņojumus"
@@ -827,7 +819,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title"
 msgid "Unlock using Recovery Key"
-msgstr "Atbloķēt, lietojot atgūšanas atslēgu"
+msgstr "Atslēgt, lietojot atgūšanas atslēgu"
 
 #: src/app/qml/ManageKeyStorageDialog.qml:75
 #, kde-format
@@ -855,13 +847,13 @@ msgstr "Augšupielādēt no datnes"
 #, kde-format
 msgctxt "@action:button"
 msgid "Unlock"
-msgstr "Atbloķēt"
+msgstr "Atslēgt"
 
 #: src/app/qml/ManageKeyStorageDialog.qml:113
 #, kde-format
 msgctxt "@title"
 msgid "Unlock from Cross-Signing"
-msgstr "Atbloķēt ar krusta parakstīšanu"
+msgstr "Atslēgt ar krusta parakstīšanu"
 
 #: src/app/qml/ManageKeyStorageDialog.qml:120
 #, kde-format
@@ -1122,7 +1114,7 @@ msgstr "Sākt „Jitsi“ sapulci…"
 #, kde-format
 msgctxt "@action:button"
 msgid "You do not have permissions to start Jitsi meetings"
-msgstr "Jums nav nepieciešamo privilēģiju, lai uzsāktu „Jitsi“ sapulces."
+msgstr "Jums nav nepieciešamo privilēģiju, lai uzsāktu „Jitsi“ sapulces"
 
 #: src/app/qml/RoomPage.qml:146 src/app/qml/UserDetailDialog.qml:197
 #: src/roominfo/RoomInformation.qml:111
@@ -1662,7 +1654,7 @@ msgid ""
 "The session verification was canceled because it received a message for an "
 "unknown session."
 msgstr ""
-"Sesijas verifikācija ir atcelta, jo tā saņēma ziņu no nezināmas sesijas"
+"Sesijas verifikācija ir atcelta, jo tā saņēma ziņu no nezināmas sesijas."
 
 #: src/app/qml/VerificationCanceled.qml:47
 #, kde-format
@@ -1671,7 +1663,7 @@ msgid ""
 "message for an unknown session."
 msgstr ""
 "Attālā puse atcēla sesijas verifikāciju, jo tā saņēma ziņu no nezināmas "
-"sesijas"
+"sesijas."
 
 #: src/app/qml/VerificationCanceled.qml:49
 #, kde-format
@@ -1765,7 +1757,7 @@ msgstr "Sesijas verifikācija ir atcelta, jo neatbilst atslēgas."
 msgid ""
 "The remote party canceled the session verification because the keys do not "
 "match."
-msgstr "Attālā puse atcēla sesijas verifikāciju, jo neatbilst atslēgas"
+msgstr "Attālā puse atcēla sesijas verifikāciju, jo neatbilst atslēgas."
 
 #: src/app/qml/VerificationCanceled.qml:77
 #, kde-format
@@ -1821,7 +1813,7 @@ msgstr "Atstāj istabu „%1“."
 #, kde-format
 msgctxt "Room <roomname> not found"
 msgid "Room %1 not found."
-msgstr "Istaba „%1“ nav atrasta"
+msgstr "Istaba „%1“ nav atrasta."
 
 #: src/chatbar/actionsmodel.cpp:49 src/chatbar/actionsmodel.cpp:281
 #, kde-format
@@ -1882,7 +1874,7 @@ msgstr "Nosūta ziņu kā paziņojumu"
 #, kde-format
 msgctxt "'<text>' does not look like a matrix id."
 msgid "'%1' does not look like a matrix id."
-msgstr "„%1“ neizskatās pēc „Matrix“ ID"
+msgstr "„%1“ neizskatās pēc „Matrix“ ID."
 
 #: src/chatbar/actionsmodel.cpp:183
 #, kde-format
@@ -1997,7 +1989,7 @@ msgstr "Ignorē norādīto lietotāju"
 #, kde-format
 msgctxt "<username> is not ignored."
 msgid "%1 is not ignored."
-msgstr "%1 netiek ignorēts"
+msgstr "%1 netiek ignorēts."
 
 #: src/chatbar/actionsmodel.cpp:339
 #, kde-format
@@ -2032,7 +2024,7 @@ msgstr "Jums nav tiesību lietotājiem aizliegt atrasties šajā istabā."
 #, kde-format
 msgctxt "You are not allowed to ban <username> from this room."
 msgid "You are not allowed to ban %1 from this room."
-msgstr "Jums nav atļauts lietotājam %1 aizliegt atrasties šajā istabā"
+msgstr "Jums nav atļauts lietotājam %1 aizliegt atrasties šajā istabā."
 
 #: src/chatbar/actionsmodel.cpp:391
 #, kde-format
@@ -2095,7 +2087,7 @@ msgstr "Jums nav tiesību izmest %1 no šīs istabas."
 #, kde-format
 msgctxt "<username> was kicked from this room."
 msgid "%1 was kicked from this room."
-msgstr "%1 ir izmests no šīs istabas"
+msgstr "%1 ir izmests no šīs istabas."
 
 #: src/chatbar/actionsmodel.cpp:458
 msgid "Removes the user from the room"
@@ -2488,25 +2480,32 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr "Nosūtīt"
 
-#: src/devtools/AccountData.qml:23
-#, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "Konta informācija"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, kde-format
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "Notikuma avots"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "Konta informācija"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr "Rādīt piekļuves pilnvaru"
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
@@ -2515,13 +2514,13 @@ msgstr ""
 "Šo informāciju jūs nedrīkstat nevienam izpaust, pat citiem lietotājiem, jo "
 "piekļuves pilnvara nodrošina pilnu piekļuvi jūsu kontam."
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, kde-format
 msgctxt "@info"
 msgid "Access Token"
 msgstr "Piekļuves pilnvara"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy access token to clipboard"
@@ -3654,7 +3653,7 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "Izveidotājs"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
@@ -3663,21 +3662,29 @@ msgstr ""
 "Datne ir pārāk liela lejupielādei.<br />Atbalstam sazinieties ar sava "
 "„Matrix“ servera administratoru."
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr "Identitātes serveris nav konfigurēts"
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, kde-format
 msgid "Room creation failed: %1"
 msgstr "Istabas izveide neizdevās: %1"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, kde-format
 msgid "Space creation failed: %1"
 msgstr "Telpas izveide neizdevās: %1"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, kde-format
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "Saņem pašpiegādes paziņojumus"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -4025,7 +4032,7 @@ msgstr "Apstiprināt paroli:"
 #: src/login/RegisterPassword.qml:34
 #, kde-format
 msgid "The passwords do not match."
-msgstr "Paroles neatbilst"
+msgstr "Paroles neatbilst."
 
 #: src/login/registration.cpp:421
 #, kde-format
@@ -5815,49 +5822,50 @@ msgid "Notifications Disabled"
 msgstr "Paziņojumi ir izslēgti"
 
 #: src/settings/GlobalNotificationsPage.qml:58
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@option:check"
+#| msgid "Enable notifications for this device"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "Ieslēgt paziņojumus šai ierīcei"
 
 #: src/settings/GlobalNotificationsPage.qml:71
-#, kde-format
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "Konfigurēt sistēmas paziņojumus…"
+#, fuzzy, kde-format
+#| msgid "Configure NeoChat…"
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "Konfigurēt „NeoChat“…"
 
-#: src/settings/GlobalNotificationsPage.qml:80
+#: src/settings/GlobalNotificationsPage.qml:87
 #, kde-format
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "Fona paziņojumi"
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
+msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:104
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:90
+#, fuzzy, kde-format
+#| msgctxt "@info:label"
+#| msgid "The configured push distributor does not have a Matrix gateway."
 msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
-msgstr "Paziņojumi var parādīties arī tad, kad „NeoChat“ nav palaists."
-
-#: src/settings/GlobalNotificationsPage.qml:106
-#, kde-format
-msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr ""
 "Konfigurētajam pašpiegādes paziņojumu sniedzējam nav „Matrix“ vārtejas."
 
-#: src/settings/GlobalNotificationsPage.qml:126
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:109
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu"
+#| msgid "Configure Web Shortcuts…"
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
-msgstr "Konfigurēt fona paziņojumus…"
+msgid "Configure Push Services…"
+msgstr "Konfigurēt tīmekļa saīsnes…"
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, kde-format
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "Istabas paziņojumi"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -5867,39 +5875,39 @@ msgstr ""
 "Šie ir noklusējuma paziņojumu iestatījumi visām istabām. Varat pielāgot "
 "paziņojumus katrai istabai istabu sarakstā vai istabas iestatījumos."
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, kde-format
 msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "Pieminējumi"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, kde-format
 msgctxt "@title:group"
 msgid "Keywords"
 msgstr "Atslēgas vārdi"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr "Atslēgas vārds…"
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, kde-format
 msgid "Add keyword"
 msgstr "Pievienot atslēgas vārdu"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, kde-format
 msgctxt "@title:group"
 msgid "Invites"
 msgstr "Uzaicinājumi"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, kde-format
 msgctxt "@title:group"
 msgid "Unknown"
@@ -6153,14 +6161,15 @@ msgctxt "Room permission type"
 msgid ""
 "This is used for all state-type events that do not have their own entry."
 msgstr ""
-"Šo vērtību lieto visiem statusa veida notikumiem, kuriem te nav sava ieraksta"
+"Šo vērtību lieto visiem statusa veida notikumiem, kuriem te nav sava "
+"ieraksta."
 
 #: src/settings/models/permissionsmodel.cpp:92
 msgctxt "Room permission type"
 msgid ""
 "This is used for all message-type events that do not have their own entry."
 msgstr ""
-"Šo vērtību lieto visiem ziņu veida notikumiem, kuriem te nav sava ieraksta"
+"Šo vērtību lieto visiem ziņu veida notikumiem, kuriem te nav sava ieraksta."
 
 #: src/settings/models/pushrulemodel.cpp:17
 msgctxt "Notification type"
@@ -6569,7 +6578,7 @@ msgstr "Pārvaldīt atslēgu krātuvi"
 #, kde-format
 msgctxt "@info"
 msgid "Import or unlock encryption keys from other devices."
-msgstr "Importēt vai atbloķēt šifrēšanas atslēgas no citām ierīcēm."
+msgstr "Importēt vai atslēgt šifrēšanas atslēgas no citām ierīcēm."
 
 #: src/settings/NeoChatSecurityPage.qml:164
 #, kde-format
@@ -7970,7 +7979,7 @@ msgstr ", "
 #: src/timeline/PredecessorDelegate.qml:27
 #, kde-format
 msgid "This room continues another conversation."
-msgstr "Šī istaba turpina citu sarunu"
+msgstr "Šī istaba turpina citu sarunu."
 
 #: src/timeline/PredecessorDelegate.qml:30
 #, kde-format
@@ -8002,7 +8011,7 @@ msgstr "Atzīmēt kā lasītu"
 #: src/timeline/SuccessorDelegate.qml:27
 #, kde-format
 msgid "This room has been replaced."
-msgstr "Šī istaba ir aizstāta"
+msgstr "Šī istaba ir aizstāta."
 
 #: src/timeline/SuccessorDelegate.qml:30
 #, kde-format
@@ -8063,6 +8072,22 @@ msgid_plural "%2 are typing"
 msgstr[0] "%2 raksta"
 msgstr[1] "%2 raksta"
 msgstr[2] "%2 raksta"
+
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "Konfigurēt sistēmas paziņojumus…"
+
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "Fona paziņojumi"
+
+#~ msgctxt "@info:label"
+#~ msgid "Notifications can appear even when NeoChat isn't running."
+#~ msgstr "Paziņojumi var parādīties arī tad, kad „NeoChat“ nav palaists."
+
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "Konfigurēt fona paziņojumus…"
 
 #~ msgctxt "@title:window"
 #~ msgid "Keyboard Shortcuts"
@@ -8531,9 +8556,6 @@ msgstr[2] "%2 raksta"
 #~ msgctxt "@info screenreader"
 #~ msgid "The currently selected link"
 #~ msgstr "Pašreiz atlasītā saite"
-
-#~ msgid "Configure NeoChat…"
-#~ msgstr "Konfigurēt „NeoChat“…"
 
 #~ msgid "Maximize"
 #~ msgstr "Maksimizēt"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2026-11-13 03:13+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -18,15 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: src/app/controller.cpp:186
-#, kde-format
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "პუშ გაფრთხილებებს ვიღებთ"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, kde-format
 msgid "Receiving push notifications"
 msgstr "პუშ გაფრთხილებებს ვიღებთ"
@@ -2489,25 +2481,32 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr "გაგზავნა"
 
-#: src/devtools/AccountData.qml:23
-#, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "ანგარიშის მონაცემები"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, kde-format
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "მოვლენის წყარო"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "ანგარიშის მონაცემები"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr "წვდომის კოდის ჩვენება"
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
@@ -2515,13 +2514,13 @@ msgid ""
 msgstr ""
 "ეს არავის გაუზიაროთ. ეს კოდი თქვენს ანგარიშზე სრული წვდომის უფლებას იძლევა."
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, kde-format
 msgctxt "@info"
 msgid "Access Token"
 msgstr "წვდომის კოდი"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy access token to clipboard"
@@ -3653,7 +3652,7 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "შემქმნელი"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
@@ -3662,21 +3661,29 @@ msgstr ""
 "გადმოსაწერად ფაილი მეტისმეტად დიდია.<br />მხარდაჭერისთვის დაუკავშირდით "
 "თქვენი Matrix-ის სერვერის ადმინისტრატორს."
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr "იდენტიფიკატორების სერვერი მორგებული არაა"
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, kde-format
 msgid "Room creation failed: %1"
 msgstr "ოთახის შექმნის შეცდომა: %1"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, kde-format
 msgid "Space creation failed: %1"
 msgstr "სივრცის შექმნის შეცდომა: %1"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, kde-format
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "პუშ გაფრთხილებებს ვიღებთ"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -5821,49 +5828,50 @@ msgid "Notifications Disabled"
 msgstr "შეტყობინებები გამორთულია"
 
 #: src/settings/GlobalNotificationsPage.qml:58
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@option:check"
+#| msgid "Enable notifications for this device"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "შეტყობინებების ჩართვა ამ მოწყობილობისთვის"
 
 #: src/settings/GlobalNotificationsPage.qml:71
-#, kde-format
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "სისტემის შეტყობინებების მორგება…"
+#, fuzzy, kde-format
+#| msgctxt "menu"
+#| msgid "Configure NeoChat…"
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "NeoChat-ის მორგება…"
 
-#: src/settings/GlobalNotificationsPage.qml:80
+#: src/settings/GlobalNotificationsPage.qml:87
 #, kde-format
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "ფონური შეტყობინებები"
-
-#: src/settings/GlobalNotificationsPage.qml:104
-#, kde-format
-msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
 msgstr ""
-"გაფრთხილებები, შეიძლება, მაშინაც კი გამოჩნდეს, როცა NeoChat გაშვებული არაა."
 
-#: src/settings/GlobalNotificationsPage.qml:106
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:90
+#, fuzzy, kde-format
+#| msgctxt "@info:label"
+#| msgid "The configured push distributor does not have a Matrix gateway."
 msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr "მორგებულ პუშ-გამნაწილებელს Matrix-ის კვანძი არ გააჩნია."
 
-#: src/settings/GlobalNotificationsPage.qml:126
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:109
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu"
+#| msgid "Configure Web Shortcuts…"
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
-msgstr "ფონური შეტყობინებების მორგება…"
+msgid "Configure Push Services…"
+msgstr "ვებ-მალსახმობების მორგება…"
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, kde-format
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "ოთახის გაფრთხილებები"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -5873,39 +5881,39 @@ msgstr ""
 "ეს ნაგულისხმევი გაფრთხილების პარამეტრების ყველა ოთახისთვის. გაფრთხილების "
 "პარამეტრები შეგიძლიათ, თითოეული ოთახისთვის ცალკე მოირგოთ, ან მათი სიისთვის."
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, kde-format
 msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "ხსენებები"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, kde-format
 msgctxt "@title:group"
 msgid "Keywords"
 msgstr "საკვანძო სიტყვები"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr "საკვანძო სიტყვა…"
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, kde-format
 msgid "Add keyword"
 msgstr "საკვანძო სიტყვის დამატება"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, kde-format
 msgctxt "@title:group"
 msgid "Invites"
 msgstr "მოსაწვევები"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, kde-format
 msgctxt "@title:group"
 msgid "Unknown"
@@ -8065,6 +8073,24 @@ msgid "%2 is typing"
 msgid_plural "%2 are typing"
 msgstr[0] "%2 კრეფს"
 msgstr[1] "%2 კრეფს"
+
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "სისტემის შეტყობინებების მორგება…"
+
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "ფონური შეტყობინებები"
+
+#~ msgctxt "@info:label"
+#~ msgid "Notifications can appear even when NeoChat isn't running."
+#~ msgstr ""
+#~ "გაფრთხილებები, შეიძლება, მაშინაც კი გამოჩნდეს, როცა NeoChat გაშვებული "
+#~ "არაა."
+
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "ფონური შეტყობინებების მორგება…"
 
 #~ msgctxt "@title:window"
 #~ msgid "Keyboard Shortcuts"

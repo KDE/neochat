@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2026-12-05 21:01+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -19,15 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Lokalize 26.08.2\n"
 
-#: src/app/controller.cpp:186
-#, kde-format
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "Anında bildirimler alınıyor"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, kde-format
 msgid "Receiving push notifications"
 msgstr "Anında bildirimler alınıyor"
@@ -2500,25 +2492,32 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr "Gönder"
 
-#: src/devtools/AccountData.qml:23
-#, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "Hesap Verisi"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, kde-format
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "Olay Kaynağı"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "Hesap Verisi"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr "Erişim Jetonunu Göster"
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
@@ -2527,13 +2526,13 @@ msgstr ""
 "Bu kesinlikle kimseyle paylaşılmamalıdır. Bu jeton, hesabınıza tam erişim "
 "sağlar."
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, kde-format
 msgctxt "@info"
 msgid "Access Token"
 msgstr "Erişim Jetonu"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy access token to clipboard"
@@ -3664,7 +3663,7 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "Oluşturan"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
@@ -3673,21 +3672,29 @@ msgstr ""
 "Dosya indirmek için pek büyük.<br />Destek için Matrix sunucusu yöneticisine "
 "ulaşın."
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr "Yapılandırılmış kimlik sunucusu yok"
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, kde-format
 msgid "Room creation failed: %1"
 msgstr "Oda oluşturulamadı: %1"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, kde-format
 msgid "Space creation failed: %1"
 msgstr "Alan oluşturma başarısız: %1"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, kde-format
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "Anında bildirimler alınıyor"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -5826,48 +5833,49 @@ msgid "Notifications Disabled"
 msgstr "Bildirimler devre dışı"
 
 #: src/settings/GlobalNotificationsPage.qml:58
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@option:check"
+#| msgid "Enable notifications for this device"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "Bu aygıt için bildirimleri etkinleştir"
 
 #: src/settings/GlobalNotificationsPage.qml:71
-#, kde-format
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "Sistem Bildirimlerini Yapılandır…"
+#, fuzzy, kde-format
+#| msgid "Configure NeoChat…"
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "NeoChat’i Yapılandır…"
 
-#: src/settings/GlobalNotificationsPage.qml:80
+#: src/settings/GlobalNotificationsPage.qml:87
 #, kde-format
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "Arka Plan Bildirimleri"
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
+msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:104
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:90
+#, fuzzy, kde-format
+#| msgctxt "@info:label"
+#| msgid "The configured push distributor does not have a Matrix gateway."
 msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
-msgstr "Bildirimler, NeoChat’in çalışmadığı zamanlarda bile görünebilir."
-
-#: src/settings/GlobalNotificationsPage.qml:106
-#, kde-format
-msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr "Yapılandırılmış anında bildirim dağıtımcısının bir Matrix geçidi yok."
 
-#: src/settings/GlobalNotificationsPage.qml:126
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:109
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu"
+#| msgid "Configure Web Shortcuts…"
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
-msgstr "Arka Plan Bildirimlerini Yapılandır…"
+msgid "Configure Push Services…"
+msgstr "Web Kısayollarını Yapılandır…"
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, kde-format
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "Oda Bildirimleri"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -5877,39 +5885,39 @@ msgstr ""
 "Bunlar, tüm odalar için olan varsayılan bildirim ayarlarıdır. Odaya başına "
 "olan ayarları, oda listesinden veya oda ayarlarından özelleştirebilirsiniz."
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, kde-format
 msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "Söz Etmeler"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, kde-format
 msgctxt "@title:group"
 msgid "Keywords"
 msgstr "Anahtar Sözcükler"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr "Anahtar sözcük…"
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, kde-format
 msgid "Add keyword"
 msgstr "Anahtar sözcük ekle"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, kde-format
 msgctxt "@title:group"
 msgid "Invites"
 msgstr "Davetler"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, kde-format
 msgctxt "@title:group"
 msgid "Unknown"
@@ -8065,6 +8073,22 @@ msgid_plural "%2 are typing"
 msgstr[0] "%2 yazıyor"
 msgstr[1] "%2 yazıyor"
 
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "Sistem Bildirimlerini Yapılandır…"
+
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "Arka Plan Bildirimleri"
+
+#~ msgctxt "@info:label"
+#~ msgid "Notifications can appear even when NeoChat isn't running."
+#~ msgstr "Bildirimler, NeoChat’in çalışmadığı zamanlarda bile görünebilir."
+
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "Arka Plan Bildirimlerini Yapılandır…"
+
 #~ msgctxt "@title:window"
 #~ msgid "Keyboard Shortcuts"
 #~ msgstr "Klavye Kısayolları"
@@ -8523,9 +8547,6 @@ msgstr[1] "%2 yazıyor"
 #~ msgctxt "@info screenreader"
 #~ msgid "The currently selected link"
 #~ msgstr "Şu anda seçili bağlantı"
-
-#~ msgid "Configure NeoChat…"
-#~ msgstr "NeoChat’i Yapılandır…"
 
 #~ msgid "Maximize"
 #~ msgstr "Son Ses"

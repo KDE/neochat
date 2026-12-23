@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2024-11-23 12:05+0000\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English\n"
@@ -17,16 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 24.08.3\n"
 
-#: src/app/controller.cpp:186
-#, fuzzy, kde-format
-#| msgid "Receiving push notifications"
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "Receiving push notifications"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, kde-format
 msgid "Receiving push notifications"
 msgstr "Receiving push notifications"
@@ -2732,32 +2723,39 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr ""
 
-#: src/devtools/AccountData.qml:23
-#, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "Account Data"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, kde-format
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "Event Source"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "Account Data"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr ""
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
 "full access to your account."
 msgstr ""
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, fuzzy, kde-format
 #| msgctxt "@option:check"
 #| msgid "Access"
@@ -2765,7 +2763,7 @@ msgctxt "@info"
 msgid "Access Token"
 msgstr "Access"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu"
 #| msgid "Copy Address to Clipboard"
@@ -3948,7 +3946,7 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "Create New"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
@@ -3957,21 +3955,30 @@ msgstr ""
 "File too large to download.<br />Contact your matrix server administrator "
 "for support."
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr "No identity server configured"
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, kde-format
 msgid "Room creation failed: %1"
 msgstr "Room creation failed: %1"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, kde-format
 msgid "Space creation failed: %1"
 msgstr "Space creation failed: %1"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, fuzzy, kde-format
+#| msgid "Receiving push notifications"
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "Receiving push notifications"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -6341,50 +6348,43 @@ msgstr "Notification State"
 #, fuzzy, kde-format
 #| msgid "Enable notifications for this account"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "Enable notifications for this account"
 
 #: src/settings/GlobalNotificationsPage.qml:71
 #, fuzzy, kde-format
-#| msgid "Configure Web Shortcuts..."
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "Configure Web Shortcuts..."
+#| msgid "Configure NeoChat…"
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "Configure NeoChat…"
 
-#: src/settings/GlobalNotificationsPage.qml:80
-#, fuzzy, kde-format
-#| msgid "No Notifications"
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "No Notifications"
-
-#: src/settings/GlobalNotificationsPage.qml:104
+#: src/settings/GlobalNotificationsPage.qml:87
 #, kde-format
-msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:106
+#: src/settings/GlobalNotificationsPage.qml:90
 #, kde-format
 msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:126
+#: src/settings/GlobalNotificationsPage.qml:109
 #, fuzzy, kde-format
 #| msgid "Configure Web Shortcuts..."
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
+msgid "Configure Push Services…"
 msgstr "Configure Web Shortcuts..."
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, fuzzy, kde-format
 #| msgid "Room Notifications"
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "Room Notifications"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6392,14 +6392,14 @@ msgid ""
 "notifications per-room in the room list or room settings."
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, fuzzy, kde-format
 #| msgid "@Mentions"
 msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "@Mentions"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, fuzzy, kde-format
 #| msgid "Keywords"
@@ -6407,19 +6407,19 @@ msgctxt "@title:group"
 msgid "Keywords"
 msgstr "Keywords"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr "Keyword…"
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, kde-format
 msgid "Add keyword"
 msgstr "Add keyword"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, fuzzy, kde-format
 #| msgid "Invites"
@@ -6427,7 +6427,7 @@ msgctxt "@title:group"
 msgid "Invites"
 msgstr "Invites"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, fuzzy, kde-format
 #| msgid "Unknown"
 msgctxt "@title:group"
@@ -8803,6 +8803,24 @@ msgstr[0] "%2 is typing"
 msgstr[1] "%2 are typing"
 
 #, fuzzy
+#~| msgid "Configure Web Shortcuts..."
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "Configure Web Shortcuts..."
+
+#, fuzzy
+#~| msgid "No Notifications"
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "No Notifications"
+
+#, fuzzy
+#~| msgid "Configure Web Shortcuts..."
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "Configure Web Shortcuts..."
+
+#, fuzzy
 #~| msgid "Home"
 #~ msgctxt ""
 #~ "@action:button The 'normal' view of NeoChat including the room list"
@@ -9310,9 +9328,6 @@ msgstr[1] "%2 are typing"
 #~ msgctxt "@info screenreader"
 #~ msgid "The currently selected link"
 #~ msgstr "The currently selected link"
-
-#~ msgid "Configure NeoChat…"
-#~ msgstr "Configure NeoChat…"
 
 #~ msgid "Maximize"
 #~ msgstr "Maximise"

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2026-10-03 20:00+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -17,15 +17,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 25.12.3\n"
 
-#: src/app/controller.cpp:186
-#, kde-format
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "푸시 알림 수신 중"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, kde-format
 msgid "Receiving push notifications"
 msgstr "푸시 알림 수신 중"
@@ -2486,25 +2478,32 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr "보내기"
 
-#: src/devtools/AccountData.qml:23
-#, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "계정 데이터"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, kde-format
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "이벤트 소스"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "계정 데이터"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr "접근 토큰 표시"
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
@@ -2513,13 +2512,13 @@ msgstr ""
 "이 정보는 다른 사용자를 비롯한 누군가와도 공유하면 안 됩니다. 이 토큰을 사용"
 "하여 내 계정에 완전히 접근할 수 있습니다."
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, kde-format
 msgctxt "@info"
 msgid "Access Token"
 msgstr "접근 토큰"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy access token to clipboard"
@@ -3644,7 +3643,7 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "생성자"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
@@ -3652,21 +3651,29 @@ msgid ""
 msgstr ""
 "파일이 다운로드하기에 너무 큽니다.<br />Matrix 서버 관리자에게 연락하십시오."
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr "아이덴티티 서버를 설정하지 않았음"
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, kde-format
 msgid "Room creation failed: %1"
 msgstr "대화방 생성 실패: %1"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, kde-format
 msgid "Space creation failed: %1"
 msgstr "스페이스 생성 실패: %1"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, kde-format
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "푸시 알림 수신 중"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -5793,48 +5800,49 @@ msgid "Notifications Disabled"
 msgstr "알림 비활성화됨"
 
 #: src/settings/GlobalNotificationsPage.qml:58
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@option:check"
+#| msgid "Enable notifications for this device"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "이 장치에서 알림 활성화"
 
 #: src/settings/GlobalNotificationsPage.qml:71
-#, kde-format
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "시스템 알림 설정…"
+#, fuzzy, kde-format
+#| msgid "Configure NeoChat…"
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "NeoChat 설정…"
 
-#: src/settings/GlobalNotificationsPage.qml:80
+#: src/settings/GlobalNotificationsPage.qml:87
 #, kde-format
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "배경 알림"
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
+msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:104
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:90
+#, fuzzy, kde-format
+#| msgctxt "@info:label"
+#| msgid "The configured push distributor does not have a Matrix gateway."
 msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
-msgstr "NeoChat이 실행 중이 아니어도 알림이 표시될 수 있습니다."
-
-#: src/settings/GlobalNotificationsPage.qml:106
-#, kde-format
-msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr "지정한 푸시 분배자에서 Matrix 게이트웨이를 제공하지 않습니다."
 
-#: src/settings/GlobalNotificationsPage.qml:126
-#, kde-format
+#: src/settings/GlobalNotificationsPage.qml:109
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu"
+#| msgid "Configure Web Shortcuts…"
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
-msgstr "배경 알림 설정…"
+msgid "Configure Push Services…"
+msgstr "웹 바로 가기 설정…"
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, kde-format
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "대화방 알림"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -5844,39 +5852,39 @@ msgstr ""
 "이 설정은 모든 대화방의 기본 알림 설정입니다. 대화방 목록이나 대화방 설정에"
 "서 개별 알림 설정을 변경할 수 있습니다."
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, kde-format
 msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "멘션"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, kde-format
 msgctxt "@title:group"
 msgid "Keywords"
 msgstr "키워드"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr "키워드…"
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, kde-format
 msgid "Add keyword"
 msgstr "키워드 추가"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, kde-format
 msgctxt "@title:group"
 msgid "Invites"
 msgstr "초대"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, kde-format
 msgctxt "@title:group"
 msgid "Unknown"
@@ -8013,6 +8021,22 @@ msgid "%2 is typing"
 msgid_plural "%2 are typing"
 msgstr[0] "%2 님이 메시지를 입력하는 중"
 
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "시스템 알림 설정…"
+
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "배경 알림"
+
+#~ msgctxt "@info:label"
+#~ msgid "Notifications can appear even when NeoChat isn't running."
+#~ msgstr "NeoChat이 실행 중이 아니어도 알림이 표시될 수 있습니다."
+
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "배경 알림 설정…"
+
 #~ msgctxt "@title:window"
 #~ msgid "Keyboard Shortcuts"
 #~ msgstr "키보드 단축키"
@@ -8493,9 +8517,6 @@ msgstr[0] "%2 님이 메시지를 입력하는 중"
 #~ msgctxt "@info screenreader"
 #~ msgid "The currently selected link"
 #~ msgstr "현재 선택한 링크"
-
-#~ msgid "Configure NeoChat…"
-#~ msgstr "NeoChat 설정…"
 
 #~ msgid "Maximize"
 #~ msgstr "최대화"

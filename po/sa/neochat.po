@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2024-12-29 23:07+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -19,16 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n>2);\n"
 "X-Generator: Lokalize 24.08.2\n"
 
-#: src/app/controller.cpp:186
-#, fuzzy, kde-format
-#| msgid "Receiving push notifications"
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "पुश सूचनाः प्राप्य"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, kde-format
 msgid "Receiving push notifications"
 msgstr "पुश सूचनाः प्राप्य"
@@ -2708,25 +2699,32 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr ""
 
-#: src/devtools/AccountData.qml:23
-#, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "खाता डाटा"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, kde-format
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "घटना स्रोतः"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "खाता डाटा"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr "Access Token दर्शयतु"
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
@@ -2735,13 +2733,13 @@ msgstr ""
 "एतत् केनापि, अन्यैः उपयोक्तृभिः अपि सह न वितरितव्यम् । एतत् टोकन भवतः खाते पूर्णं प्रवेशं "
 "ददाति ।"
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, kde-format
 msgctxt "@info"
 msgid "Access Token"
 msgstr "अभिगम टोकन"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy access token to clipboard"
@@ -3900,7 +3898,7 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "New रचयतु"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
@@ -3909,21 +3907,30 @@ msgstr ""
 "सञ्चिका अतीव विशाला डाउनलोड् कर्तुं।<br /> समर्थनार्थं स्वस्य matrix server प्रशासकेन सह "
 "सम्पर्कं कुर्वन्तु ।"
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr "कोऽपि परिचयसर्वरः विन्यस्तः नास्ति"
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, kde-format
 msgid "Room creation failed: %1"
 msgstr "कक्षनिर्माणं विफलम्: %1"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, kde-format
 msgid "Space creation failed: %1"
 msgstr "अन्तरिक्षनिर्माणं विफलम्: %1"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, fuzzy, kde-format
+#| msgid "Receiving push notifications"
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "पुश सूचनाः प्राप्य"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -6267,49 +6274,42 @@ msgstr "अधिसूचना"
 #, fuzzy, kde-format
 #| msgid "Enable notifications for this account"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "अस्य खातेः सूचनाः सक्षमाः कुर्वन्तु"
 
 #: src/settings/GlobalNotificationsPage.qml:71
 #, fuzzy, kde-format
-#| msgid "Configure Web Shortcuts..."
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "जालशॉर्टकट् विन्यस्तं कुर्वन्तु..."
+#| msgid "Configure NeoChat…"
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "NeoChat विन्यस्तं कुर्वन्तु..."
 
-#: src/settings/GlobalNotificationsPage.qml:80
-#, fuzzy, kde-format
-#| msgid "No Notifications"
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "सूचनाः नास्ति"
-
-#: src/settings/GlobalNotificationsPage.qml:104
+#: src/settings/GlobalNotificationsPage.qml:87
 #, kde-format
-msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:106
+#: src/settings/GlobalNotificationsPage.qml:90
 #, kde-format
 msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:126
+#: src/settings/GlobalNotificationsPage.qml:109
 #, fuzzy, kde-format
 #| msgid "Configure Web Shortcuts..."
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
+msgid "Configure Push Services…"
 msgstr "जालशॉर्टकट् विन्यस्तं कुर्वन्तु..."
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, kde-format
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "कक्ष अधिसूचना"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6317,7 +6317,7 @@ msgid ""
 "notifications per-room in the room list or room settings."
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "@Mentions"
@@ -6325,33 +6325,33 @@ msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "@उल्लेखयति"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, kde-format
 msgctxt "@title:group"
 msgid "Keywords"
 msgstr "कीवर्ड"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr "कीवर्ड..."
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, kde-format
 msgid "Add keyword"
 msgstr "कीवर्ड योजयतु"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, kde-format
 msgctxt "@title:group"
 msgid "Invites"
 msgstr "आमन्त्रयति"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, kde-format
 msgctxt "@title:group"
 msgid "Unknown"
@@ -8691,6 +8691,24 @@ msgstr[0] "%2 टङ्कयति"
 msgstr[1] "%2 टङ्कयन्ति"
 
 #, fuzzy
+#~| msgid "Configure Web Shortcuts..."
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "जालशॉर्टकट् विन्यस्तं कुर्वन्तु..."
+
+#, fuzzy
+#~| msgid "No Notifications"
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "सूचनाः नास्ति"
+
+#, fuzzy
+#~| msgid "Configure Web Shortcuts..."
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "जालशॉर्टकट् विन्यस्तं कुर्वन्तु..."
+
+#, fuzzy
 #~| msgid "Home"
 #~ msgctxt ""
 #~ "@action:button The 'normal' view of NeoChat including the room list"
@@ -9172,9 +9190,6 @@ msgstr[1] "%2 टङ्कयन्ति"
 #~ msgctxt "@info screenreader"
 #~ msgid "The currently selected link"
 #~ msgstr "सम्प्रति चयनितः लिङ्कः"
-
-#~ msgid "Configure NeoChat…"
-#~ msgstr "NeoChat विन्यस्तं कुर्वन्तु..."
 
 #~ msgid "Maximize"
 #~ msgstr "अधिकतमं कुरुत"

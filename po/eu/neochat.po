@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2026-08-09 10:35+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -20,16 +20,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 26.04.3\n"
 
-#: src/app/controller.cpp:186
-#, fuzzy, kde-format
-#| msgid "Receiving push notifications"
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "push jakinarazpenak jasotzea"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, kde-format
 msgid "Receiving push notifications"
 msgstr "push jakinarazpenak jasotzea"
@@ -2556,25 +2547,32 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr "Bidali"
 
-#: src/devtools/AccountData.qml:23
-#, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "Kontuaren datuak"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, kde-format
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "Gertaeraren sorburua"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "Kontuaren datuak"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr "Erakutsi sartzeko tokena"
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
@@ -2583,13 +2581,13 @@ msgstr ""
 "Hau ez litzateke inorekin partekatu behar, ezta beste erabiltzaile batzuekin "
 "ere. Token honek zure kontura sarbiderako osoa ematen du."
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, kde-format
 msgctxt "@info"
 msgid "Access Token"
 msgstr "Sartzeko tokena"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy access token to clipboard"
@@ -3722,7 +3720,7 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "Sortzailea"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
@@ -3731,21 +3729,30 @@ msgstr ""
 "Zama-jaisteko fitxategi handiegia.<br />Jar zaitez zure matrix "
 "zerbitzariaren administratzailearekin harremanean, laguntza lortzeko."
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr "Ez da nortasun zerbitzaririk konfiguratu"
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, kde-format
 msgid "Room creation failed: %1"
 msgstr "Gela sortzea huts egin du: %1"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, kde-format
 msgid "Space creation failed: %1"
 msgstr "Espazioa sortzea huts egin du: %1"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, fuzzy, kde-format
+#| msgid "Receiving push notifications"
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "push jakinarazpenak jasotzea"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -5945,53 +5952,44 @@ msgstr "Jakinarazpenaren egoera"
 #, fuzzy, kde-format
 #| msgid "Enable notifications for this account"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "Gaitu kontu honetarako jakinarazpenak"
 
 #: src/settings/GlobalNotificationsPage.qml:71
 #, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Configure Web Shortcuts…"
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "Konfiguratu web-lasterbideak…"
+#| msgid "Configure NeoChat…"
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "Konfiguratu NeoChat…"
 
-#: src/settings/GlobalNotificationsPage.qml:80
-#, fuzzy, kde-format
-#| msgid "No Notifications"
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "Jakinarazpenik ez"
+#: src/settings/GlobalNotificationsPage.qml:87
+#, kde-format
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
+msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:104
-#, fuzzy, kde-format
-#| msgid "Notifications can appear even when NeoChat isn't running."
-msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
-msgstr "Jakinarazpenak ager daitezke NeoChat martxan ez dagoenean ere."
-
-#: src/settings/GlobalNotificationsPage.qml:106
+#: src/settings/GlobalNotificationsPage.qml:90
 #, fuzzy, kde-format
 #| msgid "Push notifications are available but could not be enabled."
 msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr "Push jakinarazpenak erabilgarri daude, baina ezin izan dira gaitu."
 
-#: src/settings/GlobalNotificationsPage.qml:126
+#: src/settings/GlobalNotificationsPage.qml:109
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu"
 #| msgid "Configure Web Shortcuts…"
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
+msgid "Configure Push Services…"
 msgstr "Konfiguratu web-lasterbideak…"
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, kde-format
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "Gelako jakinarazpenak"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6002,7 +6000,7 @@ msgstr ""
 "Jakinarazpenak gela bakoitzeko neurrira ipin ditzakezu gela-zerrendan edo "
 "gela-ezarpenetan."
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, fuzzy, kde-format
 #| msgctxt "@title:group"
 #| msgid "@Mentions"
@@ -6010,33 +6008,33 @@ msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "@Aipamenak"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, kde-format
 msgctxt "@title:group"
 msgid "Keywords"
 msgstr "Gako-hitzak"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr "Gako-hitza…"
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, kde-format
 msgid "Add keyword"
 msgstr "Gehitu gako-hitza"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, kde-format
 msgctxt "@title:group"
 msgid "Invites"
 msgstr "Gonbidapenak"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, kde-format
 msgctxt "@title:group"
 msgid "Unknown"
@@ -8224,6 +8222,32 @@ msgid_plural "%2 are typing"
 msgstr[0] "%2 tekleatzen ari da"
 msgstr[1] "%2 tekleatzen ari dira"
 
+#, fuzzy
+#~| msgctxt "@action:inmenu"
+#~| msgid "Configure Web Shortcuts…"
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "Konfiguratu web-lasterbideak…"
+
+#, fuzzy
+#~| msgid "No Notifications"
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "Jakinarazpenik ez"
+
+#, fuzzy
+#~| msgid "Notifications can appear even when NeoChat isn't running."
+#~ msgctxt "@info:label"
+#~ msgid "Notifications can appear even when NeoChat isn't running."
+#~ msgstr "Jakinarazpenak ager daitezke NeoChat martxan ez dagoenean ere."
+
+#, fuzzy
+#~| msgctxt "@action:inmenu"
+#~| msgid "Configure Web Shortcuts…"
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "Konfiguratu web-lasterbideak…"
+
 #~ msgctxt "@title:window"
 #~ msgid "Keyboard Shortcuts"
 #~ msgstr "Teklatuko lasterbideak"
@@ -8690,9 +8714,6 @@ msgstr[1] "%2 tekleatzen ari dira"
 #~ msgctxt "@info screenreader"
 #~ msgid "The currently selected link"
 #~ msgstr "Une honetan hautatutako esteka"
-
-#~ msgid "Configure NeoChat…"
-#~ msgstr "Konfiguratu NeoChat…"
 
 #~ msgid "Maximize"
 #~ msgstr "Maximizatu"

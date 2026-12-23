@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: neochat\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2022-10-28 19:18+0700\n"
 "Last-Translator: OIS <mistresssilvara@hotmail.com>\n"
 "Language-Team: kde-i18n-doc@kde.org\n"
@@ -18,16 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 1.8.12\n"
 
-#: src/app/controller.cpp:186
-#, fuzzy, kde-format
-#| msgid "Send Typing Notifications"
-msgctxt ""
-"The reason for using push notifications, as in: '[Push notifications are "
-"used for] Receiving notifications for new messages'"
-msgid "Receiving push notifications"
-msgstr "Inviar notificationes pri li tippada"
-
-#: src/app/controller.cpp:331
+#: src/app/controller.cpp:309
 #, fuzzy, kde-format
 #| msgid "Send Typing Notifications"
 msgid "Receiving push notifications"
@@ -2659,33 +2650,40 @@ msgctxt "@action:button Send the voice message"
 msgid "Send"
 msgstr ""
 
-#: src/devtools/AccountData.qml:23
-#, fuzzy, kde-format
-msgctxt "@title:group"
-msgid "Account Data"
-msgstr "Chambres"
-
-#: src/devtools/AccountData.qml:34 src/devtools/StateKeys.qml:50
+#: src/devtools/AccountData.qml:29 src/devtools/AccountData.qml:47
+#: src/devtools/StateKeys.qml:50
 #, fuzzy, kde-format
 #| msgid "View Source"
 msgctxt "@title:window"
 msgid "Event Source"
 msgstr "Vider li fonte"
 
-#: src/devtools/AccountData.qml:43
+#: src/devtools/AccountData.qml:36
+#, fuzzy, kde-format
+msgctxt "@title:group"
+msgid "Account Data"
+msgstr "Chambres"
+
+#: src/devtools/AccountData.qml:55
+#, kde-format
+msgctxt "@info Push data for this client"
+msgid "Pushers"
+msgstr ""
+
+#: src/devtools/AccountData.qml:62
 #, kde-format
 msgctxt "@info"
 msgid "Show Access Token"
 msgstr ""
 
-#: src/devtools/AccountData.qml:44
+#: src/devtools/AccountData.qml:63
 #, kde-format
 msgid ""
 "This should not be shared with anyone, even other users. This token gives "
 "full access to your account."
 msgstr ""
 
-#: src/devtools/AccountData.qml:47
+#: src/devtools/AccountData.qml:66
 #, fuzzy, kde-format
 #| msgctxt "@option:check"
 #| msgid "Access:"
@@ -2693,7 +2691,7 @@ msgctxt "@info"
 msgid "Access Token"
 msgstr "Accesse:"
 
-#: src/devtools/AccountData.qml:52
+#: src/devtools/AccountData.qml:71
 #, fuzzy, kde-format
 #| msgctxt "@action:inmenu"
 #| msgid "Copy Address to Clipboard"
@@ -3881,28 +3879,37 @@ msgctxt "@info the person that created this room"
 msgid "Creator"
 msgstr "Chambres e privat conversationes:"
 
-#: src/libneochat/neochatconnection.cpp:75
+#: src/libneochat/neochatconnection.cpp:79
 #, kde-format
 msgid ""
 "File too large to download.<br />Contact your matrix server administrator "
 "for support."
 msgstr ""
 
-#: src/libneochat/neochatconnection.cpp:361
+#: src/libneochat/neochatconnection.cpp:365
 #, kde-format
 msgctxt "@info"
 msgid "No identity server configured"
 msgstr ""
 
-#: src/libneochat/neochatconnection.cpp:401
+#: src/libneochat/neochatconnection.cpp:405
 #, fuzzy, kde-format
 msgid "Room creation failed: %1"
 msgstr "Ne successat crear un contextu OpenGL"
 
-#: src/libneochat/neochatconnection.cpp:431
+#: src/libneochat/neochatconnection.cpp:435
 #, fuzzy, kde-format
 msgid "Space creation failed: %1"
 msgstr "Ne successat crear un contextu OpenGL"
+
+#: src/libneochat/neochatconnection.cpp:587
+#, fuzzy, kde-format
+#| msgid "Send Typing Notifications"
+msgctxt ""
+"The reason for using push notifications, as in: '[Push notifications are "
+"used for] Receiving notifications for new messages'"
+msgid "Receiving push notifications"
+msgstr "Inviar notificationes pri li tippada"
 
 #: src/libneochat/neochatroom.cpp:1304
 #, kde-format
@@ -6227,50 +6234,43 @@ msgstr "State:"
 #, fuzzy, kde-format
 #| msgid "Show notifications"
 msgctxt "@option:check"
-msgid "Enable notifications for this device"
+msgid "Send notifications to this device"
 msgstr "Monstrar notificationes"
 
 #: src/settings/GlobalNotificationsPage.qml:71
 #, fuzzy, kde-format
-#| msgid "Configure Web Shortcuts..."
-msgctxt "@action:button"
-msgid "Configure System Notifications…"
-msgstr "Configurar abreviationes de web..."
+#| msgid "Configure NeoChat..."
+msgctxt "@action:button Configure notification events"
+msgid "Configure Events…"
+msgstr "Configurar NeoChat..."
 
-#: src/settings/GlobalNotificationsPage.qml:80
-#, fuzzy, kde-format
-#| msgid "Notifications"
-msgctxt "@title:group Background/push notifications"
-msgid "Background Notifications"
-msgstr "Notificationes"
-
-#: src/settings/GlobalNotificationsPage.qml:104
+#: src/settings/GlobalNotificationsPage.qml:87
 #, kde-format
-msgctxt "@info:label"
-msgid "Notifications can appear even when NeoChat isn't running."
+msgctxt "@option:check"
+msgid "Send notifications while closed using Push Services"
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:106
+#: src/settings/GlobalNotificationsPage.qml:90
 #, kde-format
 msgctxt "@info:label"
-msgid "The configured push distributor does not have a Matrix gateway."
+msgid "The configured push provider is not compatible with Matrix."
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:126
+#: src/settings/GlobalNotificationsPage.qml:109
 #, fuzzy, kde-format
 #| msgid "Configure Web Shortcuts..."
 msgctxt "@action:button"
-msgid "Configure Background Notifications…"
+msgid "Configure Push Services…"
 msgstr "Configurar abreviationes de web..."
 
-#: src/settings/GlobalNotificationsPage.qml:134
+#: src/settings/GlobalNotificationsPage.qml:117
 #, fuzzy, kde-format
 #| msgid "Notifications"
 msgctxt "@title:group"
 msgid "Room Notifications"
 msgstr "Notificationes"
 
-#: src/settings/GlobalNotificationsPage.qml:147
+#: src/settings/GlobalNotificationsPage.qml:130
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -6278,14 +6278,14 @@ msgid ""
 "notifications per-room in the room list or room settings."
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:174
+#: src/settings/GlobalNotificationsPage.qml:157
 #, fuzzy, kde-format
 #| msgid "Options:"
 msgctxt "@title:group Mention notifications"
 msgid "Mentions"
 msgstr "Optiones:"
 
-#: src/settings/GlobalNotificationsPage.qml:194
+#: src/settings/GlobalNotificationsPage.qml:177
 #: src/settings/PushNotification.qml:70
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
@@ -6294,13 +6294,13 @@ msgctxt "@title:group"
 msgid "Keywords"
 msgstr "Adjunter un parol"
 
-#: src/settings/GlobalNotificationsPage.qml:222
+#: src/settings/GlobalNotificationsPage.qml:205
 #: src/settings/PushNotification.qml:100
 #, kde-format
 msgid "Keyword…"
 msgstr ""
 
-#: src/settings/GlobalNotificationsPage.qml:241
+#: src/settings/GlobalNotificationsPage.qml:224
 #: src/settings/PushNotification.qml:119
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
@@ -6308,7 +6308,7 @@ msgstr ""
 msgid "Add keyword"
 msgstr "Adjunter un parol"
 
-#: src/settings/GlobalNotificationsPage.qml:262
+#: src/settings/GlobalNotificationsPage.qml:245
 #: src/settings/NeoChatSecurityPage.qml:101
 #, fuzzy, kde-format
 #| msgid "Invited"
@@ -6316,7 +6316,7 @@ msgctxt "@title:group"
 msgid "Invites"
 msgstr "Invitat"
 
-#: src/settings/GlobalNotificationsPage.qml:282
+#: src/settings/GlobalNotificationsPage.qml:265
 #, fuzzy, kde-format
 #| msgid "Unknown event"
 msgctxt "@title:group"
@@ -8641,6 +8641,24 @@ msgstr[0] "%2 tippa"
 msgstr[1] "%2 tippa"
 
 #, fuzzy
+#~| msgid "Configure Web Shortcuts..."
+#~ msgctxt "@action:button"
+#~ msgid "Configure System Notifications…"
+#~ msgstr "Configurar abreviationes de web..."
+
+#, fuzzy
+#~| msgid "Notifications"
+#~ msgctxt "@title:group Background/push notifications"
+#~ msgid "Background Notifications"
+#~ msgstr "Notificationes"
+
+#, fuzzy
+#~| msgid "Configure Web Shortcuts..."
+#~ msgctxt "@action:button"
+#~ msgid "Configure Background Notifications…"
+#~ msgstr "Configurar abreviationes de web..."
+
+#, fuzzy
 #~| msgid "<message>"
 #~ msgctxt "@action:intoolbar Message this user directly"
 #~ msgid "Message"
@@ -8991,11 +9009,6 @@ msgstr[1] "%2 tippa"
 #~ msgctxt "@title:group"
 #~ msgid "General Theme"
 #~ msgstr "General"
-
-#, fuzzy
-#~| msgid "Configure NeoChat..."
-#~ msgid "Configure NeoChat…"
-#~ msgstr "Configurar NeoChat..."
 
 #~ msgid "Share"
 #~ msgstr "Partir"
