@@ -1026,5 +1026,3 @@ EventHandler::Coordinate EventHandler::parseGeoUri(const QString &geoUri)
         .longitude = latLong[1].toFloat(),
     };
 }
-
-#include "moc_eventhandler.cpp"
