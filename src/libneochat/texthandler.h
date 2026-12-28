@@ -163,7 +163,8 @@ private:
     static bool isAllowedTag(const QString &type);
     static bool isAllowedAttribute(const QString &tag, const QString &attribute);
     static bool isAllowedLink(const QString &link, bool isImg = false);
-    static QString cleanAttributes(const QString &tag, const QString &tagString);
+    static QString cleanAttributes(const QString &tag, const QString &tagString, bool isSend);
+    static QString cleanColorData(const QString &colorDataString);
     QString addStyleToText(const QString &tag, QString cleanTagString, bool spoilerRevealed = false) const;
     static QVariantMap getAttributes(const QString &tag, const QString &tagString);
 

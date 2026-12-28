@@ -83,7 +83,7 @@ void TextHandler::cleanHtml(QString &string)
             if (!isAllowedTag(tagType)) {
                 nextTokenBuffer = QString();
             }
-            nextTokenBuffer = cleanAttributes(getTagType(nextToken), nextTokenBuffer);
+            nextTokenBuffer = cleanAttributes(getTagType(nextToken), nextTokenBuffer, true);
         }
         default:
             break;
@@ -147,7 +147,7 @@ QString TextHandler::handleReceiveRichText(Qt::TextFormat inputFormat,
                 nextTokenBuffer = u' ';
             }
             const auto &tagType = getTagType(m_nextToken);
-            nextTokenBuffer = cleanAttributes(tagType, nextTokenBuffer);
+            nextTokenBuffer = cleanAttributes(tagType, nextTokenBuffer, false);
             nextTokenBuffer = addStyleToText(tagType, nextTokenBuffer, spoilerRevealed);
         }
 
@@ -493,7 +493,7 @@ bool TextHandler::isAllowedLink(const QString &link, bool isImg)
     return !linkUrl.isRelative() && allowedLinkSchemes.contains(linkUrl.scheme());
 }
 
-QString TextHandler::cleanAttributes(const QString &tag, const QString &tagString)
+QString TextHandler::cleanAttributes(const QString &tag, const QString &tagString, bool isSend)
 {
     if (!tagString.contains(u'<') || !tagString.contains(u'>')) {
         return tagString;
@@ -533,8 +533,13 @@ QString TextHandler::cleanAttributes(const QString &tag, const QString &tagStrin
                         outputString.append(u' ' + nextAttribute);
                     }
                 } else if (getAttributeType(nextAttribute) == u"data-mx-color"_s) {
-                    const QString attributeData = TextRegex::attributeData.match(getAttributeData(nextAttribute)).captured(1);
-                    style.append(u"color: "_s + attributeData + u';');
+                    QString attributeData = TextRegex::attributeData.match(getAttributeData(nextAttribute)).captured(1);
+                    attributeData = cleanColorData(attributeData);
+                    if (!attributeData.isEmpty() && !isSend) {
+                        style.append(u"color: "_s + attributeData + u';');
+                    } else if (!attributeData.isEmpty() && isSend) {
+                        outputString.append(u' ' + nextAttribute);
+                    }
                 } else if (getAttributeType(nextAttribute) == u"data-mx-bg-color"_s) {
                     const QString attributeData = TextRegex::attributeData.match(getAttributeData(nextAttribute)).captured(1);
                     style.append(u"background-color: "_s + attributeData + u';');
@@ -553,6 +558,15 @@ QString TextHandler::cleanAttributes(const QString &tag, const QString &tagStrin
     }
 
     return tagString;
+}
+
+QString TextHandler::cleanColorData(const QString &colorDataString)
+{
+    const auto match = TextRegex::hexColor.match(colorDataString);
+    if (!match.hasMatch() && !QColor::isValidColorName(colorDataString)) {
+        return {};
+    }
+    return colorDataString;
 }
 
 QString TextHandler::addStyleToText(const QString &tag, QString cleanTagString, bool spoilerRevealed) const

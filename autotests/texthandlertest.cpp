@@ -32,8 +32,10 @@ private:
 private Q_SLOTS:
     void initTestCase();
 
+    void allowedAttributes_data();
     void allowedAttributes();
     void stripDisallowedTags();
+    void stripDisallowedAttributes_data();
     void stripDisallowedAttributes();
     void emptyCodeTags();
     void addStyle_data();
@@ -108,28 +110,38 @@ void TextHandlerTest::initTestCase()
     room = new TestUtils::TestRoom(connection, u"#myroom:kde.org"_s, u"test-texthandler-sync.json"_s);
 }
 
+void TextHandlerTest::allowedAttributes_data()
+{
+    QTest::addColumn<QString>("testInputString");
+    QTest::addColumn<QString>("testOutputStringS");
+    QTest::addColumn<QString>("testOutputStringR");
+
+    auto theme = static_cast<Kirigami::Platform::PlatformTheme *>(qmlAttachedPropertiesObject<Kirigami::Platform::PlatformTheme>(this, true));
+    QTest::newRow("spoiler") << u"<span data-mx-spoiler><font color=#FFFFFF>Test</font><span>"_s
+                             << u"<span data-mx-spoiler><font color=#FFFFFF>Test</font><span>"_s
+                             << u"<span data-mx-spoiler style=\"color: transparent; background: %1;\"><font color=#FFFFFF>Test</font><span>"_s.arg(
+                                    theme->alternateBackgroundColor().name());
+    QTest::newRow("href")
+        << u"<a href=\"https://kde.org\">link</a><a href='https://kde.org'>link</a>"_s
+        << u"<a href=\"https://kde.org\">link</a><a href='https://kde.org'>link</a>"_s
+        << u"<a href=\"https://kde.org\" style=\"text-decoration: none;\">link</a><a href='https://kde.org' style=\"text-decoration: none;\">link</a>"_s;
+    QTest::newRow("color name") << u"<span data-mx-color=\"red\">Test</span>"_s << u"<span data-mx-color=\"red\">Test</span>"_s
+                                << u"<span style=\"color: red;\">Test</span>"_s;
+    QTest::newRow("color hex") << u"<span data-mx-color=\"#3FA5B9\">Test</span>"_s << u"<span data-mx-color=\"#3FA5B9\">Test</span>"_s
+                               << u"<span style=\"color: #3FA5B9;\">Test</span>"_s;
+}
+
 void TextHandlerTest::allowedAttributes()
 {
-    auto theme = static_cast<Kirigami::Platform::PlatformTheme *>(qmlAttachedPropertiesObject<Kirigami::Platform::PlatformTheme>(this, true));
-    const QString testInputString1 = u"<span data-mx-spoiler><font color=#FFFFFF>Test</font><span>"_s;
-    const QString testOutputString1S = u"<span data-mx-spoiler><font color=#FFFFFF>Test</font><span>"_s;
-    const QString testOutputString1R = u"<span data-mx-spoiler style=\"color: transparent; background: %1;\"><font color=#FFFFFF>Test</font><span>"_s.arg(
-        theme->alternateBackgroundColor().name());
-    // Handle urls where the href has either single (') or double (") quotes.
-    const QString testInputString2 = u"<a href=\"https://kde.org\">link</a><a href='https://kde.org'>link</a>"_s;
-    const QString testOutputString2S = u"<a href=\"https://kde.org\">link</a><a href='https://kde.org'>link</a>"_s;
-    const QString testOutputString2R =
-        u"<a href=\"https://kde.org\" style=\"text-decoration: none;\">link</a><a href='https://kde.org' style=\"text-decoration: none;\">link</a>"_s;
+    QFETCH(QString, testInputString);
+    QFETCH(QString, testOutputStringS);
+    QFETCH(QString, testOutputStringR);
 
     TextHandler testTextHandler;
-    testTextHandler.setData(testInputString1);
+    testTextHandler.setData(testInputString);
 
-    QCOMPARE(testTextHandler.handleSendText(), testOutputString1S);
-    QCOMPARE(testTextHandler.handleReceiveRichText(), testOutputString1R);
-
-    testTextHandler.setData(testInputString2);
-    QCOMPARE(testTextHandler.handleSendText(), testOutputString2S);
-    QCOMPARE(testTextHandler.handleReceiveRichText(), testOutputString2R);
+    QCOMPARE(testTextHandler.handleSendText(), testOutputStringS);
+    QCOMPARE(testTextHandler.handleReceiveRichText(), testOutputStringR);
 }
 
 void TextHandlerTest::stripDisallowedTags()
@@ -144,10 +156,21 @@ void TextHandlerTest::stripDisallowedTags()
     QCOMPARE(testTextHandler.handleReceiveRichText(), testOutputString);
 }
 
+void TextHandlerTest::stripDisallowedAttributes_data()
+{
+    QTest::addColumn<QString>("testInputString");
+    QTest::addColumn<QString>("testOutputString");
+
+    QTest::newRow("para") << u"<p style=\"font-size:50px;\" color=#FFFFFF>Test</p>"_s << u"Test"_s;
+    QTest::newRow("bad color name") << u"<span data-mx-color=\"weirdcolorname\">Test</span>"_s << u"<span>Test</span>"_s;
+    QTest::newRow("bad color hex") << u"<span data-mx-color=\"#H6F8C1\">Test</span>"_s << u"<span>Test</span>"_s;
+    QTest::newRow("bad color extra") << u"<span data-mx-color=\"red;somemorestuff\">Test</span>"_s << u"<span>Test</span>"_s;
+}
+
 void TextHandlerTest::stripDisallowedAttributes()
 {
-    const QString testInputString = u"<p style=\"font-size:50px;\" color=#FFFFFF>Test</p>"_s;
-    const QString testOutputString = u"Test"_s;
+    QFETCH(QString, testInputString);
+    QFETCH(QString, testOutputString);
 
     TextHandler testTextHandler;
     testTextHandler.setData(testInputString);

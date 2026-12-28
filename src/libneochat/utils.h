@@ -93,4 +93,5 @@ static const QRegularExpression mxId(uR"((?<=^|[][[:space:](){}`'";])([!#@][-a-z
                                      QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
 static const QRegularExpression matrixLink{uR"AAA(\[([^\]]+)\]\(https:\/\/matrix.to\/#\/([^\)]+)\))AAA"_s, QRegularExpression::DotMatchesEverythingOption};
 static const QRegularExpression richTextLineBreak(u"<br>|<br[\\s/][^>]*>"_s, QRegularExpression::CaseInsensitiveOption);
+static const QRegularExpression hexColor{u"^#([A-Fa-f0-9]{6})$"_s};
 }
