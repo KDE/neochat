@@ -1,10 +1,8 @@
 {
     "id": "org.kde.neochat",
     "runtime": "org.kde.Platform",
-    "runtime-version": "6.11",
+    "runtime-version": "6.12",
     "sdk": "org.kde.Sdk",
-    "base": "io.qt.qtwebengine.BaseApp",
-    "base-version": "6.11",
     "sdk-extensions": [
         "org.freedesktop.Sdk.Extension.rust-stable"
     ],
@@ -22,20 +20,19 @@
     ],
     "desktop-file-name-suffix": " (Nightly)",
     "finish-args": [
-        "--share=network",
+        "--device=dri",
         "--share=ipc",
+        "--share=network",
         "--socket=fallback-x11",
         "--socket=pulseaudio",
         "--socket=wayland",
-        "--device=dri",
         "--talk-name=org.unifiedpush.Distributor.*",
         "--talk-name=org.freedesktop.Notifications",
-        "--talk-name=org.kde.kwalletd5",
         "--talk-name=org.kde.StatusNotifierWatcher",
         "--talk-name=org.freedesktop.secrets",
-        "--talk-name=org.kde.kuiserver",
-        "--env=QML_IMPORT_PATH=/app/qml",
-        "--env=QT_PLUGIN_PATH=/app/plugins:/app/lib64/plugins:/app/lib/plugins:/usr/share/runtime/lib/plugins"
+        "--talk-name=org.kde.kwalletd5",
+        "--talk-name=org.kde.kwalletd6",
+        "--talk-name=org.kde.kuiserver"
     ],
     "cleanup": [
         "/bin/cmark",
@@ -50,9 +47,6 @@
         "/share/app-info",
         "/share/kdevappwizard",
         "/share/man"
-    ],
-    "cleanup-commands": [
-        "/app/cleanup-BaseApp.sh"
     ],
     "modules": [
         {
@@ -86,7 +80,6 @@
         {
             "name": "kquickimageeditor",
             "config-opts": [
-                "-DBUILD_WITH_QT6=ON",
                 "-DBUILD_TESTING=OFF"
             ],
             "buildsystem": "cmake-ninja",
@@ -102,6 +95,10 @@
             "name": "qtkeychain",
             "buildsystem": "cmake-ninja",
             "builddir": true,
+            "config-opts": [
+                "-DBUILD_TRANSLATIONS=NO",
+                "-DBUILD_TESTING=OFF"
+            ],
             "sources": [
                 {
                     "type": "archive",
@@ -114,11 +111,6 @@
                         "url-template": "https://github.com/frankosterfeld/qtkeychain/archive/$version.tar.gz"
                     }
                 }
-            ],
-            "config-opts": [
-                "-DBUILD_WITH_QT6=ON",
-                "-DBUILD_TRANSLATIONS=NO",
-                "-DBUILD_TESTING=OFF"
             ]
         },
         {
